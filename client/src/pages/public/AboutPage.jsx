@@ -219,12 +219,12 @@ export const AboutPage = () => {
         <div className="container">
           <div className="about-patron-grid">
             <div className="about-patron-photos">
-              <img src={britoImg} alt="Saint Arulanandar (St. Britto)" loading="lazy" />
+              <img src={britoImg} alt="St.Britto (Saint Arulanandar)" loading="lazy" />
               <img src={britoPortraitImg} alt="Portrait of Saint John de Britto" loading="lazy" />
             </div>
             <div>
               <span className="section-tag">Patron Saint</span>
-              <h2 className="section-heading">Saint Arulanandar (St. Britto)</h2>
+              <h2 className="section-heading">St.Britto (Saint Arulanandar)</h2>
               <p className="overview-paragraph">
                 Born in Lisbon, Portugal, on <strong>01-03-1647</strong>, ordained a Jesuit priest in 1673, and sent to India the same year. From 1679 to 1693 he worked in Tamil Nadu, especially the Ramanathapuram region. He was martyred at Oriyur on <strong>04-02-1693</strong> and is venerated as the Saint of Marava Country.
               </p>

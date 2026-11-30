@@ -242,7 +242,7 @@ export const HomePage = () => {
             <div className="patron-image-col">
               <img
                 src={britoImg}
-                alt="Saint Arulanandar (St. Britto) Patron of the School"
+                alt="St.Britto (Saint Arulanandar) Patron of the School"
                 loading="lazy"
                 className="patron-main-img"
               />
@@ -258,7 +258,7 @@ export const HomePage = () => {
 
             <div className="patron-content-col">
               <span className="section-tag">Patron of the Institution</span>
-              <h2 className="section-heading">Saint Arulanandar (St. Britto)</h2>
+              <h2 className="section-heading">St.Britto (Saint Arulanandar)</h2>
               <div className="patron-dates">
                 <span>01-03-1647 — 04-02-1693 • Lisbon to Oriyur</span>
               </div>
