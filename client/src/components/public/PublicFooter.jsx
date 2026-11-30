@@ -42,10 +42,10 @@ export const PublicFooter = () => {
             <div className="footer-nav-col">
               <h4 className="footer-heading">Extracurricular</h4>
               <ul className="footer-links-list">
-                <li><Link to="/facilities" className="footer-link">NCC Unit 4(TN)</Link></li>
+                <li><Link to="/facilities" className="footer-link">NCC Unit</Link></li>
                 <li><Link to="/facilities" className="footer-link">Bharat Scouts Movement</Link></li>
                 <li><Link to="/facilities" className="footer-link">Britto Band Troupe</Link></li>
-                <li><Link to="/facilities" className="footer-link">Junior Red Cross (JRC)</Link></li>
+                <li><Link to="/facilities" className="footer-link">Junior Red Cross </Link></li>
                 <li><Link to="/facilities" className="footer-link">Sports & Basketball</Link></li>
               </ul>
             </div>

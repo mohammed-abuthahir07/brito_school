@@ -1,7 +1,6 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 import { DailyKuralProvider } from '../../context/DailyKuralContext';
-import { AnnouncementTicker } from './AnnouncementTicker';
 import { PublicNavbar } from './PublicNavbar';
 import { PublicFooter } from './PublicFooter';
 import { DailyKuralModal } from './DailyKuralModal';
@@ -12,7 +11,6 @@ export const PublicLayout = () => {
     <DailyKuralProvider>
       <div className="public-layout">
         <header className="public-sticky-header">
-          <AnnouncementTicker />
           <PublicNavbar />
         </header>
         <main className="public-main-content">

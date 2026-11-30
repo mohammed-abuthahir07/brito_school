@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import alumni1Img from '../../assets/Alumini/alumni.webp';
-import alumni2Img from '../../assets/Alumini/animini2.webp';
+import aluminiImg from '../../assets/Alumini/alumini.png';
+import alumini1Img from '../../assets/Alumini/alumini1.png';
+import alumini2Img from '../../assets/Alumini/alumini2.jpg';
+import alumniQrImg from '../../assets/QR/image.png';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 import { PageHero } from '../../components/public/PageHero';
 import { Button } from '../../components/common/Button';
 import { Alert } from '../../components/common/Alert';
-import { IconUsers, IconAward, IconSparkles } from '../../components/common/Icons';
+import { IconUsers } from '../../components/common/Icons';
 import './AlumniPage.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -16,15 +18,17 @@ export const AlumniPage = () => {
 
   const [formData, setFormData] = useState({
     fullName: '',
+    dob: '',
     batchYear: '',
-    courseGroup: '',
+    residentialAddress: '',
+    whatsappNumber: '',
+    mobileNumber: '',
     email: '',
-    phoneNumber: '',
-    occupation: '',
-    organization: '',
-    location: '',
-    higherEducation: '',
-    message: '',
+    profession: '',
+    professionPlace: '',
+    transactionId: '',
+    contributionAmount: '',
+    alumniFriends: '',
   });
 
   const [errors, setErrors] = useState({});
@@ -33,27 +37,28 @@ export const AlumniPage = () => {
 
   const validate = () => {
     const errs = {};
-    if (!formData.fullName.trim()) errs.fullName = 'Full Name is required';
+    if (!formData.fullName.trim()) errs.fullName = 'Name is required';
+    if (!formData.dob) errs.dob = 'Date of Birth is required';
+    if (!formData.batchYear.trim()) {
+      errs.batchYear = 'Year of Students is required';
+    }
+    if (!formData.residentialAddress.trim()) {
+      errs.residentialAddress = 'Residential Address is required';
+    }
+    if (!formData.whatsappNumber.trim()) {
+      errs.whatsappNumber = 'WhatsApp number is required';
+    } else if (!/^\+?[0-9]{10,14}$/.test(formData.whatsappNumber.replace(/[\s-]/g, ''))) {
+      errs.whatsappNumber = 'Please enter a valid 10-digit WhatsApp number';
+    }
+    if (!formData.mobileNumber.trim()) {
+      errs.mobileNumber = 'Mobile number is required';
+    } else if (!/^\+?[0-9]{10,14}$/.test(formData.mobileNumber.replace(/[\s-]/g, ''))) {
+      errs.mobileNumber = 'Please enter a valid 10-digit mobile number';
+    }
     if (!formData.email.trim()) {
-      errs.email = 'Email address is required';
+      errs.email = 'Email ID is required';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       errs.email = 'Please enter a valid email address';
-    }
-    if (!formData.phoneNumber.trim()) {
-      errs.phoneNumber = 'Phone number is required';
-    } else if (!/^\+?[0-9]{10,14}$/.test(formData.phoneNumber.replace(/[\s-]/g, ''))) {
-      errs.phoneNumber = 'Please enter a valid 10-digit contact number';
-    }
-    if (!formData.batchYear) {
-      errs.batchYear = 'Batch / Completion Year is required';
-    } else {
-      const year = parseInt(formData.batchYear, 10);
-      if (isNaN(year) || year < 1968 || year > currentYear) {
-        errs.batchYear = `Year must be between 1968 and ${currentYear}`;
-      }
-    }
-    if (!formData.courseGroup.trim()) {
-      errs.courseGroup = 'Course / Group is required';
     }
 
     setErrors(errs);
@@ -83,15 +88,17 @@ export const AlumniPage = () => {
   const handleReset = () => {
     setFormData({
       fullName: '',
+      dob: '',
       batchYear: '',
-      courseGroup: '',
+      residentialAddress: '',
+      whatsappNumber: '',
+      mobileNumber: '',
       email: '',
-      phoneNumber: '',
-      occupation: '',
-      organization: '',
-      location: '',
-      higherEducation: '',
-      message: '',
+      profession: '',
+      professionPlace: '',
+      transactionId: '',
+      contributionAmount: '',
+      alumniFriends: '',
     });
     setErrors({});
     setSubmittedData(null);
@@ -107,9 +114,26 @@ export const AlumniPage = () => {
         badge="Britto Alumni Association • Estd. 1968"
         title="Connecting Generations of Brittoites"
         subtitle="Celebrating the enduring legacy of thousands of distinguished alumni making noble contributions across Tamil Nadu, India, and around the world."
-        backgroundImage={alumni1Img}
+        backgroundImage={alumini1Img}
         backgroundPosition="center 22%"
-      />
+      >
+        <div className="alumni-hero-proverbs">
+          <blockquote className="alumni-proverb-card">
+           
+            <p className="proverb-main-text">
+             " We do not remember days, But we remember moments."
+            </p>
+            <div className="proverb-divider" aria-hidden="true" />
+            <p className="proverb-sub-text">
+              “Once a Brittoite, always a Brittoite — united by timeless memories and guided by <em>Let Justice and Love Prevail</em>.”
+            </p>
+          </blockquote>
+
+          <a href="#alumni-register-form" className="alumni-hero-cta">
+            Register in Alumni Directory ↓
+          </a>
+        </div>
+      </PageHero>
 
       {/* =========================================================================
           ALUMNI INTRODUCTION & PHOTO ARCHIVE
@@ -117,84 +141,124 @@ export const AlumniPage = () => {
       <section className="alumni-intro-section reveal-init">
         <div className="container alumni-intro-grid">
           <div className="alumni-text-block">
-            <span className="section-tag">Lifelong Bond & Fraternity</span>
-            <h2>Welcome back, Brittoites</h2>
+            <span className="section-tag">Alumni Executive Committee Meeting • 25-04-2026</span>
+            <h2>Greetings to All Alumni Friends,</h2>
             <p className="alumni-lead">
-              Since 22-06-1968, boys have left this campus carrying the motto “Let Justice and Love Prevail.” This page is the school’s welcome for former students — not a published roll of names or claimed career lists.
+              Yesterday evening (25-04-2026), the Alumni Association Executive Committee Meeting was held at our school.
             </p>
             <p className="alumni-desc">
-              St. Britto remains your second home whether you finished in an early batch or recently completed Class XII. Registering helps the school keep a current directory and send reunion notices when they are arranged.
+              The meeting commenced with an opening prayer led by our Headmaster, Rev. Fr. Maria Arul Selvam. Following this, as Secretary, I read out the minutes of the previous meeting, after which the key matters below were discussed.
             </p>
-            <p className="alumni-desc">
-              The photographs here are campus alumni gatherings from the school archive. Individual testimonials are not invented on this site; if you share a memory in the form, it stays with your submission.
-            </p>
+
+            <div className="alumni-signoff-box">
+              <div className="signoff-title">Yours sincerely,</div>
+              <div className="signoff-members">
+                <div><strong>R. Edwin David</strong> — Secretary</div>
+                <div><strong>S. Satheesh</strong> — Vice President</div>
+              </div>
+              <div className="signoff-org">
+                Alumni Association, St. Britto Higher Secondary School, Madurai - 16.
+              </div>
+            </div>
 
             <div className="alumni-stats-grid">
               <div className="alumni-stat-box">
-                <span className="alumni-stat-val">1968</span>
-                <span className="alumni-stat-lbl">Founding year</span>
+                <span className="alumni-stat-val">15-08-2026</span>
+                <span className="alumni-stat-lbl">Next General Body Meeting</span>
               </div>
               <div className="alumni-stat-box">
-                <span className="alumni-stat-val">58+</span>
-                <span className="alumni-stat-lbl">Years of batches</span>
+                <span className="alumni-stat-val">₹100</span>
+                <span className="alumni-stat-lbl">Alumni Membership Fee</span>
               </div>
               <div className="alumni-stat-box">
-                <span className="alumni-stat-val">2,100+</span>
-                <span className="alumni-stat-lbl">Students on roll today</span>
+                <span className="alumni-stat-val">₹15,000</span>
+                <span className="alumni-stat-lbl">Class XII Student File Plan</span>
               </div>
             </div>
           </div>
 
           <div className="alumni-photos-grid">
             <div className="alumni-photo-frame">
-              <img src={alumni1Img} alt="Britto Alumni Annual Reunion" className="alumni-card-img" loading="lazy" />
-              <span className="alumni-photo-caption">Annual Alumni Felicitation & Fellowship</span>
+              <img src={aluminiImg} alt="Britto Alumni Annual Reunion" className="alumni-card-img" loading="lazy" />
             </div>
             <div className="alumni-photo-frame">
-              <img src={alumni2Img} alt="Alumni Reconnecting with Teachers" className="alumni-card-img" loading="lazy" />
-              <span className="alumni-photo-caption">Honoring Esteemed Faculty & Mentors</span>
+              <img src={alumini1Img} alt="Alumni Reconnecting with Teachers" className="alumni-card-img" loading="lazy" />
+            </div>
+            <div className="alumni-photo-frame">
+              <img src={alumini2Img} alt="Alumni Reconnecting with Teachers" className="alumni-card-img" loading="lazy" />
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          ALUMNI PILLARS & INITIATIVES
+          ALUMNI EXECUTIVE COMMITTEE RESOLUTIONS
           ========================================================================= */}
       <section className="alumni-pillars-section reveal-init">
         <div className="container">
           <div className="section-header-center">
-            <span className="section-tag">Stay connected</span>
-            <h2 className="section-heading">Why this register matters</h2>
+            <span className="section-tag">Meeting Discussions &amp; Resolutions</span>
+            <h2 className="section-heading">Key Agenda &amp; Decisions</h2>
             <p className="alumni-connect-lead">
-              The school does not list unofficial scholarships or named alumni achievements here. Registration is how former students keep a working link with St. Britto.
+              Alumni Association • St. Britto Higher Secondary School, Madurai - 16
             </p>
           </div>
 
-          <div className="pillars-cards-grid">
-            <div className="pillar-card reveal-init stagger-1">
-              <div className="pillar-icon-box">
-                <IconAward size={24} />
-              </div>
-              <h4>A living directory</h4>
-              <p>Your name, batch, and course help the school reach the right people when reunions or notices are prepared.</p>
-            </div>
+          <div className="alumni-resolutions-grid">
+            <article className="resolution-card reveal-init stagger-1">
+              <span className="resolution-num">1</span>
+              <p>
+                Discussion regarding the school&apos;s existing website and the necessary arrangements required to maintain and continue operating it smoothly.
+              </p>
+            </article>
 
-            <div className="pillar-card reveal-init stagger-2">
-              <div className="pillar-icon-box">
-                <IconSparkles size={24} />
-              </div>
-              <h4>A bond with the campus</h4>
-              <p>The same motto, patron, and grounds that formed you still shape the 2,100 students now on roll.</p>
-            </div>
+            <article className="resolution-card reveal-init stagger-2">
+              <span className="resolution-num">2</span>
+              <p>
+                Discussion on enrolling new alumni members and effectively coordinating them.
+              </p>
+            </article>
 
-            <div className="pillar-card reveal-init stagger-3">
-              <div className="pillar-icon-box">
-                <IconUsers size={24} />
+            <article className="resolution-card reveal-init stagger-3">
+              <span className="resolution-num">3</span>
+              <p>
+                It was decided to conduct the next Alumni Gathering (General Body Meeting) on Saturday, August 15, 2026 (15-08-2026).
+              </p>
+            </article>
+
+            <article className="resolution-card reveal-init stagger-4">
+              <span className="resolution-num">4</span>
+              <p>
+                It was resolved to fix the Alumni Membership Subscription Fee at ₹100 and ways to implement it were discussed.
+              </p>
+            </article>
+
+            <article className="resolution-card reveal-init stagger-1">
+              <span className="resolution-num">5</span>
+              <p>
+                At the end of every academic year, graduating Class XII students are presented with a file. Accordingly, it was decided to provide files this year as well, with an estimated cost of ₹15,000 to be raised through sponsorships.
+              </p>
+            </article>
+
+            <article className="resolution-card reveal-init stagger-2">
+              <span className="resolution-num">6</span>
+              <p>
+                With the kind support of our School Correspondent, Rev. Fr. Louis, and Headmaster, Rev. Fr. Maria Arul Selvam, a dedicated office room in a section of the school has been allotted for the Alumni Association, and plans were discussed to hold a formal inauguration ceremony.
+              </p>
+            </article>
+
+            <article className="resolution-card resolution-card-wide reveal-init stagger-3">
+              <span className="resolution-num">7</span>
+              <div className="resolution-body">
+                <p>
+                  Our alumnus <strong>Prof. Dr. J. Vijaya Rajakumar</strong> (Principal, Pranav College of Nursing Academy, Sivagangai) contacted our Correspondent Father over the phone, and discussions were held regarding providing educational scholarships for underprivileged students studying at our school.
+                </p>
               </div>
-              <h4>Your own words</h4>
-              <p>The optional message field is for memories you choose to share — nothing is written in your name on this page.</p>
-            </div>
+            </article>
+          </div>
+
+          <div className="resolutions-closing-note">
+            The meeting concluded pleasantly with a vote of thanks.
           </div>
         </div>
       </section>
@@ -202,217 +266,277 @@ export const AlumniPage = () => {
       {/* =========================================================================
           ALUMNI REGISTRATION FORM SECTION
           ========================================================================= */}
-      <section className="alumni-form-section reveal-init" aria-label="Alumni Registration Form">
+      <section id="alumni-register-form" className="alumni-form-section reveal-init" aria-label="Alumni Registration Form">
         <div className="container">
-          <div className="alumni-form-wrapper">
-            <div className="form-header">
-              <span className="section-tag">Directory Enrolment</span>
-              <h2 className="form-title">Alumni Registration Form</h2>
-              <p className="form-subtitle">
-                Complete the required fields, add optional details if you wish, then submit. Marks of * are compulsory. Batch years are accepted from 1968 to the current year.
-              </p>
-              <ol className="alumni-form-steps">
-                <li>Enter your name, year of passing, course or group, email, and phone.</li>
-                <li>Optionally add occupation, organisation, city, higher studies, and a memory.</li>
-                <li>Submit. You will see a confirmation summary on this page.</li>
-              </ol>
+          <div className="alumni-registration-grid">
+            <div className="alumni-form-wrapper">
+              <div className="form-header">
+                <span className="section-tag">Directory Enrolment</span>
+                <h2 className="form-title">Alumni Registration Form</h2>
+                <p className="form-subtitle">
+                  Complete the required fields marked with * and share details of your profession and fellow alumni friends. Batch years are accepted from 1968 to {currentYear}.
+                </p>
+              </div>
+
+              {submittedData ? (
+                <div className="form-success-container">
+                  <Alert
+                    type="success"
+                    title="Profile Validated & Recorded Successfully!"
+                    message={`Thank you, ${submittedData.fullName}! Your alumni profile details have been validated and prepared for the Britto Alumni Directory.`}
+                  />
+
+                  <div className="submitted-summary-card">
+                    <h4>Submitted Profile Summary:</h4>
+                    <ul className="submitted-summary-list">
+                      <li><strong>Name:</strong> {submittedData.fullName}</li>
+                      <li><strong>DOB:</strong> {submittedData.dob}</li>
+                      <li><strong>Year of Students:</strong> {submittedData.batchYear}</li>
+                      <li><strong>Email ID:</strong> {submittedData.email}</li>
+                      <li><strong>WhatsApp Number:</strong> {submittedData.whatsappNumber}</li>
+                      <li><strong>Mobile Number:</strong> {submittedData.mobileNumber}</li>
+                      <li className="summary-full-row"><strong>Residential Address:</strong> {submittedData.residentialAddress}</li>
+                      {submittedData.profession && <li><strong>Profession:</strong> {submittedData.profession}</li>}
+                      {submittedData.professionPlace && <li><strong>Place of Profession:</strong> {submittedData.professionPlace}</li>}
+                      {submittedData.transactionId && <li><strong>Transaction ID:</strong> {submittedData.transactionId}</li>}
+                      {submittedData.contributionAmount && <li><strong>Contribution Amount:</strong> {submittedData.contributionAmount}</li>}
+                      {submittedData.alumniFriends && (
+                        <li className="summary-full-row"><strong>Alumni Friends Introduced:</strong> {submittedData.alumniFriends}</li>
+                      )}
+                    </ul>
+                  </div>
+
+                  <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+                    <Button variant="outline" onClick={handleReset}>
+                      Submit Another Response
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="alumni-form" noValidate>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="fullName" className="form-label">
+                        Name <span style={{ color: 'var(--danger)' }}>*</span>
+                      </label>
+                      <input
+                        id="fullName"
+                        name="fullName"
+                        type="text"
+                        className={`form-input ${errors.fullName ? 'error' : ''}`}
+                        placeholder="e.g. R. Dilip Akash"
+                        value={formData.fullName}
+                        onChange={handleChange}
+                      />
+                      {errors.fullName && <span className="field-error-msg">{errors.fullName}</span>}
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="dob" className="form-label">
+                        DOB (Date of Birth) <span style={{ color: 'var(--danger)' }}>*</span>
+                      </label>
+                      <input
+                        id="dob"
+                        name="dob"
+                        type="date"
+                        className={`form-input ${errors.dob ? 'error' : ''}`}
+                        value={formData.dob}
+                        onChange={handleChange}
+                      />
+                      {errors.dob && <span className="field-error-msg">{errors.dob}</span>}
+                    </div>
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="batchYear" className="form-label">
+                        Year of Students <span style={{ color: 'var(--danger)' }}>*</span>
+                      </label>
+                      <input
+                        id="batchYear"
+                        name="batchYear"
+                        type="text"
+                        className={`form-input ${errors.batchYear ? 'error' : ''}`}
+                        placeholder={`e.g. 2012 - 2017 (1968 - ${currentYear})`}
+                        value={formData.batchYear}
+                        onChange={handleChange}
+                      />
+                      {errors.batchYear && <span className="field-error-msg">{errors.batchYear}</span>}
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="email" className="form-label">
+                        Email ID <span style={{ color: 'var(--danger)' }}>*</span>
+                      </label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        className={`form-input ${errors.email ? 'error' : ''}`}
+                        placeholder="your.name@example.com"
+                        value={formData.email}
+                        onChange={handleChange}
+                      />
+                      {errors.email && <span className="field-error-msg">{errors.email}</span>}
+                    </div>
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="whatsappNumber" className="form-label">
+                        WhatsApp Number <span style={{ color: 'var(--danger)' }}>*</span>
+                      </label>
+                      <input
+                        id="whatsappNumber"
+                        name="whatsappNumber"
+                        type="tel"
+                        className={`form-input ${errors.whatsappNumber ? 'error' : ''}`}
+                        placeholder="e.g. 9876543210"
+                        value={formData.whatsappNumber}
+                        onChange={handleChange}
+                      />
+                      {errors.whatsappNumber && <span className="field-error-msg">{errors.whatsappNumber}</span>}
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="mobileNumber" className="form-label">
+                        Mobile Number <span style={{ color: 'var(--danger)' }}>*</span>
+                      </label>
+                      <input
+                        id="mobileNumber"
+                        name="mobileNumber"
+                        type="tel"
+                        className={`form-input ${errors.mobileNumber ? 'error' : ''}`}
+                        placeholder="e.g. 9876543210"
+                        value={formData.mobileNumber}
+                        onChange={handleChange}
+                      />
+                      {errors.mobileNumber && <span className="field-error-msg">{errors.mobileNumber}</span>}
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="residentialAddress" className="form-label">
+                      Residential Address <span style={{ color: 'var(--danger)' }}>*</span>
+                    </label>
+                    <textarea
+                      id="residentialAddress"
+                      name="residentialAddress"
+                      rows="2"
+                      className={`form-textarea ${errors.residentialAddress ? 'error' : ''}`}
+                      placeholder="Enter your complete residential address with city and pincode..."
+                      value={formData.residentialAddress}
+                      onChange={handleChange}
+                    />
+                    {errors.residentialAddress && <span className="field-error-msg">{errors.residentialAddress}</span>}
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="profession" className="form-label">
+                        Profession <span style={{ color: 'var(--text-muted)' }}>(Optional)</span>
+                      </label>
+                      <input
+                        id="profession"
+                        name="profession"
+                        type="text"
+                        className="form-input"
+                        placeholder="e.g. Software Engineer, Doctor, Advocate"
+                        value={formData.profession}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="professionPlace" className="form-label">
+                        Place of Your Profession <span style={{ color: 'var(--text-muted)' }}>(Optional)</span>
+                      </label>
+                      <input
+                        id="professionPlace"
+                        name="professionPlace"
+                        type="text"
+                        className="form-input"
+                        placeholder="e.g. Madurai, Chennai, Bengaluru"
+                        value={formData.professionPlace}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="transactionId" className="form-label">
+                        Transaction ID <span style={{ color: 'var(--text-muted)' }}>(Optional)</span>
+                      </label>
+                      <input
+                        id="transactionId"
+                        name="transactionId"
+                        type="text"
+                        className="form-input"
+                        placeholder="e.g. UPI / Bank Transaction Reference ID"
+                        value={formData.transactionId}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="contributionAmount" className="form-label">
+                        Amount Contributed (₹) <span style={{ color: 'var(--text-muted)' }}>(Optional)</span>
+                      </label>
+                      <input
+                        id="contributionAmount"
+                        name="contributionAmount"
+                        type="text"
+                        className="form-input"
+                        placeholder="e.g. ₹500, ₹1,000"
+                        value={formData.contributionAmount}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="alumniFriends" className="form-label">
+                      Please introduce your alumni friends to us
+                    </label>
+                    <textarea
+                      id="alumniFriends"
+                      name="alumniFriends"
+                      rows="4"
+                      className="form-textarea"
+                      placeholder="Share the names, batches, or contact details of your fellow St. Britto alumni friends you would like to introduce to us..."
+                      value={formData.alumniFriends}
+                      onChange={handleChange}
+                    />
+                  </div>
+
+                  <div style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'center' }}>
+                    <Button type="submit" variant="primary" size="lg" loading={isSubmitting} disabled={isSubmitting}>
+                      Register with Alumni Association
+                    </Button>
+                  </div>
+                </form>
+              )}
             </div>
 
-            {submittedData ? (
-              <div className="form-success-container">
-                <Alert
-                  type="success"
-                  title="Profile Validated & Recorded Successfully!"
-                  message={`Thank you, ${submittedData.fullName}! Your alumni profile details have been thoroughly validated and prepared for the Britto Alumni Directory.`}
+            <aside className="alumni-qr-card reveal-init stagger-2" aria-label="Alumni GPay UPI Payment QR Code">
+              <span className="section-tag">Scan &amp; Pay • GPay / UPI</span>
+              <h3 className="alumni-qr-title">Alumni Contribution QR Code</h3>
+              <p className="alumni-qr-desc">
+                Scan this official South Indian Bank UPI QR code using GPay, PhonePe, Paytm, or any UPI app to pay your Alumni Membership Fee (₹100) or contribute toward alumni initiatives, then enter your Transaction ID and Amount in the form.
+              </p>
+              <div className="alumni-qr-frame">
+                <img
+                  src={alumniQrImg}
+                  alt="St. Britto Alumni Association SBAAN GPay UPI QR Code"
+                  className="alumni-qr-img"
+                  loading="lazy"
                 />
-
-                <div className="submitted-summary-card">
-                  <h4>Submitted Profile Summary:</h4>
-                  <ul className="submitted-summary-list">
-                    <li><strong>Full Name:</strong> {submittedData.fullName}</li>
-                    <li><strong>Batch Year:</strong> {submittedData.batchYear}</li>
-                    <li><strong>Course / Group:</strong> {submittedData.courseGroup}</li>
-                    <li><strong>Email:</strong> {submittedData.email}</li>
-                    <li><strong>Phone:</strong> {submittedData.phoneNumber}</li>
-                    {submittedData.occupation && <li><strong>Occupation:</strong> {submittedData.occupation}</li>}
-                    {submittedData.organization && <li><strong>Organization:</strong> {submittedData.organization}</li>}
-                    {submittedData.location && <li><strong>Location:</strong> {submittedData.location}</li>}
-                    {submittedData.higherEducation && <li><strong>Higher Education:</strong> {submittedData.higherEducation}</li>}
-                  </ul>
-                </div>
-
-                <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-                  <Button variant="outline" onClick={handleReset}>
-                    Submit Another Response
-                  </Button>
-                </div>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="alumni-form" noValidate>
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="fullName" className="form-label">
-                      Full Name <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <input
-                      id="fullName"
-                      name="fullName"
-                      type="text"
-                      className={`form-input ${errors.fullName ? 'error' : ''}`}
-                      placeholder="e.g. R. Dilip Akash"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                    />
-                    {errors.fullName && <span className="field-error-msg">{errors.fullName}</span>}
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="batchYear" className="form-label">
-                      Year of Passing / Batch <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <input
-                      id="batchYear"
-                      name="batchYear"
-                      type="number"
-                      min="1968"
-                      max={currentYear}
-                      className={`form-input ${errors.batchYear ? 'error' : ''}`}
-                      placeholder={`1968 - ${currentYear}`}
-                      value={formData.batchYear}
-                      onChange={handleChange}
-                    />
-                    {errors.batchYear && <span className="field-error-msg">{errors.batchYear}</span>}
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="courseGroup" className="form-label">
-                      Course / Group Completed <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <input
-                      id="courseGroup"
-                      name="courseGroup"
-                      type="text"
-                      className={`form-input ${errors.courseGroup ? 'error' : ''}`}
-                      placeholder="e.g. Science / Biology, Computer Science, Commerce"
-                      value={formData.courseGroup}
-                      onChange={handleChange}
-                    />
-                    {errors.courseGroup && <span className="field-error-msg">{errors.courseGroup}</span>}
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="phoneNumber" className="form-label">
-                      Phone Number <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <input
-                      id="phoneNumber"
-                      name="phoneNumber"
-                      type="tel"
-                      className={`form-input ${errors.phoneNumber ? 'error' : ''}`}
-                      placeholder="e.g. 9876543210"
-                      value={formData.phoneNumber}
-                      onChange={handleChange}
-                    />
-                    {errors.phoneNumber && <span className="field-error-msg">{errors.phoneNumber}</span>}
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="email" className="form-label">
-                      Email Address <span style={{ color: 'var(--danger)' }}>*</span>
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      className={`form-input ${errors.email ? 'error' : ''}`}
-                      placeholder="your.name@example.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                    />
-                    {errors.email && <span className="field-error-msg">{errors.email}</span>}
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="occupation" className="form-label">
-                      Current Occupation / Designation <span style={{ color: 'var(--text-muted)' }}>(Optional)</span>
-                    </label>
-                    <input
-                      id="occupation"
-                      name="occupation"
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. Software Engineer, Doctor, Advocate"
-                      value={formData.occupation}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-
-                <div className="form-row">
-                  <div className="form-group">
-                    <label htmlFor="organization" className="form-label">Organization / Employer</label>
-                    <input
-                      id="organization"
-                      name="organization"
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. Government of Tamil Nadu / TCS"
-                      value={formData.organization}
-                      onChange={handleChange}
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="location" className="form-label">Current City & Country</label>
-                    <input
-                      id="location"
-                      name="location"
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. Madurai, Tamil Nadu, India"
-                      value={formData.location}
-                      onChange={handleChange}
-                    />
-                  </div>
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="higherEducation" className="form-label">Higher Education / Degrees Earned</label>
-                  <input
-                    id="higherEducation"
-                    name="higherEducation"
-                    type="text"
-                    className="form-input"
-                    placeholder="e.g. B.E. (CSE), M.Sc., Ph.D., M.B.B.S., B.Ed."
-                    value={formData.higherEducation}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label htmlFor="message" className="form-label">Fond School Memories / Message to Teachers & Students</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows="4"
-                    className="form-textarea"
-                    placeholder="Share cherished memories of teachers, scout rallies, sports victories, or words of encouragement for current Brittoites..."
-                    value={formData.message}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div style={{ marginTop: '1.25rem', display: 'flex', justifyContent: 'center' }}>
-                  <Button type="submit" variant="primary" size="lg" loading={isSubmitting} disabled={isSubmitting}>
-                    Register with Alumni Association
-                  </Button>
-                </div>
-              </form>
-            )}
+              <div className="alumni-qr-badge">
+                UPI ID: qr.sbaan@sib • St. Britto Alumni Association (SBAAN)
+              </div>
+            </aside>
           </div>
         </div>
       </section>

@@ -98,16 +98,17 @@ const SERVICE_WINGS = [
   {
     tag: 'NSS Unit',
     title: 'National Service Scheme (NSS)',
-    image: nssImg,
+    image: nss1Img,
     alt: 'NSS Community Volunteers',
     paragraphs: [
-      'NSS volunteers support road safety each morning so students can arrive at school safely, organise medical camps on campus and during special camps, and run anti-drug awareness programmes with police officers and the Singapenn (Women’s Safety) wing.',
+      'With the motto "Not Me But You," students of Classes 11 and 12 participate voluntarily and carry out various activities with great enthusiasm. Every year, the NSS students of our school adopt villages, interact with the villagers during a seven-day special camp, and perform many good deeds.',
     ],
     points: [
       'Every morning, dedicated NSS volunteers assist with traffic regulation and road safety near the school entrance, ensuring that all students arrive at school safely and smoothly.',
       'Volunteers actively organize and assist in general medical check-up camps on campus as well as during annual special camps, helping provide essential healthcare support to students and local residents.',
-      'Every year, a seven-day residential special camp is organized in a nearby adopted village, where students engage in community service, literacy drives, hygiene awareness, and rural development work.',
-      'Volunteers regularly participate in campus cleaning drives, tree plantation programmes, and plastic-free initiatives to maintain a green and healthy school environment.',
+      'Students carefully manage traffic and ensure safety so that students can arrive at school safely on the roads in the morning.',
+      'They conduct medical camps at the school and during special camps, providing various forms of assistance.',
+      'In collaboration with police officers, along with the anti-drug and Singapenn (Womens Safety) wing police personnel, they help school students act with awareness.'
     ],
   },
   {

@@ -50,6 +50,13 @@ export async function request(endpoint, options = {}) {
     ...fetchOptions
   } = options;
 
+  if (!endpoint.startsWith('http') && !API_BASE_URL) {
+    throw new ApiError(
+      'Backend API URL is not configured. Please set VITE_API_BASE_URL in client/.env.',
+      0
+    );
+  }
+
   const url = endpoint.startsWith('http') ? endpoint : `${API_BASE_URL}${endpoint}`;
   const headers = { ...extraHeaders };
 

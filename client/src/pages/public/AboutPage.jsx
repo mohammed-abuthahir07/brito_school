@@ -205,10 +205,19 @@ export const AboutPage = () => {
 
             <div className="timeline-item reveal-init stagger-5">
               <div className="timeline-dot" />
-              <div className="timeline-year">2023 – Present</div>
+              <div className="timeline-year">2023 – 2025</div>
               <h3 className="timeline-title">Smart Digital Pedagogy & State Triumphs</h3>
               <p className="timeline-desc">
-                Installation of interactive smart classrooms, cursive handwriting programs, and state-level victory in the Chief Minister's Trophy Basketball Tournament (₹3,00,000 award).
+                Installation of interactive smart classrooms, cursive handwriting programs, and state-level victory in the Chief Minister&apos;s Trophy Basketball Tournament (₹3,00,000 award).
+              </p>
+            </div>
+
+            <div className="timeline-item reveal-init stagger-6">
+              <div className="timeline-dot" />
+              <div className="timeline-year">2026 – Present</div>
+              <h3 className="timeline-title">Academic Excellence, State Honors & Digital Era</h3>
+              <p className="timeline-desc">
+                Achieving a 98% pass rate in HSC +2 (2025–2026), State Youth Festival honors in Villupattu, launching the official school website, and establishing the dedicated Alumni Association Office Room.
               </p>
             </div>
           </div>

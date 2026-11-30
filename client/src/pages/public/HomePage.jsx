@@ -22,6 +22,7 @@ import { API_BASE_URL } from '../../services/api';
 import { isAbortError } from '../../utils/userFacingError';
 import { useDailyKural } from '../../context/DailyKuralContext';
 import { useScrollReveal } from '../../utils/useScrollReveal';
+import { AnnouncementTicker } from '../../components/public/AnnouncementTicker';
 import { EmptyState } from '../../components/common/EmptyState';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { RetryPanel } from '../../components/common/RetryPanel';
@@ -209,6 +210,8 @@ export const HomePage = () => {
           </div>
         </div>
       </section>
+
+      <AnnouncementTicker />
 
       {/* =========================================================================
           SECTION 2: PATRON SAINT — SAINT ARULANANDAR (ST. BRITTO)
