@@ -6,7 +6,7 @@ const seedAdmin = async () => {
     console.log("🌱 Seeding Brito School Admin...");
 
     // 1. Hash the password securely using bcrypt
-    const plainPassword = "admin@123";
+    const plainPassword = "v8$K2#mP9@qL5!wX";
     const saltRounds = 10;
     const hashedPassword = await bcrypt.hash(plainPassword, saltRounds);
 
@@ -36,7 +36,7 @@ const seedAdmin = async () => {
 
     const values = [
       1,
-      "admin@britoschool.com",
+      "stbrittohrsecschool@gmail.com",
       hashedPassword,
       "9876543210",
       "St. Britto Hr. Sec. School",
@@ -50,8 +50,8 @@ const seedAdmin = async () => {
 
     console.log("✅ Admin seeded successfully!");
     console.log("----------------------------------------");
-    console.log("Email: admin@britoschool.com");
-    console.log("Password: admin@123");
+    console.log("Email: stbrittohrsecschool@gmail.com");
+    console.log("Password: v8$K2#mP9@qL5!wX");
     console.log("----------------------------------------");
     process.exit(0);
   } catch (error) {
@@ -61,3 +61,5 @@ const seedAdmin = async () => {
 };
 
 seedAdmin();
+
+// running code : node admin/seed/seedAdmin.js

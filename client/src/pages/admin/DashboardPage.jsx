@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { adminService } from '../../services/adminService';
 import { isAbortError } from '../../utils/userFacingError';
-import { activityYears, monthlyGalleryActivity } from '../../utils/galleryActivity';
+import { activityYears, clearGalleryActivity, monthlyGalleryActivity } from '../../utils/galleryActivity';
 import { GalleryActivityChart } from '../../components/admin/GalleryActivityChart';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { RetryPanel } from '../../components/common/RetryPanel';
@@ -46,6 +46,9 @@ export const DashboardPage = () => {
           setError('Dashboard data could not be read. Please try again.');
         }
         const list = Array.isArray(galleryRes?.galleries) ? galleryRes.galleries : [];
+        if (galleryRes?.success && list.length === 0) {
+          clearGalleryActivity();
+        }
         setGalleryItems(list);
         const years = activityYears(list);
         if (years.length && !years.includes(CURRENT_YEAR)) {
