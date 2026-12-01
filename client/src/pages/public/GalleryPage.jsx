@@ -7,7 +7,7 @@ import { useScrollReveal } from '../../utils/useScrollReveal';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { RetryPanel } from '../../components/common/RetryPanel';
 import { PageHero } from '../../components/public/PageHero';
-import studentsImg from '../../assets/School/students.jpg';
+import studentsImg from '../../assets/School/students.png';
 import { Button } from '../../components/common/Button';
 import { SafeImage } from '../../components/common/SafeImage';
 import {

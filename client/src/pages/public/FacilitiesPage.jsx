@@ -11,13 +11,13 @@ import nccImg from '../../assets/NCC/ncc.jpeg';
 import scoutsImg from '../../assets/Scouts/Scouts.jpg';
 import bandImg from '../../assets/Band/Band.jpeg';
 import jrcImg from '../../assets/JRC/JRC-Cadets.png';
-import nssImg from '../../assets/NSS/nss.jpg';
 import basketballImg from '../../assets/Sports/basketball.png';
 import nss1Img from '../../assets/NSS/nss1.png';
 import rrcImg from '../../assets/RRC/rcc.jpg';
-import independenceImg from '../../assets/School/independenceday.jpg';
+import independenceImg from '../../assets/School/independenceday.png';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 import { PageHero } from '../../components/public/PageHero';
+import drugimg from '../../assets/drugs/image.png'
 import {
   IconBuilding,
   IconChevronLeft,
@@ -120,6 +120,49 @@ const SERVICE_WINGS = [
       'The Red Ribbon Club (RRC) is a voluntary organization formed to create awareness about HIV and AIDS among school students. This club has been actively functioning in our school to empower students with accurate health information and social responsibility.',
       'Throughout the academic year, regular awareness sessions and peer-education classes are conducted for students. In these sessions, discussions and guidance are provided on healthy living, adolescent health, prevention of infectious diseases, blood donation awareness, and avoiding high-risk behaviors and substance abuse.',
       'To engage students creatively, various competitions such as essay writing, drawing, elocution, and quizzes are organized on health and social awareness themes. The club also observes World AIDS Day every year on December 1st by organizing awareness rallies, human chains, and pledge-taking ceremonies to spread the message to the wider community.',
+    ],
+  },
+];
+
+const SPECIALISED_CLUBS = [
+  {
+    tag: 'Anti-Drug Club',
+    title: 'Creating Awareness | Building a Drug-Free Future',
+    image: drugimg,
+    alt: 'Anti-Drug Club campus awareness',
+    paragraphs: [
+      'The Anti-Drug Club of our school is committed to spreading awareness about the harmful effects of drug abuse and inspiring students to lead healthy, responsible and drug-free lives. Under the guidance of Mr. A. Francis Manuel, Secretary of the Anti-Drug Club, various awareness activities are conducted to educate and empower students.',
+      'Awareness rallies, competitions, and informative talks by experts are organized to highlight the dangers of drug abuse and encourage students to make positive life choices. Through these initiatives, the club instils self-discipline, awareness and a sense of responsibility among students.',
+      '“Say No to Drugs..... Say Yes to Life!”',
+    ],
+  },
+  {
+    tag: 'YCS / YSM',
+    title: 'Young Students Movement / Young Catholic Students Movement',
+    image: officeImg,
+    alt: 'Young Students Movement and Young Catholic Students Movement',
+    paragraphs: [
+      'Aim: To create a new society',
+      'Explanation: Based on truth, justice, love, equality, and fraternity, students in society must develop themselves while also developing others to create a new society.',
+      'Everyone should live with dignity in society. Equality, justice, love, truth, and peace should all prevail. Every human being must respect their fellow human beings. Individual freedom must grow. All people must act in harmony. Creating a new society that encompasses all of these is the aim of our movement.',
+    ],
+  },
+  {
+    tag: 'Financial Literacy',
+    title: 'Finance Club',
+    image: prayerImg,
+    alt: 'Finance Club student assembly',
+    paragraphs: [
+      'Empowering secondary students with foundational financial literacy, savings disciplines, family budgeting ethics, and modern economic awareness.',
+    ],
+  },
+  {
+    tag: 'Fine Arts & Literature',
+    title: 'Cultural Activities & Arts',
+    image: independenceImg,
+    alt: 'Cultural activities and arts on campus',
+    paragraphs: [
+      'Annual theatrical productions, classical and folk music performances, Tamil literary debates, oratorical championships, and celebratory carnivals.',
     ],
   },
 ];
@@ -412,55 +455,7 @@ export const FacilitiesPage = () => {
             <h2 className="section-heading">Specialised Student Clubs</h2>
           </div>
 
-          <div className="secondary-clubs-grid">
-            <article className="secondary-club-card reveal-init stagger-1">
-              <div className="secondary-club-img-wrap">
-                <img src={prayerImg} alt="YCS and YSM student gathering" className="secondary-club-img" loading="lazy" />
-              </div>
-              <div className="secondary-club-body">
-                <h4 className="secondary-club-title">YCS & YSM</h4>
-                <p className="secondary-club-desc">
-                  Young Christian Students / Young Students Movement encourages analytical social awareness, moral leadership, self-reflection, and compassionate civic engagement.
-                </p>
-              </div>
-            </article>
-
-            <article className="secondary-club-card reveal-init stagger-2">
-              <div className="secondary-club-img-wrap">
-                <img src={nss1Img} alt="Anti-Drug Club campus awareness" className="secondary-club-img" loading="lazy" />
-              </div>
-              <div className="secondary-club-body">
-                <h4 className="secondary-club-title">Anti-Drug Club</h4>
-                <p className="secondary-club-desc">
-                  Active campus campaigns, informative seminars, and peer-to-peer dialogues promoting drug-free campuses, mental fitness, and wholesome lifestyle choices.
-                </p>
-              </div>
-            </article>
-
-            <article className="secondary-club-card reveal-init stagger-3">
-              <div className="secondary-club-img-wrap">
-                <img src={officeImg} alt="Finance Club academic work" className="secondary-club-img" loading="lazy" />
-              </div>
-              <div className="secondary-club-body">
-                <h4 className="secondary-club-title">Finance Club</h4>
-                <p className="secondary-club-desc">
-                  Empowering secondary students with foundational financial literacy, savings disciplines, family budgeting ethics, and modern economic awareness.
-                </p>
-              </div>
-            </article>
-
-            <article className="secondary-club-card reveal-init stagger-4">
-              <div className="secondary-club-img-wrap">
-                <img src={independenceImg} alt="Cultural activities and arts on campus" className="secondary-club-img" loading="lazy" />
-              </div>
-              <div className="secondary-club-body">
-                <h4 className="secondary-club-title">Cultural Activities & Arts</h4>
-                <p className="secondary-club-desc">
-                  Annual theatrical productions, classical and folk music performances, Tamil literary debates, oratorical championships, and celebratory carnivals.
-                </p>
-              </div>
-            </article>
-          </div>
+          <WingSlider items={SPECIALISED_CLUBS} ariaLabel="specialised student club" />
         </div>
       </section>
     </div>
