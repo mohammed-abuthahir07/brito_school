@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import groundImg from '../../assets/Infrastracture/Ground.jpg';
+import Auditorium from '../../assets/Infrastracture/Ground.jpg';
+import groundImg from '../../assets/Infrastracture/Auditorium.jpg';
 import sideviewImg from '../../assets/Infrastracture/Schoolsideview.jpg';
 import classroomImg from '../../assets/School/classrooms.jpg';
 import officeImg from '../../assets/School/office.avif';
@@ -14,7 +15,11 @@ import jrcImg from '../../assets/JRC/JRC-Cadets.png';
 import basketballImg from '../../assets/Sports/basketball.png';
 import nss1Img from '../../assets/NSS/nss1.png';
 import rrcImg from '../../assets/RRC/rcc.jpg';
-import independenceImg from '../../assets/School/independenceday.png';
+import ysm from '../../assets/Ysm/image.png'
+import physicsLabImg from '../../assets/Labs/physics.png';
+import chemistryLabImg from '../../assets/Labs/Chemistry.png';
+import bioLabImg from '../../assets/Labs/bio.png';
+import computerLabImg from '../../assets/Labs/computerLab.png';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 import { PageHero } from '../../components/public/PageHero';
 import drugimg from '../../assets/drugs/image.png'
@@ -139,7 +144,7 @@ const SPECIALISED_CLUBS = [
   {
     tag: 'YCS / YSM',
     title: 'Young Students Movement / Young Catholic Students Movement',
-    image: officeImg,
+    image: ysm,
     alt: 'Young Students Movement and Young Catholic Students Movement',
     paragraphs: [
       'Aim: To create a new society',
@@ -156,14 +161,37 @@ const SPECIALISED_CLUBS = [
       'Empowering secondary students with foundational financial literacy, savings disciplines, family budgeting ethics, and modern economic awareness.',
     ],
   },
+ 
+];
+
+const LABORATORIES = [
   {
-    tag: 'Fine Arts & Literature',
-    title: 'Cultural Activities & Arts',
-    image: independenceImg,
-    alt: 'Cultural activities and arts on campus',
-    paragraphs: [
-      'Annual theatrical productions, classical and folk music performances, Tamil literary debates, oratorical championships, and celebratory carnivals.',
-    ],
+    image: physicsLabImg,
+    alt: 'Physics Laboratory',
+    title: 'Physics Laboratory',
+    description:
+      'Well-equipped physics lab with precision optics, electronics, mechanics, and measurement apparatus supporting practical higher secondary experiments.',
+  },
+  {
+    image: chemistryLabImg,
+    alt: 'Chemistry Laboratory',
+    title: 'Chemistry Laboratory',
+    description:
+      'Modern chemistry laboratory featuring safe analytical workstations, titration setups, reagents, and fume ventilation for hands-on chemical analysis.',
+  },
+  {
+    image: bioLabImg,
+    alt: 'Biology Laboratory',
+    title: 'Biology Laboratory',
+    description:
+      'Dedicated botany and zoology lab equipped with compound microscopes, preserved specimens, anatomical models, and slide preparation stations.',
+  },
+  {
+    image: computerLabImg,
+    alt: 'Computer Science Laboratory',
+    title: 'Computer Science Laboratory',
+    description:
+      'High-speed computing lab with networked workstations, programming environments, and interactive digital tools for practical IT and coding education.',
   },
 ];
 
@@ -319,7 +347,7 @@ export const FacilitiesPage = () => {
           <div className="infra-grid">
             <article className="infra-card reveal-init stagger-1">
               <div className="infra-img-wrapper">
-                <img src={groundImg} alt="Spacious School Grounds" className="infra-img" loading="lazy" />
+                <img src={Auditorium} alt="Spacious School Grounds" className="infra-img" loading="lazy" />
               </div>
               <div className="infra-body">
                 <h3 className="infra-title">Spacious Athletic Grounds</h3>
@@ -456,6 +484,35 @@ export const FacilitiesPage = () => {
           </div>
 
           <WingSlider items={SPECIALISED_CLUBS} ariaLabel="specialised student club" />
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION 3: ACADEMIC LABORATORIES
+          ========================================================================= */}
+      <section className="labs-section reveal-init" aria-label="Science and Computer Laboratories">
+        <div className="container">
+          <div className="section-header-center">
+            <span className="section-tag">Practical Learning</span>
+            <h2 className="section-heading">Science &amp; Computer Laboratories</h2>
+            <p className="facilities-section-lead">
+              Dedicated higher secondary laboratories providing hands-on experimentation, scientific inquiry, and practical computing skills.
+            </p>
+          </div>
+
+          <div className="labs-grid">
+            {LABORATORIES.map((lab, idx) => (
+              <article key={lab.title} className={`infra-card reveal-init stagger-${idx + 1}`}>
+                <div className="infra-img-wrapper">
+                  <img src={lab.image} alt={lab.alt} className="infra-img" loading="lazy" />
+                </div>
+                <div className="infra-body">
+                  <h3 className="infra-title">{lab.title}</h3>
+                  <p className="infra-desc">{lab.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </div>

@@ -654,6 +654,39 @@
   }
 }
 
+/* ==========================================================================
+   ACADEMIC LABORATORIES GRID (4 CARDS)
+   ========================================================================== */
+.labs-section {
+  padding: 4.5rem 0 5rem;
+  background-color: #ffffff;
+  border-top: 1px solid var(--sandal-200);
+}
+
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 1100px) {
+  .labs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .labs-section {
+    padding: 3.25rem 0 3.75rem;
+  }
+
+  .labs-grid {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+}
+
 @media (hover: none) {
   .infra-card:hover,
   .club-feature-card:hover,

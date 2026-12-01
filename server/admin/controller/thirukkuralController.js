@@ -1,7 +1,8 @@
 const {
+  getTotalKuralsCount,
   getAllKurals,
   getKuralById,
-  publishDailyKural,
+  createKural,
   updateKural,
   deleteKural,
 } = require("../model/thirukkuralModel");
@@ -10,10 +11,18 @@ const { contentCache } = require("../utils/cache");
 
 const listKurals = async (req, res) => {
   try {
-    const kurals = await getAllKurals(parseListPagination(req.query));
+    const pagination = parseListPagination(req.query);
+    const [kurals, total] = await Promise.all([
+      getAllKurals(pagination),
+      getTotalKuralsCount(),
+    ]);
     return res.status(200).json({
       success: true,
       count: kurals.length,
+      total,
+      page: pagination ? pagination.page : 1,
+      limit: pagination ? pagination.limit : total || kurals.length,
+      totalPages: pagination ? Math.max(1, Math.ceil(total / pagination.limit)) : 1,
       kurals,
     });
   } catch (error) {
@@ -36,30 +45,21 @@ const addKural = async (req, res) => {
       });
     }
 
-    const testDate =
-      process.env.NODE_ENV === "test" ? req.headers["x-test-kolkata-date"] : undefined;
-
-    const published = await publishDailyKural({
-      kuralNumber: kural_number,
-      tamilText: tamil_text,
-      englishMeaning: english_meaning,
-      explanation,
-      displayDate: testDate,
-    });
+    const insertId = await createKural(
+      kural_number,
+      tamil_text,
+      english_meaning,
+      explanation
+    );
     contentCache.invalidate("thirukkural");
 
-    const saved = await getKuralById(published.id);
+    const saved = await getKuralById(insertId);
 
     return res.status(200).json({
       success: true,
-      message:
-        published.action === "updated"
-          ? "Today's Thirukkural was replaced successfully!"
-          : published.action === "replaced"
-            ? "Daily Thirukkural replaced successfully!"
-            : "Thirukkural added successfully!",
+      message: "Thirukkural added successfully!",
       kural: saved || {
-        id: published.id,
+        id: insertId,
         kural_number,
         tamil_text,
         english_meaning,

@@ -29,6 +29,15 @@ export const publicService = {
     return request(endpoint, { method: 'GET', ...options });
   },
 
+  async registerAlumni(data, options = {}) {
+    return request('/api/public/alumni/register', {
+      method: 'POST',
+      body: data,
+      timeoutMs: 20000,
+      ...options,
+    });
+  },
+
   async checkHealth(options = {}) {
     return request('/health', { method: 'GET', timeoutMs: 8000, ...options });
   },

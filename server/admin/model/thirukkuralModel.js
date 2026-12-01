@@ -25,6 +25,33 @@ const toKolkataDate = (value) => {
   return new Date(value).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 };
 
+const DEFAULT_ROTATION_START_DATE = "2026-12-01";
+const MS_PER_DAY = 86400000;
+
+const parseIsoDateUtcMs = (dateStr) => {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  return Date.UTC(year, month - 1, day);
+};
+
+const getDailyRotationOffset = (total, displayDate) => {
+  if (!total || total <= 1) {
+    return 0;
+  }
+  const todayStr = kolkataDateString(displayDate);
+  const startStr = kolkataDateString(
+    process.env.THIRUKKURAL_START_DATE || DEFAULT_ROTATION_START_DATE
+  );
+  const diffDays = Math.round(
+    (parseIsoDateUtcMs(todayStr) - parseIsoDateUtcMs(startStr)) / MS_PER_DAY
+  );
+  return ((diffDays % total) + total) % total;
+};
+
+const getTotalKuralsCount = async () => {
+  const [rows] = await pool.query("SELECT COUNT(*) AS total FROM thirukkural");
+  return Number(rows[0]?.total || 0);
+};
+
 const getAllKurals = async (pagination = null) => {
   const query = applyPagination(
     `SELECT ${KURAL_COLUMNS} FROM thirukkural ORDER BY kural_number ASC`,
@@ -56,12 +83,17 @@ const getKuralByNumber = async (kuralNumber) => {
   return rows[0];
 };
 
-const getDailyKural = async () => {
+const getDailyKural = async (displayDate) => {
+  const total = await getTotalKuralsCount();
+  if (total === 0) {
+    return null;
+  }
+  const offset = getDailyRotationOffset(total, displayDate);
   const query = `
     SELECT ${KURAL_COLUMNS}
     FROM thirukkural
-    ORDER BY created_at DESC, id DESC
-    LIMIT 1
+    ORDER BY kural_number ASC
+    LIMIT 1 OFFSET ${offset}
   `;
   const [rows] = await pool.query(query);
   return rows[0] || null;
@@ -197,6 +229,7 @@ const publishDailyKural = async ({
 
 module.exports = {
   kolkataDateString,
+  getTotalKuralsCount,
   getAllKurals,
   getKuralById,
   getKuralByNumber,

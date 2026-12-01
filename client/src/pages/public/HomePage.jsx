@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import vollyball from '../../assets/Sports/vollyball.jpg'
 import entranceImg from '../../assets/School/Entrence.jpg';
 import managerImg from '../../assets/Manager/manager.png';
 import corresImg from '../../assets/Corresponent/corres.jpg';
 import headmasterImg from '../../assets/Headmaster/image.png';
 import britoImg from '../../assets/Brito/brito.jpeg';
 import britoPortraitImg from '../../assets/Brito/img4.jpg';
-import independenceImg from '../../assets/School/independenceday.jpg';
 import prayerImg from '../../assets/School/prayers.jpg';
 import classroomImg from '../../assets/School/classrooms.jpg';
-import basketballImg from '../../assets/Sports/image.png';
+import basketballImg from '../../assets/Sports/baskett.jpg';
 import nccImg from '../../assets/NCC/ncc.jpeg';
 import bandImg from '../../assets/Band/Band.jpeg';
 import groundImg from '../../assets/Infrastracture/Ground.jpg';
@@ -26,6 +26,7 @@ import { AnnouncementTicker } from '../../components/public/AnnouncementTicker';
 import { EmptyState } from '../../components/common/EmptyState';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import { RetryPanel } from '../../components/common/RetryPanel';
+
 import {
   IconCalendar,
   IconDownload,
@@ -435,12 +436,12 @@ export const HomePage = () => {
 
             <div className="vibrancy-card reveal-init stagger-5">
               <div className="vibrancy-img-frame">
-                <img src={independenceImg} alt="Independence Day Parade" loading="lazy" />
+                <img src={vollyball} alt="Volleyball Court & Student Practice" loading="lazy" />
               </div>
               <div className="vibrancy-card-body">
-                <span className="vibrancy-tag">Patriotism & Culture</span>
-                <h4>National Observances & Parades</h4>
-                <p>Ceremonial flag hoisting, march-pasts, and cultural presentations celebrating our national unity and secular heritage.</p>
+                <span className="vibrancy-tag">Volleyball</span>
+                <h4>Volleyball Arena & Team Spirit</h4>
+                <p>Dedicated volleyball court fostering agility, teamwork, daily match practice, and competitive inter-school tournament excellence.</p>
               </div>
             </div>
 

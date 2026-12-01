@@ -1,5 +1,5 @@
 import React from 'react';
-import classroomImg from '../../assets/School/classrooms.jpg';
+import classroomImg from '../../assets/School/classroom1.jpg';
 import staffsImg from '../../assets/Staffs/img1.jpg';
 import britoImg from '../../assets/Brito/brito.jpeg';
 import britoPortraitImg from '../../assets/Brito/img4.jpg';

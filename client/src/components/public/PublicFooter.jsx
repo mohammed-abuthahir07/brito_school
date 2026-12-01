@@ -61,17 +61,11 @@ export const PublicFooter = () => {
               </div>
               <div className="footer-contact-item">
                 <IconPhone size={18} className="footer-contact-icon" />
-                <span>Madurai Catholic Archdiocese Educational Council</span>
+                <span>0452-2362257</span>
               </div>
               <div className="footer-contact-item">
                 <IconMail size={18} className="footer-contact-icon" />
-                <span>stbrittoschoolmadurai@gmail.com</span>
-              </div>
-              <div style={{ marginTop: '0.75rem' }}>
-                <Link to="/admin/login" className="footer-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--accent-gold)' }}>
-                  <IconLock size={15} />
-                  <span>Administrator Portal</span>
-                </Link>
+                <span>stbrittohrsecschool@gmail.com</span>
               </div>
             </div>
           </div>

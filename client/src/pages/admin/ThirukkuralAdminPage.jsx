@@ -9,20 +9,41 @@ import { EmptyState } from '../../components/common/EmptyState';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner';
 import {
   IconBookOpen,
-  IconPlus,
   IconEdit,
   IconTrash,
   IconRefresh,
+  IconChevronLeft,
+  IconChevronRight,
 } from '../../components/common/Icons';
 import './ThirukkuralAdminPage.css';
+
+const PAGE_SIZE = 10;
+
+const getPageNumbers = (currentPage, totalPages) => {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
+  }
+  const pages = [1];
+  const start = Math.max(2, currentPage - 1);
+  const end = Math.min(totalPages - 1, currentPage + 1);
+
+  if (start > 2) pages.push('ellipsis-start');
+  for (let p = start; p <= end; p += 1) {
+    pages.push(p);
+  }
+  if (end < totalPages - 1) pages.push('ellipsis-end');
+  pages.push(totalPages);
+  return pages;
+};
 
 export const ThirukkuralAdminPage = () => {
   const [kurals, setKurals] = useState([]);
   const [loading, setLoading] = useState(true);
   const [alert, setAlert] = useState(null);
   const [search, setSearch] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Modal State (Add or Edit)
+  // Modal State (Edit)
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
   const [formData, setFormData] = useState({
@@ -63,18 +84,6 @@ export const ThirukkuralAdminPage = () => {
     fetchKurals(controller.signal);
     return () => controller.abort();
   }, []);
-
-  const openAddModal = () => {
-    setEditingItem(null);
-    setFormData({
-      kural_number: '',
-      tamil_text: '',
-      english_meaning: '',
-      explanation: '',
-    });
-    setFormErrors({});
-    setModalOpen(true);
-  };
 
   const openEditModal = (item) => {
     setEditingItem(item);
@@ -157,6 +166,20 @@ export const ThirukkuralAdminPage = () => {
     );
   });
 
+  const totalPages = Math.max(1, Math.ceil(filteredKurals.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * PAGE_SIZE;
+  const paginatedKurals = filteredKurals.slice(startIndex, startIndex + PAGE_SIZE);
+  const showingFrom = filteredKurals.length === 0 ? 0 : startIndex + 1;
+  const showingTo = Math.min(startIndex + PAGE_SIZE, filteredKurals.length);
+  const pageNumbers = getPageNumbers(safePage, totalPages);
+
+  const handlePageChange = (page) => {
+    if (page < 1 || page > totalPages || page === safePage) return;
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="admin-page-container">
       {alert && (
@@ -175,26 +198,24 @@ export const ThirukkuralAdminPage = () => {
             className="search-input"
             placeholder="Search by Kural number, Tamil text, or meaning..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1);
+            }}
           />
         </div>
 
         <div className="admin-action-buttons">
+          <span className="kural-auto-badge">
+            Auto-Daily • {kurals.length} Kurals
+          </span>
           <Button
             variant="outline"
             size="md"
             icon={<IconRefresh size={16} />}
-            onClick={fetchKurals}
+            onClick={() => fetchKurals()}
           >
             Refresh
-          </Button>
-          <Button
-            variant="primary"
-            size="md"
-            icon={<IconPlus size={16} />}
-            onClick={openAddModal}
-          >
-            Publish Daily Kural
           </Button>
         </div>
       </div>
@@ -208,17 +229,17 @@ export const ThirukkuralAdminPage = () => {
           description={
             search
               ? 'No verses match your search criteria.'
-              : 'Publish the daily Thirukkural verse to display on the public website for students and visitors.'
-          }
-          action={
-            <Button variant="primary" size="sm" onClick={openAddModal}>
-              Publish First Kural
-            </Button>
+              : 'No Thirukkural verses are currently loaded in the database.'
           }
         />
       ) : (
         <div>
-          {filteredKurals.map((k) => (
+          <div className="kural-pagination-summary">
+            Showing <strong>{showingFrom}–{showingTo}</strong> of <strong>{filteredKurals.length}</strong> Kurals
+            {totalPages > 1 && ` • Page ${safePage} of ${totalPages}`}
+          </div>
+
+          {paginatedKurals.map((k) => (
             <article key={k.id} className="kural-card-admin">
               <div className="kural-admin-header">
                 <span className="kural-number-badge">குறள் {k.kural_number}</span>
@@ -261,6 +282,50 @@ export const ThirukkuralAdminPage = () => {
               )}
             </article>
           ))}
+
+          {totalPages > 1 && (
+            <nav className="kural-pagination" aria-label="Thirukkural pagination">
+              <button
+                type="button"
+                className="kural-page-btn kural-page-nav"
+                onClick={() => handlePageChange(safePage - 1)}
+                disabled={safePage === 1}
+              >
+                <IconChevronLeft size={16} />
+                <span>Previous</span>
+              </button>
+
+              <div className="kural-page-numbers">
+                {pageNumbers.map((pageItem) =>
+                  typeof pageItem === 'number' ? (
+                    <button
+                      key={pageItem}
+                      type="button"
+                      className={`kural-page-btn ${pageItem === safePage ? 'active' : ''}`}
+                      onClick={() => handlePageChange(pageItem)}
+                      aria-current={pageItem === safePage ? 'page' : undefined}
+                    >
+                      {pageItem}
+                    </button>
+                  ) : (
+                    <span key={pageItem} className="kural-page-ellipsis" aria-hidden="true">
+                      …
+                    </span>
+                  )
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="kural-page-btn kural-page-nav"
+                onClick={() => handlePageChange(safePage + 1)}
+                disabled={safePage === totalPages}
+              >
+                <span>Next</span>
+                <IconChevronRight size={16} />
+              </button>
+            </nav>
+          )}
         </div>
       )}
 

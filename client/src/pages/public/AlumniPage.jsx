@@ -8,30 +8,53 @@ import { PageHero } from '../../components/public/PageHero';
 import { Button } from '../../components/common/Button';
 import { Alert } from '../../components/common/Alert';
 import { IconUsers } from '../../components/common/Icons';
+import { publicService } from '../../services/publicService';
 import './AlumniPage.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
+
+const getDayFromIsoDate = (dateStr) => {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long' });
+};
+
+const getTodayDefaults = () => {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const submissionDate = `${y}-${m}-${d}`;
+  return {
+    submissionDate,
+    submissionDay: getDayFromIsoDate(submissionDate),
+  };
+};
+
+const createInitialFormData = () => ({
+  fullName: '',
+  dob: '',
+  batchYear: '',
+  residentialAddress: '',
+  whatsappNumber: '',
+  mobileNumber: '',
+  email: '',
+  profession: '',
+  professionPlace: '',
+  transactionId: '',
+  contributionAmount: '',
+  alumniFriends: '',
+  ...getTodayDefaults(),
+});
 
 export const AlumniPage = () => {
   const currentYear = CURRENT_YEAR;
   useScrollReveal();
 
-  const [formData, setFormData] = useState({
-    fullName: '',
-    dob: '',
-    batchYear: '',
-    residentialAddress: '',
-    whatsappNumber: '',
-    mobileNumber: '',
-    email: '',
-    profession: '',
-    professionPlace: '',
-    transactionId: '',
-    contributionAmount: '',
-    alumniFriends: '',
-  });
+  const [formData, setFormData] = useState(createInitialFormData);
 
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedData, setSubmittedData] = useState(null);
 
@@ -67,40 +90,44 @@ export const AlumniPage = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => {
+      if (name === 'submissionDate') {
+        return {
+          ...prev,
+          submissionDate: value,
+          submissionDay: getDayFromIsoDate(value) || prev.submissionDay,
+        };
+      }
+      return { ...prev, [name]: value };
+    });
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: null }));
     }
+    if (submitError) {
+      setSubmitError('');
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate() || isSubmitting) return;
 
     setIsSubmitting(true);
-    // Simulate natural processing delay while adhering strictly to client-side rule
-    setTimeout(() => {
+    setSubmitError('');
+    try {
+      await publicService.registerAlumni(formData);
       setSubmittedData({ ...formData });
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to submit registration right now. Please try again.');
+    } finally {
       setIsSubmitting(false);
-    }, 400);
+    }
   };
 
   const handleReset = () => {
-    setFormData({
-      fullName: '',
-      dob: '',
-      batchYear: '',
-      residentialAddress: '',
-      whatsappNumber: '',
-      mobileNumber: '',
-      email: '',
-      profession: '',
-      professionPlace: '',
-      transactionId: '',
-      contributionAmount: '',
-      alumniFriends: '',
-    });
+    setFormData(createInitialFormData());
     setErrors({});
+    setSubmitError('');
     setSubmittedData(null);
   };
 
@@ -289,6 +316,8 @@ export const AlumniPage = () => {
                   <div className="submitted-summary-card">
                     <h4>Submitted Profile Summary:</h4>
                     <ul className="submitted-summary-list">
+                      <li><strong>Date:</strong> {submittedData.submissionDate}</li>
+                      <li><strong>Day:</strong> {submittedData.submissionDay}</li>
                       <li><strong>Name:</strong> {submittedData.fullName}</li>
                       <li><strong>DOB:</strong> {submittedData.dob}</li>
                       <li><strong>Year of Students:</strong> {submittedData.batchYear}</li>
@@ -314,6 +343,45 @@ export const AlumniPage = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="alumni-form" noValidate>
+                  {submitError && (
+                    <Alert
+                      type="danger"
+                      title="Submission Failed"
+                      message={submitError}
+                      onClose={() => setSubmitError('')}
+                    />
+                  )}
+
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="submissionDate" className="form-label">
+                        Today&apos;s Date
+                      </label>
+                      <input
+                        id="submissionDate"
+                        name="submissionDate"
+                        type="date"
+                        className="form-input"
+                        value={formData.submissionDate}
+                        onChange={handleChange}
+                      />
+                    </div>
+
+                    <div className="form-group">
+                      <label htmlFor="submissionDay" className="form-label">
+                        Day
+                      </label>
+                      <input
+                        id="submissionDay"
+                        name="submissionDay"
+                        type="text"
+                        className="form-input"
+                        placeholder="e.g. Tuesday"
+                        value={formData.submissionDay}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  </div>
                   <div className="form-row">
                     <div className="form-group">
                       <label htmlFor="fullName" className="form-label">

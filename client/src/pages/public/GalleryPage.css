@@ -63,7 +63,7 @@
 
 .gallery-placeholder-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   margin-bottom: 1.75rem;
 }
@@ -87,13 +87,8 @@
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-}
-
-.gallery-grid.has-feature .gallery-card:first-child {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .gallery-card {
@@ -112,13 +107,8 @@
 
 .gallery-card-img-wrapper {
   position: relative;
-  height: 260px;
+  height: 240px;
   overflow: hidden;
-}
-
-.gallery-grid.has-feature .gallery-card:first-child .gallery-card-img-wrapper {
-  height: 100%;
-  min-height: 540px;
 }
 
 .gallery-card-img {
@@ -186,8 +176,9 @@
 }
 
 .lightbox-content {
-  max-width: 980px;
-  width: 100%;
+  width: fit-content;
+  min-width: min(340px, 92vw);
+  max-width: min(980px, 94vw);
   max-height: 90vh;
   display: flex;
   flex-direction: column;
@@ -237,7 +228,7 @@
 }
 
 .lightbox-image-container {
-  max-height: 64vh;
+  max-height: 68vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -245,8 +236,11 @@
 }
 
 .lightbox-img {
-  max-width: 100%;
-  max-height: 64vh;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(980px, 94vw);
+  max-height: 68vh;
   object-fit: contain;
 }
 
@@ -278,20 +272,10 @@
   margin: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .gallery-grid,
   .gallery-placeholder-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .gallery-grid.has-feature .gallery-card:first-child {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
-
-  .gallery-grid.has-feature .gallery-card:first-child .gallery-card-img-wrapper {
-    min-height: 280px;
-    height: 280px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -301,12 +285,7 @@
     grid-template-columns: 1fr;
   }
 
-  .gallery-grid.has-feature .gallery-card:first-child {
-    grid-column: span 1;
-  }
-
-  .gallery-card-img-wrapper,
-  .gallery-grid.has-feature .gallery-card:first-child .gallery-card-img-wrapper {
+  .gallery-card-img-wrapper {
     height: 230px;
     min-height: 230px;
   }
@@ -318,12 +297,14 @@
 
   .lightbox-content {
     max-height: 88dvh;
+    max-width: 94vw;
     border-radius: 16px;
   }
 
   .lightbox-image-container,
   .lightbox-img {
-    max-height: 52dvh;
+    max-width: 94vw;
+    max-height: 55dvh;
   }
 
   .lightbox-caption {

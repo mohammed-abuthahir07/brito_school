@@ -63,6 +63,88 @@
   border-radius: var(--radius-sm);
 }
 
+.kural-auto-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  background-color: var(--brown-50);
+  border: 1px solid var(--brown-200);
+  color: var(--brown-800);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kural-pagination-summary {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.kural-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.kural-page-numbers {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.kural-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kural-page-btn:hover:not(:disabled) {
+  border-color: var(--brown-400);
+  background-color: var(--brown-50);
+  color: var(--brown-800);
+}
+
+.kural-page-btn.active {
+  background-color: var(--brown-700);
+  border-color: var(--brown-700);
+  color: #ffffff;
+}
+
+.kural-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kural-page-ellipsis {
+  padding: 0 0.35rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
   .kural-card-admin {
     padding: 1.1rem;
@@ -76,5 +158,14 @@
   .kural-tamil-display {
     font-size: 1.02rem;
     padding: 0.85rem 1rem;
+  }
+
+  .kural-pagination {
+    justify-content: center;
+    padding: 0.85rem;
+  }
+
+  .kural-page-nav span {
+    display: none;
   }
 }
