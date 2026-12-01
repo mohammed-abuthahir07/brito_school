@@ -150,7 +150,7 @@ export const ProfileAdminPage = () => {
           <div className="profile-quick-details">
             <div className="profile-detail-row">
               <span className="detail-label">Login Account Email</span>
-              <span className="detail-val">{profile?.email || 'admin@britoschool.com'}</span>
+              <span className="detail-val">{profile?.email || 'stbrittohrsecschool@gmail.com'}</span>
             </div>
 
             <div className="profile-detail-row">
@@ -209,7 +209,7 @@ export const ProfileAdminPage = () => {
                 name="alternative_email"
                 type="email"
                 className="form-input"
-                placeholder="e.g. altadmin@britoschool.com"
+                placeholder="e.g. stbrittohrsecschool@gmail.com"
                 value={formData.alternative_email}
                 onChange={handleChange}
                 disabled={saving || redirecting}

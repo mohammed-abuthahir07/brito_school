@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { adminService } from '../../services/adminService';
 import { isAbortError } from '../../utils/userFacingError';
 import { Button } from '../../components/common/Button';
@@ -156,20 +156,26 @@ export const ThirukkuralAdminPage = () => {
     }
   };
 
-  const filteredKurals = kurals.filter((item) => {
-    const term = search.toLowerCase();
-    return (
-      item.kural_number?.toString().includes(term) ||
-      item.tamil_text?.toLowerCase().includes(term) ||
-      item.english_meaning?.toLowerCase().includes(term) ||
-      item.explanation?.toLowerCase().includes(term)
-    );
-  });
+  const filteredKurals = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return kurals;
+    return kurals.filter((item) => {
+      return (
+        item.kural_number?.toString().includes(term) ||
+        item.tamil_text?.toLowerCase().includes(term) ||
+        item.english_meaning?.toLowerCase().includes(term) ||
+        item.explanation?.toLowerCase().includes(term)
+      );
+    });
+  }, [kurals, search]);
 
   const totalPages = Math.max(1, Math.ceil(filteredKurals.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
   const startIndex = (safePage - 1) * PAGE_SIZE;
-  const paginatedKurals = filteredKurals.slice(startIndex, startIndex + PAGE_SIZE);
+  const paginatedKurals = useMemo(
+    () => filteredKurals.slice(startIndex, startIndex + PAGE_SIZE),
+    [filteredKurals, startIndex],
+  );
   const showingFrom = filteredKurals.length === 0 ? 0 : startIndex + 1;
   const showingTo = Math.min(startIndex + PAGE_SIZE, filteredKurals.length);
   const pageNumbers = getPageNumbers(safePage, totalPages);

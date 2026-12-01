@@ -303,6 +303,14 @@ app.use("/api/admin", dashboardRoutes);
 
 if (process.env.SERVE_CLIENT === "true" || process.env.SERVE_CLIENT === "1") {
   const clientDist = path.join(__dirname, "..", "client", "dist");
+  app.use(
+    "/assets",
+    express.static(path.join(clientDist, "assets"), {
+      maxAge: "365d",
+      immutable: true,
+      etag: true,
+    })
+  );
   app.use(express.static(clientDist, { index: false, maxAge: "1h" }));
   app.use((req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") {

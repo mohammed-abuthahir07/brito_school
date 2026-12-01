@@ -40,9 +40,9 @@ const seedAdmin = async () => {
       hashedPassword,
       "9876543210",
       "St. Britto Hr. Sec. School",
-      "admin@stbritoschool.com",
-      "8012693457",
-      "8012693457",
+      "stbrittohrsecschool@gmail.com",
+      "0452-2362257",
+      "0452-2362257",
       "Aarappalayam madurai"
     ];
 

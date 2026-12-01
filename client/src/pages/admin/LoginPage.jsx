@@ -148,7 +148,7 @@ export const LoginPage = () => {
                   id="loginEmail"
                   type="email"
                   className="form-input"
-                  placeholder="admin@britoschool.com"
+                  placeholder="stbrittohrsecschool@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   autoComplete="email"

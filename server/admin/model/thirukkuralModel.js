@@ -25,7 +25,7 @@ const toKolkataDate = (value) => {
   return new Date(value).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 };
 
-const DEFAULT_ROTATION_START_DATE = "2026-12-01";
+const DEFAULT_ROTATION_START_DATE = process.env.THIRUKKURAL_START_DATE;
 const MS_PER_DAY = 86400000;
 
 const parseIsoDateUtcMs = (dateStr) => {

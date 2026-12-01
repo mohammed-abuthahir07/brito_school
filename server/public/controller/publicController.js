@@ -273,7 +273,7 @@ const registerAlumni = async (req, res) => {
       });
     }
 
-    const receiverEmail = process.env.ALUMNI_RECEIVER_EMAIL || "brittoin1968@gmail.com";
+    const receiverEmail = process.env.ALUMNI_RECEIVER_EMAIL || "stbrittohrsecschool@gmail.com";
     if (!receiverEmail || !process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
       return res.status(500).json({
         success: false,

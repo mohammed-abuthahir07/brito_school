@@ -132,7 +132,7 @@ export const ForgotPasswordPage = () => {
                   id="forgotEmail"
                   type="email"
                   className="form-input"
-                  placeholder="admin@britoschool.com"
+                  placeholder="stbrittohrsecschool@gmail.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required

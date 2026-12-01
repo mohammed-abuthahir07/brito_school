@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import schoolLogo from '../../assets/Logo/Schoollogo.jpg';
-import { IconMapPin, IconPhone, IconMail, IconLock } from '../common/Icons';
+import { IconMapPin, IconPhone, IconMail } from '../common/Icons';
 import './PublicFooter.css';
 
 const CURRENT_YEAR = new Date().getFullYear();

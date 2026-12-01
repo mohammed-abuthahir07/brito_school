@@ -258,7 +258,12 @@ const WingSlider = ({ items, ariaLabel }) => {
             aria-hidden={itemIndex !== index}
           >
             <div className="wing-slide-media">
-              <img src={item.image} alt={item.alt} />
+              <img
+                src={item.image}
+                alt={item.alt}
+                loading={itemIndex === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
             </div>
             <div className="wing-slide-copy">
               <span className="wing-slide-tag">{item.tag}</span>
@@ -504,7 +509,7 @@ export const FacilitiesPage = () => {
             {LABORATORIES.map((lab, idx) => (
               <article key={lab.title} className={`infra-card reveal-init stagger-${idx + 1}`}>
                 <div className="infra-img-wrapper">
-                  <img src={lab.image} alt={lab.alt} className="infra-img" loading="lazy" />
+                  <img src={lab.image} alt={lab.alt} className="infra-img" loading="lazy" decoding="async" />
                 </div>
                 <div className="infra-body">
                   <h3 className="infra-title">{lab.title}</h3>
