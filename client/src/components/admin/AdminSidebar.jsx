@@ -39,7 +39,7 @@ export const AdminSidebar = ({ isOpen = false, onClose = () => {} }) => {
         <img src={schoolLogo} alt="Logo" className="admin-logo-img" />
         <div className="admin-brand-info">
           <span className="admin-brand-name">St. Britto Portal</span>
-          <span className="admin-brand-badge">Administrative Suite</span>
+          <span className="admin-brand-badge">Administrative </span>
         </div>
         <button
           type="button"
