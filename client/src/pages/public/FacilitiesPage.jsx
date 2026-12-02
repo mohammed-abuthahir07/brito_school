@@ -71,10 +71,10 @@ const YOUTH_WINGS = [
       'From the time the Britto Band Troupe was founded, the following teachers have served as secretaries and guided the troupe wonderfully:',
     ],
     points: [
-      '1994–1999: Teacher Mr. A. Carlos Justin',
-      '1999–2008: Teacher Mr. A. Louis Amalraj',
-      '2008–2017: Teacher Mr. M. S. Agnel Cretus',
-      '2017–present: Teacher Mr. K. Jeyaseelan has been serving as the secretary of the Britto Band Troupe and leading it wonderfully',
+      '1994-1999: Teacher Mr. A. Carlos Justin',
+      '1999-2008: Teacher Mr. A. Louis Amalraj',
+      '2008-2017: Teacher Mr. M. S. Agnel Cretus',
+      '2017-present: Teacher Mr. K. Jeyaseelan has been serving as the secretary of the Britto Band Troupe and leading it wonderfully',
     ],
   },
 ];

@@ -1,4 +1,3 @@
-import React from 'react';
 import classroomImg from '../../assets/School/classroom1.jpg';
 import staffsImg from '../../assets/Staffs/img1.jpg';
 import britoImg from '../../assets/Brito/brito.jpeg';
