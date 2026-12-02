@@ -4,7 +4,7 @@ import groundImg from '../../assets/Infrastracture/Auditorium.jpg';
 import sideviewImg from '../../assets/Infrastracture/image.jpeg';
 import classroomImg from '../../assets/School/classrooms.jpg';
 import officeImg from '../../assets/School/office.avif';
-import prayerImg from '../../assets/School/prayers.jpg';
+import prayerImg from '../../assets/School/students.png';
 import studentsImg from '../../assets/School/students.jpg';
 import footballImg from '../../assets/Sports/Football.jpg';
 import hockeyImg from '../../assets/Sports/Hocky.jpg';

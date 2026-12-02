@@ -112,8 +112,6 @@ export const AboutPage = () => {
                 Under the guidance of Rev. Fr. Correspondent and Rev. Fr. Headmaster, our educators consistently achieve near 100% pass percentages in Class X and Class XII Tamil Nadu State Board Examinations, providing remedial support for slower learners and advanced coaching for top performers.
               </p>
               <div className="congrats-box" style={{ marginTop: '1rem' }}>
-                <strong>Pedagogical Creed:</strong>
-                <br />
                 “To educate a child is to kindle a flame, not merely to fill a vessel. At St. Britto, every student is known, respected, and encouraged to realize his full potential.”
               </div>
             </div>
