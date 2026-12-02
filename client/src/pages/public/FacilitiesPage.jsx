@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Auditorium from '../../assets/Infrastracture/Ground.jpg';
 import groundImg from '../../assets/Infrastracture/Auditorium.jpg';
-import sideviewImg from '../../assets/Infrastracture/Schoolsideview.jpg';
+import sideviewImg from '../../assets/Infrastracture/image.jpeg';
 import classroomImg from '../../assets/School/classrooms.jpg';
 import officeImg from '../../assets/School/office.avif';
 import prayerImg from '../../assets/School/prayers.jpg';
@@ -22,6 +22,7 @@ import bioLabImg from '../../assets/Labs/bio.png';
 import computerLabImg from '../../assets/Labs/computerLab.png';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 import { PageHero } from '../../components/public/PageHero';
+import  Electoral from '../../assets/Litracy/image.png';
 import drugimg from '../../assets/drugs/image.png'
 import {
   IconBuilding,
@@ -159,6 +160,15 @@ const SPECIALISED_CLUBS = [
     alt: 'Finance Club student assembly',
     paragraphs: [
       'Empowering secondary students with foundational financial literacy, savings disciplines, family budgeting ethics, and modern economic awareness.',
+    ],
+  },
+  {
+    tag: 'Electoral Litracy Club',
+    title: 'Electoral Litracy Club',
+    image: Electoral,
+    alt: 'Electoral Litracy Club',
+    paragraphs: [
+      'An Electoral Literacy Club is a platform to engage school students through interesting activities and hands-on experience to sensitise them on their electoral rights and familiarise them with the electoral process of registration and voting ELCs are also present in colleges and rural communities. At ELCs, learning meets fun. Activities and Games are designed to stimulate and motivate students provoking them to think and ask questions. Through ELC, Election Commission of India, aims at strengthening the culture of electoral participation among young and future voters.In the ELCs, members will be part of interesting and thought-provoking, mostly classroom based activities and games. There are around 25 such activities and 6 games which have been carefully designed to impart specific learning which will help them become an ‘Empowered (Prospective) Voter’.',
     ],
   },
  
@@ -381,7 +391,7 @@ export const FacilitiesPage = () => {
               <div className="infra-body">
                 <h3 className="infra-title">Academic Campus Architecture</h3>
                 <p className="infra-desc">
-                  Stately, multi-level academic blocks designed with wide breezeways, natural cross-ventilation, robust safety standards, and peaceful study environments.
+                  Well-designed academic buildings with spacious classrooms, wide corridors, and naturally ventilated spaces that provide a comfortable, safe, and peaceful learning environment for students.
                 </p>
               </div>
             </article>
