@@ -16,7 +16,7 @@ export function toUserFacingMessage(status, serverMessage) {
 
   switch (status) {
     case 0:
-      return 'Unable to reach the school server. Check your connection and try again.';
+      return 'Unable to connect to the server. Please check your internet connection and try again.';
     case 400:
       return brief || 'Some details could not be accepted. Please review the form and try again.';
     case 401:
@@ -39,7 +39,7 @@ export function toUserFacingMessage(status, serverMessage) {
       return 'Too many requests. Please wait a moment and try again.';
     default:
       if (status >= 500) {
-        return 'The school server is temporarily unavailable. Please try again shortly.';
+        return 'Something went wrong on our side. Please try again shortly.';
       }
       return brief || 'Something went wrong. Please try again.';
   }

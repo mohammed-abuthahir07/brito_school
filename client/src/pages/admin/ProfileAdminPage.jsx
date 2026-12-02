@@ -4,13 +4,14 @@ import { adminService } from '../../services/adminService';
 import { isAbortError } from '../../utils/userFacingError';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
-import { Alert } from '../../components/common/Alert';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { CardListSkeleton } from '../../components/common/Skeleton';
+import { useToast } from '../../context/ToastContext';
 import { RetryPanel } from '../../components/common/RetryPanel';
 import schoolLogo from '../../assets/Logo/SchoolLogo.jpg';
 import './ProfileAdminPage.css';
 
 export const ProfileAdminPage = () => {
+  const toast = useToast();
   const { setAdmin } = useAuth();
   const navigate = useNavigate();
   const [profile, setProfile] = useState(null);
@@ -18,7 +19,6 @@ export const ProfileAdminPage = () => {
   const [saving, setSaving] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
   const [loadError, setLoadError] = useState(null);
-  const [alert, setAlert] = useState(null);
   const redirectTimer = useRef(null);
 
   const [formData, setFormData] = useState({
@@ -50,7 +50,7 @@ export const ProfileAdminPage = () => {
       })
       .catch((err) => {
         if (isAbortError(err)) return;
-        setLoadError(err.message || 'Failed to fetch administrator profile.');
+        setLoadError(err.message || 'Unable to load profile details. Please try again.');
       })
       .finally(() => {
         setLoading(false);
@@ -76,10 +76,9 @@ export const ProfileAdminPage = () => {
   const handleSave = async (e) => {
     e.preventDefault();
     if (saving || redirecting) return;
-    setAlert(null);
 
     if (formData.alternative_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.alternative_email.trim())) {
-      setAlert({ type: 'danger', message: 'Please enter a valid alternative email address.' });
+      toast.error('Please enter a valid alternative email address.');
       return;
     }
 
@@ -98,24 +97,25 @@ export const ProfileAdminPage = () => {
           return next;
         });
         setRedirecting(true);
-        setAlert({
-          type: 'success',
-          message: 'Profile details saved successfully. Opening the dashboard…',
-        });
+        toast.success('Profile updated successfully.');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         redirectTimer.current = window.setTimeout(() => {
           navigate('/admin/dashboard');
         }, 2000);
       }
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Failed to update profile.' });
+      toast.error(err.message || 'Unable to save profile changes. Please try again.');
     } finally {
       setSaving(false);
     }
   };
 
   if (loading) {
-    return <LoadingSpinner text="Retrieving administrator profile..." />;
+    return (
+      <div className="admin-page-container">
+        <CardListSkeleton cards={2} />
+      </div>
+    );
   }
 
   if (loadError && !profile) {
@@ -128,14 +128,6 @@ export const ProfileAdminPage = () => {
 
   return (
     <div className="admin-page-container">
-      {alert && (
-        <Alert
-          type={alert.type}
-          message={alert.message}
-          onClose={() => setAlert(null)}
-        />
-      )}
-
       <div className="profile-page-grid">
         {/* Left Column: Summary Card */}
         <div className="profile-card">

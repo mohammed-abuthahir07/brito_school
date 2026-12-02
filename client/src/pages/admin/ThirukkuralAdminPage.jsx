@@ -4,9 +4,10 @@ import { isAbortError } from '../../utils/userFacingError';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
-import { Alert } from '../../components/common/Alert';
 import { EmptyState } from '../../components/common/EmptyState';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { CardListSkeleton } from '../../components/common/Skeleton';
+import { useToast } from '../../context/ToastContext';
+import { useDebouncedValue } from '../../utils/useDebouncedValue';
 import {
   IconBookOpen,
   IconEdit,
@@ -37,10 +38,12 @@ const getPageNumbers = (currentPage, totalPages) => {
 };
 
 export const ThirukkuralAdminPage = () => {
+  const toast = useToast();
   const [kurals, setKurals] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [alert, setAlert] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search, 250);
   const [currentPage, setCurrentPage] = useState(1);
 
   // Modal State (Edit)
@@ -60,7 +63,8 @@ export const ThirukkuralAdminPage = () => {
   const [deleting, setDeleting] = useState(false);
 
   const fetchKurals = (signal) => {
-    setLoading(true);
+    if (kurals.length > 0) setRefreshing(true);
+    else setLoading(true);
     adminService
       .getKurals({ signal })
       .then((res) => {
@@ -72,10 +76,11 @@ export const ThirukkuralAdminPage = () => {
       })
       .catch((err) => {
         if (isAbortError(err)) return;
-        setAlert({ type: 'danger', message: err.message || 'Failed to fetch Thirukkural records.' });
+        toast.error(err.message || 'Unable to load Thirukkural records. Please try again.');
       })
       .finally(() => {
         setLoading(false);
+        setRefreshing(false);
       });
   };
 
@@ -127,15 +132,15 @@ export const ThirukkuralAdminPage = () => {
 
       if (editingItem) {
         await adminService.updateKural(editingItem.id, payload);
-        setAlert({ type: 'success', message: 'Thirukkural updated successfully!' });
+        toast.success('Thirukkural saved successfully.');
       } else {
         await adminService.publishKural(payload);
-        setAlert({ type: 'success', message: 'Daily Thirukkural published successfully! Live on public site.' });
+        toast.success('Thirukkural saved successfully.');
       }
       setModalOpen(false);
       fetchKurals();
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Operation failed.' });
+      toast.error(err.message || 'Unable to save this Thirukkural. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -146,18 +151,18 @@ export const ThirukkuralAdminPage = () => {
     setDeleting(true);
     try {
       await adminService.deleteKural(deleteItem.id);
-      setAlert({ type: 'success', message: 'Thirukkural deleted successfully.' });
+      toast.success('Thirukkural deleted successfully.');
       setDeleteItem(null);
       fetchKurals();
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Failed to delete Thirukkural.' });
+      toast.error(err.message || 'Unable to delete this Thirukkural. Please try again.');
     } finally {
       setDeleting(false);
     }
   };
 
   const filteredKurals = useMemo(() => {
-    const term = search.trim().toLowerCase();
+    const term = debouncedSearch.trim().toLowerCase();
     if (!term) return kurals;
     return kurals.filter((item) => {
       return (
@@ -167,7 +172,7 @@ export const ThirukkuralAdminPage = () => {
         item.explanation?.toLowerCase().includes(term)
       );
     });
-  }, [kurals, search]);
+  }, [kurals, debouncedSearch]);
 
   const totalPages = Math.max(1, Math.ceil(filteredKurals.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -188,14 +193,6 @@ export const ThirukkuralAdminPage = () => {
 
   return (
     <div className="admin-page-container">
-      {alert && (
-        <Alert
-          type={alert.type}
-          message={alert.message}
-          onClose={() => setAlert(null)}
-        />
-      )}
-
       {/* Action Header */}
       <div className="admin-action-bar">
         <div className="search-filter-wrapper">
@@ -220,6 +217,7 @@ export const ThirukkuralAdminPage = () => {
             size="md"
             icon={<IconRefresh size={16} />}
             onClick={() => fetchKurals()}
+            loading={refreshing}
           >
             Refresh
           </Button>
@@ -227,13 +225,13 @@ export const ThirukkuralAdminPage = () => {
       </div>
 
       {loading ? (
-        <LoadingSpinner text="Loading Thirukkural literature records..." />
+        <CardListSkeleton cards={4} />
       ) : filteredKurals.length === 0 ? (
         <EmptyState
           icon={<IconBookOpen size={32} />}
           title="No Thirukkural Verses Found"
           description={
-            search
+            debouncedSearch
               ? 'No verses match your search criteria.'
               : 'No Thirukkural verses are currently loaded in the database.'
           }

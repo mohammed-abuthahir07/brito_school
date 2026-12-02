@@ -4,8 +4,9 @@ import { adminService } from '../../services/adminService';
 import { isAbortError } from '../../utils/userFacingError';
 import { activityYears, clearGalleryActivity, monthlyGalleryActivity } from '../../utils/galleryActivity';
 import { GalleryActivityChart } from '../../components/admin/GalleryActivityChart';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { DashboardSkeleton } from '../../components/common/Skeleton';
 import { RetryPanel } from '../../components/common/RetryPanel';
+import { useToast } from '../../context/ToastContext';
 import { Button } from '../../components/common/Button';
 import {
   IconBell,
@@ -21,16 +22,22 @@ import './DashboardPage.css';
 const CURRENT_YEAR = new Date().getFullYear();
 
 export const DashboardPage = () => {
+  const toast = useToast();
   const [dashboard, setDashboard] = useState(null);
   const [galleryItems, setGalleryItems] = useState([]);
   const [chartYear, setChartYear] = useState(CURRENT_YEAR);
   const [chartPlayKey, setChartPlayKey] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
 
   const fetchDashboardData = (signal) => {
     const abortSignal = signal instanceof AbortSignal ? signal : undefined;
-    setLoading(true);
+    if (dashboard) {
+      setRefreshing(true);
+    } else {
+      setLoading(true);
+    }
     setError(null);
     Promise.all([
       adminService.getDashboard({ signal: abortSignal }),
@@ -58,10 +65,13 @@ export const DashboardPage = () => {
       })
       .catch((err) => {
         if (isAbortError(err)) return;
-        setError(err.message || 'Failed to fetch dashboard metrics.');
+        const message = err.message || 'Unable to load dashboard metrics. Please try again.';
+        setError(message);
+        toast.error(message);
       })
       .finally(() => {
         setLoading(false);
+        setRefreshing(false);
       });
   };
 
@@ -78,8 +88,8 @@ export const DashboardPage = () => {
   );
   const yearUploadTotal = monthStats.reduce((sum, row) => sum + row.uploads, 0);
 
-  if (loading) {
-    return <LoadingSpinner text="Aggregating school database metrics..." />;
+  if (loading && !dashboard) {
+    return <DashboardSkeleton />;
   }
 
   if (error) {
@@ -113,6 +123,7 @@ export const DashboardPage = () => {
           size="sm"
           icon={<IconRefresh size={16} />}
           onClick={() => fetchDashboardData()}
+          loading={refreshing}
         >
           Refresh Statistics
         </Button>

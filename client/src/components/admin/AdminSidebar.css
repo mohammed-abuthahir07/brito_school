@@ -92,6 +92,13 @@
   color: #fff;
   box-shadow: var(--shadow-sm);
   border-left: 3px solid var(--accent-gold);
+  padding-left: calc(0.95rem - 3px);
+}
+
+.admin-nav-item:focus-visible,
+.admin-footer-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
 }
 
 .admin-sidebar-footer {

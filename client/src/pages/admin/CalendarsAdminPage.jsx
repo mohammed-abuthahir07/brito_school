@@ -7,7 +7,8 @@ import { Modal } from '../../components/common/Modal';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Alert } from '../../components/common/Alert';
 import { EmptyState } from '../../components/common/EmptyState';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { CardListSkeleton } from '../../components/common/Skeleton';
+import { useToast } from '../../context/ToastContext';
 import {
   IconCalendar,
   IconPlus,
@@ -21,9 +22,10 @@ import './CalendarsAdminPage.css';
 const MAX_FILE_SIZE = 30 * 1024 * 1024; // 30 MB
 
 export const CalendarsAdminPage = () => {
+  const toast = useToast();
   const [calendars, setCalendars] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [alert, setAlert] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   // Upload Modal State
   const [modalOpen, setModalOpen] = useState(false);
@@ -40,7 +42,8 @@ export const CalendarsAdminPage = () => {
   const fileInputRef = useRef(null);
 
   const fetchCalendars = (signal) => {
-    setLoading(true);
+    if (calendars.length > 0) setRefreshing(true);
+    else setLoading(true);
     adminService
       .getCalendars({ signal })
       .then((res) => {
@@ -52,10 +55,11 @@ export const CalendarsAdminPage = () => {
       })
       .catch((err) => {
         if (isAbortError(err)) return;
-        setAlert({ type: 'danger', message: err.message || 'Failed to fetch calendars.' });
+        toast.error(err.message || 'Unable to load calendars. Please try again.');
       })
       .finally(() => {
         setLoading(false);
+        setRefreshing(false);
       });
   };
 
@@ -109,11 +113,12 @@ export const CalendarsAdminPage = () => {
     setUploading(true);
     try {
       await adminService.uploadCalendar(formData);
-      setAlert({ type: 'success', message: 'Calendar file uploaded successfully!' });
+      toast.success('Calendar uploaded successfully.');
       setModalOpen(false);
       fetchCalendars();
     } catch (err) {
-      setFileError(err.message || 'Upload failed.');
+      setFileError(err.message || 'Unable to upload the calendar. Please check the file and try again.');
+      toast.error(err.message || 'Unable to upload the calendar. Please try again.');
     } finally {
       setUploading(false);
     }
@@ -124,11 +129,11 @@ export const CalendarsAdminPage = () => {
     setDeleting(true);
     try {
       await adminService.deleteCalendar(deleteItem.id);
-      setAlert({ type: 'success', message: 'Calendar deleted successfully from storage.' });
+      toast.success('Calendar deleted successfully.');
       setDeleteItem(null);
       fetchCalendars();
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Failed to delete calendar.' });
+      toast.error(err.message || 'Unable to delete this calendar. Please try again.');
     } finally {
       setDeleting(false);
     }
@@ -136,14 +141,6 @@ export const CalendarsAdminPage = () => {
 
   return (
     <div className="admin-page-container">
-      {alert && (
-        <Alert
-          type={alert.type}
-          message={alert.message}
-          onClose={() => setAlert(null)}
-        />
-      )}
-
       {/* Action Header */}
       <div className="admin-action-bar">
         <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--brown-900)' }}>
@@ -156,6 +153,7 @@ export const CalendarsAdminPage = () => {
             size="md"
             icon={<IconRefresh size={16} />}
             onClick={fetchCalendars}
+            loading={refreshing}
           >
             Refresh
           </Button>
@@ -171,7 +169,7 @@ export const CalendarsAdminPage = () => {
       </div>
 
       {loading ? (
-        <LoadingSpinner text="Loading calendars..." />
+        <CardListSkeleton cards={3} />
       ) : calendars.length === 0 ? (
         <EmptyState
           icon={<IconCalendar size={32} />}
@@ -256,7 +254,7 @@ export const CalendarsAdminPage = () => {
               Cancel
             </Button>
             <Button variant="primary" onClick={handleUploadSubmit} loading={uploading}>
-              Upload File
+              {uploading ? 'Uploading…' : 'Upload File'}
             </Button>
           </>
         }

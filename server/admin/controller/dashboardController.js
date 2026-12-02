@@ -1,4 +1,5 @@
 const pool = require("../../config/db");
+const { contentCache } = require("../utils/cache");
 
 // =====================================
 // GET /api/admin/dashboard
@@ -7,6 +8,32 @@ const pool = require("../../config/db");
 // =====================================
 const getDashboard = async (req, res) => {
   try {
+    const entry = await contentCache.load(
+      "admin-dashboard",
+      "admin-dashboard",
+      async () => {
+        const payload = await buildDashboardPayload();
+        return { success: true, dashboard: payload };
+      },
+      10000
+    );
+
+    res.setHeader("ETag", entry.etag);
+    res.setHeader("Cache-Control", "private, max-age=10, must-revalidate");
+    if (req.headers["if-none-match"] === entry.etag) {
+      return res.status(304).end();
+    }
+    return res.status(200).json(entry.data);
+  } catch (error) {
+    console.error("Dashboard Error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+const buildDashboardPayload = async () => {
     const [snapshotResult, announcementsByCategoryResult] = await Promise.all([
       pool.query(`
         SELECT
@@ -83,9 +110,7 @@ const getDashboard = async (req, res) => {
         }
       : null;
 
-    return res.status(200).json({
-      success: true,
-      dashboard: {
+    return {
         announcements: {
           total: announcementsTotal,
           byCategory: announcementsByCategory,
@@ -104,15 +129,7 @@ const getDashboard = async (req, res) => {
           latest: thirukkuralLatest,
         },
         generatedAt: new Date().toISOString(),
-      },
-    });
-  } catch (error) {
-    console.error("Dashboard Error:", error);
-    return res.status(500).json({
-      success: false,
-      message: "Server Error",
-    });
-  }
+      };
 };
 
 module.exports = {

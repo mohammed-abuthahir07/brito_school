@@ -5,10 +5,65 @@ const { getAllAnnouncements } = require("../../admin/model/announcementModel");
 const { getAllCalendars } = require("../../admin/model/calendarModel");
 const { getAllGalleries } = require("../../admin/model/galleryModel");
 const { getDailyKural, kolkataDateString } = require("../../admin/model/thirukkuralModel");
+const { readStartDateConfig } = require("../../admin/utils/dailyKuralSchedule");
+
+const readTestClock = (req) => {
+  if (process.env.NODE_ENV !== "test") {
+    return undefined;
+  }
+  return (
+    req.headers["x-test-kolkata-datetime"] ||
+    req.headers["x-test-kolkata-date"] ||
+    undefined
+  );
+};
+
+const dailyKuralPayload = (result) => {
+  const kural = result?.kural || null;
+  const schedule = result?.schedule || null;
+  return {
+    success: true,
+    kural,
+    count: kural ? 1 : 0,
+    kurals: kural ? [kural] : [],
+    sequence: schedule,
+  };
+};
 const { parseListPagination } = require("../../admin/utils/validate");
 const { contentCache } = require("../../admin/utils/cache");
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SCHOOL_DISPLAY_NAME = "St. Britto Higher Secondary School";
+const SCHOOL_GMAIL = "stbrittohrsecschool@gmail.com";
+
+const getAlumniMailConfig = () => {
+  const smtpUser = process.env.EMAIL_USER;
+  const smtpPass = process.env.EMAIL_PASS;
+  const fromName = process.env.EMAIL_FROM_NAME || SCHOOL_DISPLAY_NAME;
+  const fromAddress = process.env.EMAIL_FROM_ADDRESS || SCHOOL_GMAIL;
+  const receiverEmail = process.env.ALUMNI_RECEIVER_EMAIL || SCHOOL_GMAIL;
+  return { smtpUser, smtpPass, fromName, fromAddress, receiverEmail };
+};
+
+const formatFromHeader = (name, address) => `"${name}" <${address}>`;
+
+const sendSchoolMail = async (transporter, mail, config) => {
+  const preferredFrom = formatFromHeader(config.fromName, config.fromAddress);
+  try {
+    await transporter.sendMail({ ...mail, from: preferredFrom });
+  } catch (error) {
+    const authFrom = formatFromHeader(config.fromName, config.smtpUser);
+    if (
+      config.fromAddress &&
+      config.smtpUser &&
+      config.fromAddress.toLowerCase() !== config.smtpUser.toLowerCase()
+    ) {
+      await transporter.sendMail({ ...mail, from: authFrom });
+      return;
+    }
+    throw error;
+  }
+};
 
 const escapeHtml = (value) =>
   String(value ?? "")
@@ -101,32 +156,28 @@ const getPublicGalleries = async (req, res) => {
 // =====================================
 // Public Thirukkural List
 // =====================================
-const getPublicKurals = async (req, res) => {
-  const testDate =
-    process.env.NODE_ENV === "test" ? req.headers["x-test-kolkata-date"] : undefined;
-  const today = kolkataDateString(testDate);
+const dailyCacheKey = (scope, clock) => {
+  const today = kolkataDateString(clock);
+  const config = readStartDateConfig();
+  const startKey = config.ok ? config.date : "unconfigured";
+  return `thirukkural:${scope}:${startKey}:${today}`;
+};
 
-  return sendCachedPublicResponse(req, res, `thirukkural:current:${today}`, "thirukkural", async () => {
-    const kural = await getDailyKural(today);
-    return {
-      success: true,
-      count: kural ? 1 : 0,
-      kurals: kural ? [kural] : [],
-    };
+const getPublicKurals = async (req, res) => {
+  const clock = readTestClock(req);
+
+  return sendCachedPublicResponse(req, res, dailyCacheKey("current", clock), "thirukkural", async () => {
+    const result = await getDailyKural(clock);
+    return dailyKuralPayload(result);
   });
 };
 
 const getPublicDailyKural = async (req, res) => {
-  const testDate =
-    process.env.NODE_ENV === "test" ? req.headers["x-test-kolkata-date"] : undefined;
-  const today = kolkataDateString(testDate);
+  const clock = readTestClock(req);
 
-  return sendCachedPublicResponse(req, res, `thirukkural:daily:${today}`, "thirukkural", async () => {
-    const kural = await getDailyKural(today);
-    return {
-      success: true,
-      kural: kural || null,
-    };
+  return sendCachedPublicResponse(req, res, dailyCacheKey("daily", clock), "thirukkural", async () => {
+    const result = await getDailyKural(clock);
+    return dailyKuralPayload(result);
   });
 };
 
@@ -214,7 +265,7 @@ const buildAlumniEmailHtml = (data) => {
                 “Let Justice and Love Prevail” — நீதியும் அன்பும் மேலோங்கட்டும்
               </p>
               <p style="margin:6px 0 0;font-size:11.5px;color:#8a7360;">
-                Sent automatically from the St. Britto School Official Website • Reply directly to contact ${escapeHtml(data.fullName)} (${escapeHtml(data.email)})
+                Official notice for ${escapeHtml(SCHOOL_GMAIL)} • Reply to contact ${escapeHtml(data.fullName)} (${escapeHtml(data.email)})
               </p>
             </td>
           </tr>
@@ -225,6 +276,62 @@ const buildAlumniEmailHtml = (data) => {
 </body>
 </html>`;
 };
+
+const buildAlumniConfirmationHtml = (data) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Alumni Registration Received</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4efe6;font-family:'Segoe UI',Arial,sans-serif;color:#1f1f1f;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4efe6;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="max-width:640px;width:100%;background-color:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e2d5c3;">
+          <tr>
+            <td style="background:linear-gradient(135deg,#4a2511,#6b361a);padding:26px 28px;text-align:center;border-bottom:4px solid #d4b07a;">
+              <div style="font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#f3dfc1;margin-bottom:6px;">
+                St. Britto Higher Secondary School • Madurai – 625 016
+              </div>
+              <h1 style="margin:0;font-size:22px;font-weight:800;color:#ffffff;">Alumni Registration Received</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:24px 26px;">
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#333333;">
+                Dear ${escapeHtml(data.fullName)},
+              </p>
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#333333;">
+                Thank you for registering with the <strong>Britto Alumni Association (SBAAN)</strong>. Your submission dated
+                <strong>${escapeHtml(data.submissionDate)}${data.submissionDay ? ` (${escapeHtml(data.submissionDay)})` : ""}</strong>
+                has been received by the school alumni office.
+              </p>
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#333333;">
+                Batch year: <strong>${escapeHtml(data.batchYear)}</strong><br />
+                Registered email: <strong>${escapeHtml(data.email)}</strong>
+              </p>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#333333;">
+                The Alumni Association Secretary will review your details. For any correction, write to
+                <a href="mailto:${SCHOOL_GMAIL}" style="color:#4a2511;font-weight:700;">${SCHOOL_GMAIL}</a>.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background-color:#fbf8f3;padding:16px 26px;border-top:1px solid #eadfd0;text-align:center;">
+              <p style="margin:0;font-size:12px;color:#6b4c35;font-weight:600;">
+                “Let Justice and Love Prevail” — நீதியும் அன்பும் மேலோங்கட்டும்
+              </p>
+              <p style="margin:6px 0 0;font-size:11.5px;color:#8a7360;">
+                ${escapeHtml(SCHOOL_DISPLAY_NAME)} • ${escapeHtml(SCHOOL_GMAIL)}
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 
 const registerAlumni = async (req, res) => {
   try {
@@ -273,8 +380,8 @@ const registerAlumni = async (req, res) => {
       });
     }
 
-    const receiverEmail = process.env.ALUMNI_RECEIVER_EMAIL || "stbrittohrsecschool@gmail.com";
-    if (!receiverEmail || !process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    const mailConfig = getAlumniMailConfig();
+    if (!mailConfig.receiverEmail || !mailConfig.smtpUser || !mailConfig.smtpPass) {
       return res.status(500).json({
         success: false,
         message: "Email service is not configured on the server.",
@@ -299,8 +406,8 @@ const registerAlumni = async (req, res) => {
     };
 
     const textBody = [
-      "ST. BRITTO HIGHER SECONDARY SCHOOL - ALUMNI ASSOCIATION (SBAAN)",
-      "New Alumni Registration Submission",
+      "ST. BRITTO HIGHER SECONDARY SCHOOL — ALUMNI ASSOCIATION (SBAAN)",
+      "Official Alumni Registration for the School Office",
       "------------------------------------------------------------",
       `Date & Day: ${cleanData.submissionDate}${cleanData.submissionDay ? ` (${cleanData.submissionDay})` : ""}`,
       `Name: ${cleanData.fullName}`,
@@ -321,18 +428,47 @@ const registerAlumni = async (req, res) => {
       const transporter = nodemailer.createTransport({
         service: "gmail",
         auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_PASS,
+          user: mailConfig.smtpUser,
+          pass: mailConfig.smtpPass,
         },
       });
-      await transporter.sendMail({
-        from: `"St. Britto School Alumni Portal" <${process.env.EMAIL_USER}>`,
-        to: receiverEmail,
-        replyTo: cleanData.email,
-        subject: `New Alumni Registration: ${cleanData.fullName} (${cleanData.batchYear})`,
-        text: textBody,
-        html: buildAlumniEmailHtml(cleanData),
-      });
+
+      await sendSchoolMail(
+        transporter,
+        {
+          to: mailConfig.receiverEmail,
+          replyTo: `${cleanData.fullName} <${cleanData.email}>`,
+          subject: `Alumni Registration — ${cleanData.fullName} (Batch ${cleanData.batchYear})`,
+          text: textBody,
+          html: buildAlumniEmailHtml(cleanData),
+        },
+        mailConfig
+      );
+
+      try {
+        await sendSchoolMail(
+          transporter,
+          {
+            to: cleanData.email,
+            replyTo: formatFromHeader(mailConfig.fromName, mailConfig.fromAddress),
+            subject: `Your St. Britto alumni registration has been received`,
+            text: [
+              `Dear ${cleanData.fullName},`,
+              "",
+              "Thank you for registering with the Britto Alumni Association (SBAAN).",
+              `Your submission dated ${cleanData.submissionDate}${cleanData.submissionDay ? ` (${cleanData.submissionDay})` : ""} has been received by the school alumni office.`,
+              `Batch year: ${cleanData.batchYear}`,
+              `For corrections, write to ${SCHOOL_GMAIL}.`,
+              "",
+              SCHOOL_DISPLAY_NAME,
+            ].join("\n"),
+            html: buildAlumniConfirmationHtml(cleanData),
+          },
+          mailConfig
+        );
+      } catch (confirmationError) {
+        console.error("Alumni confirmation email failed:", confirmationError.message || confirmationError);
+      }
     }
 
     return res.status(200).json({

@@ -77,6 +77,28 @@ const LEADERS = [
 
 const LEADER_SLIDE_MS = 5000;
 
+const formatScheduleDate = (isoDate) => {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+};
+
+const dailyKuralEmptyMessage = (sequence) => {
+  if (sequence?.configured === false) {
+    return 'The daily Thirukkural schedule is not configured yet.';
+  }
+  const startLabel = formatScheduleDate(sequence?.startDate);
+  if (sequence?.started === false && startLabel) {
+    return `The daily Thirukkural sequence begins on ${startLabel}.`;
+  }
+  return "Today's Thirukkural will be updated shortly by the school administrator.";
+};
+
 const calendarFileMeta = (fileUrl = '') => {
   const ext = (fileUrl.split('?')[0].split('.').pop() || '').toLowerCase();
   if (ext === 'pdf') return { label: 'PDF', kind: 'Document' };
@@ -92,7 +114,7 @@ export const HomePage = () => {
   const [leaderIndex, setLeaderIndex] = useState(0);
   const leaderPausedRef = useRef(false);
   const leaderTouchX = useRef(null);
-  const { kural, loading: kuralLoading, openModal } = useDailyKural();
+  const { kural, sequence, loading: kuralLoading, error: kuralError, retry: retryKural, openModal } = useDailyKural();
 
   useScrollReveal(calendars.length);
 
@@ -562,9 +584,17 @@ export const HomePage = () => {
                 </div>
               </div>
             </div>
+          ) : kuralError ? (
+            <div className="home-kural-empty">
+              <RetryPanel
+                title="Today’s Thirukkural is unavailable"
+                message={kuralError}
+                onRetry={retryKural}
+              />
+            </div>
           ) : (
             <div className="home-kural-empty">
-              <p>Today's Thirukkural will be updated shortly by the school administrator.</p>
+              <p>{dailyKuralEmptyMessage(sequence)}</p>
             </div>
           )}
 

@@ -28,24 +28,28 @@ export const AdminHeader = ({ title = 'Administration', onToggleSidebar }) => {
 
   useEffect(() => {
     let cancelled = false;
-    if (initialHealth.known) {
-      return undefined;
+
+    const ping = () => {
+      publicService
+        .checkHealth()
+        .then((res) => {
+          const ok = res.status === 'UP';
+          if (!cancelled) setServerHealthy(ok);
+          sessionStorage.setItem(HEALTH_CACHE_KEY, JSON.stringify({ ok, at: Date.now() }));
+        })
+        .catch(() => {
+          if (!cancelled) setServerHealthy(false);
+          sessionStorage.setItem(HEALTH_CACHE_KEY, JSON.stringify({ ok: false, at: Date.now() }));
+        });
+    };
+
+    if (!initialHealth.known) {
+      ping();
     }
-
-    publicService
-      .checkHealth()
-      .then((res) => {
-        const ok = res.status === 'UP';
-        if (!cancelled) setServerHealthy(ok);
-        sessionStorage.setItem(HEALTH_CACHE_KEY, JSON.stringify({ ok, at: Date.now() }));
-      })
-      .catch(() => {
-        if (!cancelled) setServerHealthy(false);
-        sessionStorage.setItem(HEALTH_CACHE_KEY, JSON.stringify({ ok: false, at: Date.now() }));
-      });
-
+    const interval = window.setInterval(ping, HEALTH_TTL_MS);
     return () => {
       cancelled = true;
+      window.clearInterval(interval);
     };
   }, []);
 
@@ -64,9 +68,12 @@ export const AdminHeader = ({ title = 'Administration', onToggleSidebar }) => {
       </div>
 
       <div className="admin-header-right">
-        <div className={`health-pill ${serverHealthy ? 'connected' : 'checking'}`}>
+        <div
+          className={`health-pill ${serverHealthy ? 'connected' : 'offline'}`}
+          title={serverHealthy ? 'API is reachable' : 'API is currently unreachable'}
+        >
           <span className="health-dot" />
-          <span>{serverHealthy ? 'API Active' : 'API Checking'}</span>
+          <span>{serverHealthy ? 'API Active' : 'API Offline'}</span>
         </div>
 
         <div className="admin-user-badge">

@@ -76,7 +76,7 @@ class ContentCache {
     };
   }
 
-  async load(key, namespace, fetchFn) {
+  async load(key, namespace, fetchFn, ttlMs = this.defaultTtlMs) {
     const cached = this.get(key);
     if (cached) {
       return cached;
@@ -90,7 +90,7 @@ class ContentCache {
       pending = Promise.resolve()
         .then(fetchFn)
         .then((data) => {
-          const entry = this.set(key, data, ns, this.defaultTtlMs, generation);
+          const entry = this.set(key, data, ns, ttlMs, generation);
           return entry || this.toEphemeralEntry(data, ns);
         })
         .finally(() => {
@@ -116,6 +116,18 @@ class ContentCache {
     for (const [key, entry] of this.store.entries()) {
       if (entry.namespace === namespace || key.startsWith(namespace)) {
         this.store.delete(key);
+      }
+    }
+
+    if (
+      namespace !== "admin-dashboard" &&
+      ["announcements", "calendars", "galleries", "thirukkural"].includes(namespace)
+    ) {
+      this.generations.set("admin-dashboard", this.generation("admin-dashboard") + 1);
+      for (const [key, entry] of this.store.entries()) {
+        if (entry.namespace === "admin-dashboard" || key.startsWith("admin-dashboard")) {
+          this.store.delete(key);
+        }
       }
     }
   }

@@ -6,7 +6,7 @@ describe('userFacingError', () => {
   it('maps network failure without exposing internals', () => {
     assert.equal(
       toUserFacingMessage(0, 'ECONNREFUSED 127.0.0.1:5000'),
-      'Unable to reach the school server. Check your connection and try again.',
+      'Unable to connect to the server. Please check your internet connection and try again.',
     );
   });
 
@@ -28,7 +28,7 @@ describe('userFacingError', () => {
   it('never forwards 500 internals', () => {
     assert.equal(
       toUserFacingMessage(500, 'Error: connect ETIMEDOUT\n    at TCPConnectWrap'),
-      'The school server is temporarily unavailable. Please try again shortly.',
+      'Something went wrong on our side. Please try again shortly.',
     );
   });
 

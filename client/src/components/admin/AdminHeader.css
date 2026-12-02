@@ -64,10 +64,17 @@
   border: 1px solid #bbf7d0;
 }
 
-.health-pill.checking {
+.health-pill.checking,
+.health-pill.offline {
   background-color: var(--warning-bg);
   color: var(--warning);
   border: 1px solid #fde68a;
+}
+
+.health-pill.offline {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid #fecaca;
 }
 
 .health-dot {

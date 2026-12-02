@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { NavigationHandler } from './components/common/NavigationHandler';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
@@ -53,6 +54,7 @@ const ProfileAdminPage = lazy(() =>
 const App = () => {
   return (
     <ErrorBoundary>
+      <ToastProvider>
       <AuthProvider>
         <BrowserRouter>
           <NavigationHandler />
@@ -91,6 +93,7 @@ const App = () => {
           </Suspense>
         </BrowserRouter>
       </AuthProvider>
+      </ToastProvider>
     </ErrorBoundary>
   );
 };

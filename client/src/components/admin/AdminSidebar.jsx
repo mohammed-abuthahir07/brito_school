@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import schoolLogo from '../../assets/Logo/Schoollogo.jpg';
 import { useAuth } from '../../context/AuthContext';
@@ -13,11 +13,15 @@ import {
   IconExternalLink,
   IconX,
 } from '../common/Icons';
+import { ConfirmDialog } from '../common/ConfirmDialog';
+import { useToast } from '../../context/ToastContext';
 import './AdminSidebar.css';
 
 export const AdminSidebar = ({ isOpen = false, onClose = () => {} }) => {
   const { logout } = useAuth();
+  const toast = useToast();
   const navigate = useNavigate();
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
 
   const navItems = [
     { to: '/admin/dashboard', label: 'Dashboard', icon: <IconDashboard size={20} /> },
@@ -30,11 +34,16 @@ export const AdminSidebar = ({ isOpen = false, onClose = () => {} }) => {
 
   const handleLogout = () => {
     logout();
+    setConfirmSignOut(false);
+    toast.info('You have been signed out.');
     navigate('/admin/login');
   };
 
   return (
-    <aside className={`admin-sidebar ${isOpen ? 'open' : ''}`} aria-label="Admin Navigation Sidebar">
+    <aside
+      className={`admin-sidebar ${isOpen ? 'open' : ''}`}
+      aria-label="Admin Navigation Sidebar"
+    >
       <div className="admin-sidebar-header">
         <img src={schoolLogo} alt="Logo" className="admin-logo-img" />
         <div className="admin-brand-info">
@@ -70,11 +79,25 @@ export const AdminSidebar = ({ isOpen = false, onClose = () => {} }) => {
           <IconExternalLink size={18} />
           <span>View Public Site</span>
         </Link>
-        <button type="button" className="admin-footer-btn admin-logout-btn" onClick={handleLogout}>
+        <button
+          type="button"
+          className="admin-footer-btn admin-logout-btn"
+          onClick={() => setConfirmSignOut(true)}
+        >
           <IconLogOut size={18} />
           <span>Sign Out</span>
         </button>
       </div>
+
+      <ConfirmDialog
+        isOpen={confirmSignOut}
+        onClose={() => setConfirmSignOut(false)}
+        onConfirm={handleLogout}
+        title="Sign out"
+        message="You will need to sign in again to manage school content."
+        confirmText="Sign Out"
+        confirmVariant="danger"
+      />
     </aside>
   );
 };

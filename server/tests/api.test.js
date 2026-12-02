@@ -7,6 +7,7 @@ const jwt = require("jsonwebtoken");
 
 process.env.NODE_ENV = "test";
 process.env.DISABLE_RATE_LIMIT = "true";
+process.env.THIRUKKURAL_START_DATE = "2026-12-11";
 
 const app = require("../server");
 const pool = require("../config/db");
@@ -417,23 +418,18 @@ describe("Brito School Backend API Test Suite", () => {
       createdKuralId = res.data.kural.id;
     });
 
-    test("POST /api/admin/thirukkural replaces the same-day active record instead of duplicating", async () => {
+    test("POST /api/admin/thirukkural rejects duplicate kural numbers", async () => {
       const res = await request("/api/admin/thirukkural", {
         method: "POST",
         headers: { Authorization: `Bearer ${authToken}` },
         body: {
           kural_number: testKuralNumber,
-          tamil_text: "Replaced Tamil",
-          english_meaning: "Replaced English",
+          tamil_text: "Duplicate Tamil",
+          english_meaning: "Duplicate English",
         },
       });
-      assert.equal(res.status, 200);
-      assert.equal(res.data.success, true);
-      assert.equal(res.data.kural.id, createdKuralId);
-      assert.equal(res.data.kural.english_meaning, "Replaced English");
-
-      const [rows] = await pool.query("SELECT COUNT(*) AS total FROM thirukkural");
-      assert.equal(Number(rows[0].total), 1);
+      assert.equal(res.status, 400);
+      assert.equal(res.data.success, false);
     });
 
     test("PUT /api/admin/thirukkural updates existing kural", async () => {
@@ -899,6 +895,7 @@ describe("Brito School Backend API Test Suite", () => {
   describe("Admin Write + Public Read Consistency (Mandatory Workflow)", () => {
     test("Thirukkural Workflow: Admin Create -> Public Read -> Admin Update -> Public Read -> Admin Delete -> Public Verify", async () => {
       const testKuralNumber = 9988;
+      await pool.query("DELETE FROM thirukkural WHERE kural_number = ?", [testKuralNumber]);
 
       // 1. Admin adds new Thirukkural
       const createRes = await request("/api/admin/thirukkural", {
@@ -915,14 +912,22 @@ describe("Brito School Backend API Test Suite", () => {
       assert.equal(createRes.data.success, true);
       const kuralId = createRes.data.kural.id;
 
-      // 2. Public visitor retrieves Thirukkural
-      const publicRead1 = await request("/api/public/thirukkural");
-      assert.equal(publicRead1.status, 200);
-      const foundInPublic = publicRead1.data.kurals.find((k) => k.kural_number === testKuralNumber);
-      assert.ok(foundInPublic, "Public visitor must see the newly created Thirukkural");
-      assert.equal(foundInPublic.explanation, "Initial test explanation");
+      const publicHeaders = { "X-Test-Kolkata-Date": "2026-12-11" };
 
-      // 3. Admin updates the Thirukkural
+      // 2. Public daily sequence is independent of this isolated admin record
+      const publicRead1 = await request("/api/public/thirukkural", { headers: publicHeaders });
+      assert.equal(publicRead1.status, 200);
+      assert.equal(publicRead1.data.kural.kural_number, 1);
+      assert.notEqual(publicRead1.data.kural.kural_number, testKuralNumber);
+
+      const adminList1 = await request("/api/admin/thirukkural", {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      const foundInAdmin = adminList1.data.kurals.find((k) => k.kural_number === testKuralNumber);
+      assert.ok(foundInAdmin);
+      assert.equal(foundInAdmin.explanation, "Initial test explanation");
+
+      // 3. Admin updates the isolated Thirukkural
       const updateRes = await request(`/api/admin/thirukkural?id=${kuralId}`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${authToken}` },
@@ -932,12 +937,14 @@ describe("Brito School Backend API Test Suite", () => {
       });
       assert.equal(updateRes.status, 200);
 
-      // 4. Public visitor retrieves the updated Thirukkural (verifying instant cache invalidation)
-      const publicRead2 = await request("/api/public/thirukkural");
-      assert.equal(publicRead2.status, 200);
-      const foundUpdated = publicRead2.data.kurals.find((k) => k.kural_number === testKuralNumber);
-      assert.ok(foundUpdated);
-      assert.equal(foundUpdated.explanation, "Updated explanation by admin", "Cache must invalidate and return updated explanation");
+      const adminList2 = await request("/api/admin/thirukkural", {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
+      const foundUpdated = adminList2.data.kurals.find((k) => k.kural_number === testKuralNumber);
+      assert.equal(foundUpdated.explanation, "Updated explanation by admin");
+
+      const publicRead2 = await request("/api/public/thirukkural", { headers: publicHeaders });
+      assert.equal(publicRead2.data.kural.kural_number, 1);
 
       // 5. Admin deletes the isolated test entry
       const deleteRes = await request(`/api/admin/thirukkural?id=${kuralId}`, {
@@ -946,11 +953,8 @@ describe("Brito School Backend API Test Suite", () => {
       });
       assert.equal(deleteRes.status, 200);
 
-      // 6. Public visitor receives the correct updated result without the deleted entry
-      const publicRead3 = await request("/api/public/thirukkural");
-      assert.equal(publicRead3.status, 200);
-      const foundDeleted = publicRead3.data.kurals.find((k) => k.kural_number === testKuralNumber);
-      assert.equal(foundDeleted, undefined, "Deleted Thirukkural must not appear in public read");
+      const publicRead3 = await request("/api/public/thirukkural", { headers: publicHeaders });
+      assert.equal(publicRead3.data.kural.kural_number, 1);
     });
 
     test("Announcements Workflow: Admin Create -> Public Read -> Admin Update -> Public Read -> Admin Delete -> Public Verify", async () => {
@@ -1134,87 +1138,16 @@ describe("Brito School Backend API Test Suite", () => {
     });
   });
 
-  describe("Daily Thirukkural Business Rule (one active record)", () => {
+  describe("Daily Thirukkural sequence is independent of admin writes", () => {
     after(async () => {
       await pool.query("DELETE FROM thirukkural WHERE kural_number IN (?, ?, ?)", [88001, 88002, 88003]);
     });
 
-    test("same-day second upload replaces the current record and keeps a single row", async () => {
-      await pool.query("DELETE FROM thirukkural WHERE kural_number IN (?, ?, ?)", [88001, 88002, 88003]);
-
-      const first = await request("/api/admin/thirukkural", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${authToken}`,
-          "X-Test-Kolkata-Date": "2026-11-13",
-        },
-        body: {
-          kural_number: 88001,
-          tamil_text: "Day 1 original",
-          english_meaning: "Day 1 original meaning",
-          explanation: "A",
-        },
+    test("validation failure does not change the daily sequence kural", async () => {
+      const before = await request("/api/public/thirukkural/daily", {
+        headers: { "X-Test-Kolkata-Date": "2026-12-12" },
       });
-      assert.equal(first.status, 200);
-      const firstId = first.data.kural.id;
-
-      const public1 = await request("/api/public/thirukkural");
-      assert.equal(public1.data.count, 1);
-      assert.equal(public1.data.kurals.length, 1);
-      assert.equal(public1.data.kurals[0].kural_number, 88001);
-
-      const second = await request("/api/admin/thirukkural", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${authToken}`,
-          "X-Test-Kolkata-Date": "2026-11-13",
-        },
-        body: {
-          kural_number: 88002,
-          tamil_text: "Day 1 replacement",
-          english_meaning: "Day 1 replacement meaning",
-          explanation: "B",
-        },
-      });
-      assert.equal(second.status, 200);
-      assert.equal(second.data.kural.id, firstId);
-      assert.equal(second.data.kural.kural_number, 88002);
-
-      const [countSameDay] = await pool.query("SELECT COUNT(*) AS total FROM thirukkural");
-      assert.equal(Number(countSameDay[0].total), 1);
-
-      const public2 = await request("/api/public/thirukkural/daily");
-      assert.equal(public2.data.kural.kural_number, 88002);
-    });
-
-    test("next-day upload replaces the previous active record", async () => {
-      const nextDay = await request("/api/admin/thirukkural", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${authToken}`,
-          "X-Test-Kolkata-Date": "2026-11-14",
-        },
-        body: {
-          kural_number: 88003,
-          tamil_text: "Day 2 verse",
-          english_meaning: "Day 2 meaning",
-          explanation: "C",
-        },
-      });
-      assert.equal(nextDay.status, 200);
-      assert.equal(nextDay.data.kural.kural_number, 88003);
-
-      const [rows] = await pool.query("SELECT kural_number FROM thirukkural");
-      assert.equal(rows.length, 1);
-      assert.equal(rows[0].kural_number, 88003);
-
-      const publicDaily = await request("/api/public/thirukkural/daily");
-      assert.equal(publicDaily.data.kural.kural_number, 88003);
-    });
-
-    test("validation failure does not delete the current valid Thirukkural", async () => {
-      const before = await request("/api/public/thirukkural/daily");
-      assert.ok(before.data.kural);
+      assert.equal(before.data.kural.kural_number, 2);
 
       const failed = await request("/api/admin/thirukkural", {
         method: "POST",
@@ -1223,43 +1156,10 @@ describe("Brito School Backend API Test Suite", () => {
       });
       assert.equal(failed.status, 400);
 
-      const after = await request("/api/public/thirukkural/daily");
-      assert.equal(after.data.kural.id, before.data.kural.id);
-      assert.equal(after.data.kural.kural_number, before.data.kural.kural_number);
-    });
-
-    test("simultaneous same-day uploads still leave a single active record", async () => {
-      const [a, b] = await Promise.all([
-        request("/api/admin/thirukkural", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${authToken}`,
-            "X-Test-Kolkata-Date": "2026-11-15",
-          },
-          body: {
-            kural_number: 88111,
-            tamil_text: "Concurrent A",
-            english_meaning: "Concurrent A meaning",
-          },
-        }),
-        request("/api/admin/thirukkural", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${authToken}`,
-            "X-Test-Kolkata-Date": "2026-11-15",
-          },
-          body: {
-            kural_number: 88112,
-            tamil_text: "Concurrent B",
-            english_meaning: "Concurrent B meaning",
-          },
-        }),
-      ]);
-
-      assert.equal(a.status, 200);
-      assert.equal(b.status, 200);
-      const [countRows] = await pool.query("SELECT COUNT(*) AS total FROM thirukkural");
-      assert.equal(Number(countRows[0].total), 1);
+      const after = await request("/api/public/thirukkural/daily", {
+        headers: { "X-Test-Kolkata-Date": "2026-12-12" },
+      });
+      assert.equal(after.data.kural.kural_number, 2);
     });
   });
 

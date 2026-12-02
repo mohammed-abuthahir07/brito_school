@@ -4,6 +4,7 @@ import schoolLogo from '../../assets/Logo/Schoollogo.jpg';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
 import { Alert } from '../../components/common/Alert';
+import { useToast } from '../../context/ToastContext';
 import {
   IconEye,
   IconEyeOff,
@@ -20,6 +21,7 @@ export const LoginPage = () => {
   const [errorMsg, setErrorMsg] = useState('');
   const [loading, setLoading] = useState(false);
 
+  const toast = useToast();
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -47,9 +49,12 @@ export const LoginPage = () => {
     setLoading(false);
 
     if (result.success) {
+      toast.success('Login successful.');
       navigate(from, { replace: true });
     } else {
-      setErrorMsg(result.message || 'Authentication failed. Please check credentials.');
+      const message = result.message || 'Invalid email or password. Please try again.';
+      setErrorMsg(message);
+      toast.error(message);
     }
   };
 

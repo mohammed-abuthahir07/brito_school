@@ -8,7 +8,9 @@ import { Modal } from '../../components/common/Modal';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Alert } from '../../components/common/Alert';
 import { EmptyState } from '../../components/common/EmptyState';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { GalleryGridSkeleton } from '../../components/common/Skeleton';
+import { useToast } from '../../context/ToastContext';
+import { SafeImage } from '../../components/common/SafeImage';
 import {
   IconImage,
   IconPlus,
@@ -22,9 +24,10 @@ const MAX_CAPACITY = 30;
 const MAX_IMAGE_SIZE = 30 * 1024 * 1024; // 30 MB
 
 export const GalleriesAdminPage = () => {
+  const toast = useToast();
   const [galleries, setGalleries] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [alert, setAlert] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   // Upload Modal State
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
@@ -49,7 +52,8 @@ export const GalleriesAdminPage = () => {
   const fileInputRef = useRef(null);
 
   const fetchGalleries = (signal) => {
-    setLoading(true);
+    if (galleries.length > 0) setRefreshing(true);
+    else setLoading(true);
     adminService
       .getGalleries({ signal })
       .then((res) => {
@@ -61,10 +65,11 @@ export const GalleriesAdminPage = () => {
       })
       .catch((err) => {
         if (isAbortError(err)) return;
-        setAlert({ type: 'danger', message: err.message || 'Failed to fetch galleries.' });
+        toast.error(err.message || 'Unable to load gallery photographs. Please try again.');
       })
       .finally(() => {
         setLoading(false);
+        setRefreshing(false);
       });
   };
 
@@ -74,13 +79,18 @@ export const GalleriesAdminPage = () => {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
   // Upload handling
   const openUploadModal = () => {
     if (galleries.length >= MAX_CAPACITY) {
-      setAlert({
-        type: 'warning',
-        message: 'Maximum gallery capacity of 30 images reached. Please delete an older image before uploading a new one.',
-      });
+      toast.warning(
+        'Gallery can hold a maximum of 30 photographs. Delete an older image before uploading a new one.',
+      );
       return;
     }
     setTitle('');
@@ -131,14 +141,16 @@ export const GalleriesAdminPage = () => {
     try {
       await adminService.uploadGallery(formData);
       recordGalleryActivity('upload');
-      setAlert({ type: 'success', message: 'Gallery photograph uploaded successfully!' });
+      toast.success('Gallery image uploaded successfully.');
       setUploadModalOpen(false);
       fetchGalleries();
     } catch (err) {
       if (err.status === 409) {
-        setFileError('Conflict: Maximum capacity of 30 images has already been reached.');
+        setFileError('Gallery can hold a maximum of 30 photographs.');
+        toast.warning('Gallery can hold a maximum of 30 photographs.');
       } else {
-        setFileError(err.message || 'Upload failed.');
+        setFileError(err.message || 'Image upload failed. Please check the file and try again.');
+        toast.error(err.message || 'Image upload failed. Please check the file and try again.');
       }
     } finally {
       setUploading(false);
@@ -156,7 +168,7 @@ export const GalleriesAdminPage = () => {
   const handleEditSubmit = async (e) => {
     e.preventDefault();
     if (!editTitle.trim()) {
-      setAlert({ type: 'danger', message: 'Title is required for updating.' });
+      toast.error('Title is required for updating.');
       return;
     }
 
@@ -168,11 +180,11 @@ export const GalleriesAdminPage = () => {
         description: editDescription.trim(),
       });
       recordGalleryActivity('update');
-      setAlert({ type: 'success', message: 'Gallery details updated successfully.' });
+      toast.success('Gallery details updated successfully.');
       setEditModalOpen(false);
       fetchGalleries();
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Update failed.' });
+      toast.error(err.message || 'Unable to update this photograph. Please try again.');
     } finally {
       setUpdating(false);
     }
@@ -185,11 +197,11 @@ export const GalleriesAdminPage = () => {
     try {
       await adminService.deleteGallery(deleteItem.id);
       recordGalleryActivity('delete');
-      setAlert({ type: 'success', message: 'Gallery photograph deleted and removed from storage.' });
+      toast.success('Gallery image deleted successfully.');
       setDeleteItem(null);
       fetchGalleries();
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Failed to delete gallery item.' });
+      toast.error(err.message || 'Unable to delete this photograph. Please try again.');
     } finally {
       setDeleting(false);
     }
@@ -208,14 +220,6 @@ export const GalleriesAdminPage = () => {
 
   return (
     <div className="admin-page-container">
-      {alert && (
-        <Alert
-          type={alert.type}
-          message={alert.message}
-          onClose={() => setAlert(null)}
-        />
-      )}
-
       {/* 30 Image Capacity Tracker Card */}
       <div className="capacity-status-card">
         <div className="capacity-header">
@@ -248,6 +252,7 @@ export const GalleriesAdminPage = () => {
             size="md"
             icon={<IconRefresh size={16} />}
             onClick={fetchGalleries}
+            loading={refreshing}
           >
             Refresh
           </Button>
@@ -264,7 +269,7 @@ export const GalleriesAdminPage = () => {
       </div>
 
       {loading ? (
-        <LoadingSpinner text="Loading gallery items..." />
+        <GalleryGridSkeleton />
       ) : galleries.length === 0 ? (
         <EmptyState
           icon={<IconImage size={32} />}
@@ -281,14 +286,10 @@ export const GalleriesAdminPage = () => {
           {galleries.map((item) => (
             <article key={item.id} className="gallery-admin-card">
               <div className="gallery-admin-img-wrapper">
-                <img
+                <SafeImage
                   src={getImageSrc(item)}
                   alt={item.title}
                   className="gallery-admin-img"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                  }}
                 />
               </div>
               <div className="gallery-admin-card-body">
@@ -331,7 +332,7 @@ export const GalleriesAdminPage = () => {
               Cancel
             </Button>
             <Button variant="primary" onClick={handleUploadSubmit} loading={uploading}>
-              Upload to Gallery
+              {uploading ? 'Uploading…' : 'Upload to Gallery'}
             </Button>
           </>
         }

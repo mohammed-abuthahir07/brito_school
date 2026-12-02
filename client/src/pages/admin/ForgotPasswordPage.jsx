@@ -4,6 +4,7 @@ import schoolLogo from '../../assets/Logo/Schoollogo.jpg';
 import { adminService } from '../../services/adminService';
 import { Button } from '../../components/common/Button';
 import { Alert } from '../../components/common/Alert';
+import { useToast } from '../../context/ToastContext';
 import { IconArrowLeft } from '../../components/common/Icons';
 import './ForgotPasswordPage.css';
 
@@ -17,6 +18,7 @@ export const ForgotPasswordPage = () => {
   const [loading, setLoading] = useState(false);
   const [alert, setAlert] = useState(null); // { type, message }
 
+  const toast = useToast();
   const navigate = useNavigate();
 
   // Step 1: Request OTP
@@ -33,13 +35,15 @@ export const ForgotPasswordPage = () => {
     setLoading(true);
     try {
       const res = await adminService.forgotPassword(email.trim());
-      setAlert({
-        type: 'success',
-        message: res.message || 'If an account exists for this email, an OTP has been dispatched.',
-      });
+      const message =
+        res.message || 'If an account exists for this email, a reset code has been sent.';
+      setAlert({ type: 'success', message });
+      toast.success(message);
       setStep(2);
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Failed to dispatch password reset OTP.' });
+      const message = err.message || 'Unable to send a reset code. Please try again.';
+      setAlert({ type: 'danger', message });
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -73,16 +77,17 @@ export const ForgotPasswordPage = () => {
         confirmPassword,
       });
 
-      setAlert({
-        type: 'success',
-        message: res.message || 'Password reset successfully! Redirecting to login...',
-      });
+      const message = res.message || 'Password updated successfully. You can now sign in.';
+      setAlert({ type: 'success', message });
+      toast.success(message);
 
       setTimeout(() => {
         navigate('/admin/login');
       }, 2000);
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Invalid or expired OTP code.' });
+      const message = err.message || 'Unable to reset the password. Please try again.';
+      setAlert({ type: 'danger', message });
+      toast.error(message);
     } finally {
       setLoading(false);
     }

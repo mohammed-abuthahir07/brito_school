@@ -12,6 +12,7 @@ import { publicService } from '../../services/publicService';
 import './AlumniPage.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
+const SCHOOL_OFFICE_EMAIL = 'stbrittohrsecschool@gmail.com';
 
 const getDayFromIsoDate = (dateStr) => {
   if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
@@ -309,8 +310,8 @@ export const AlumniPage = () => {
                 <div className="form-success-container">
                   <Alert
                     type="success"
-                    title="Profile Validated & Recorded Successfully!"
-                    message={`Thank you, ${submittedData.fullName}! Your alumni profile details have been validated and prepared for the Britto Alumni Directory.`}
+                    title="Registration sent to the school alumni office"
+                    message={`Thank you, ${submittedData.fullName}. Your form has been emailed to St. Britto Higher Secondary School (${SCHOOL_OFFICE_EMAIL}). A confirmation will also be sent to ${submittedData.email}.`}
                   />
 
                   <div className="submitted-summary-card">

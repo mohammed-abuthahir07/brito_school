@@ -4,9 +4,10 @@ import { isAbortError } from '../../utils/userFacingError';
 import { Button } from '../../components/common/Button';
 import { Modal } from '../../components/common/Modal';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
-import { Alert } from '../../components/common/Alert';
 import { EmptyState } from '../../components/common/EmptyState';
-import { LoadingSpinner } from '../../components/common/LoadingSpinner';
+import { TableSkeleton } from '../../components/common/Skeleton';
+import { useToast } from '../../context/ToastContext';
+import { useDebouncedValue } from '../../utils/useDebouncedValue';
 import {
   IconBell,
   IconPlus,
@@ -18,10 +19,12 @@ import './AnnouncementsAdminPage.css';
 
 
 export const AnnouncementsAdminPage = () => {
+  const toast = useToast();
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [alert, setAlert] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [search, setSearch] = useState('');
+  const debouncedSearch = useDebouncedValue(search, 250);
 
   // Form Modal State (Add or Edit)
   const [modalOpen, setModalOpen] = useState(false);
@@ -35,7 +38,9 @@ export const AnnouncementsAdminPage = () => {
   const [deleting, setDeleting] = useState(false);
 
   const fetchAnnouncements = (signal) => {
-    setLoading(true);
+    const hasRows = announcements.length > 0;
+    if (hasRows) setRefreshing(true);
+    else setLoading(true);
     adminService
       .getAnnouncements({}, { signal })
       .then((res) => {
@@ -47,10 +52,11 @@ export const AnnouncementsAdminPage = () => {
       })
       .catch((err) => {
         if (isAbortError(err)) return;
-        setAlert({ type: 'danger', message: err.message || 'Failed to fetch announcements.' });
+        toast.error(err.message || 'Unable to load announcements. Please try again.');
       })
       .finally(() => {
         setLoading(false);
+        setRefreshing(false);
       });
   };
 
@@ -95,15 +101,15 @@ export const AnnouncementsAdminPage = () => {
     try {
       if (editingItem) {
         await adminService.updateAnnouncement(editingItem.id, formData);
-        setAlert({ type: 'success', message: 'Announcement updated successfully!' });
+        toast.success('Announcement updated successfully.');
       } else {
         await adminService.createAnnouncement(formData);
-        setAlert({ type: 'success', message: 'Announcement created successfully! Public ticker updated.' });
+        toast.success('Announcement created successfully.');
       }
       setModalOpen(false);
       fetchAnnouncements();
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Operation failed.' });
+      toast.error(err.message || 'Unable to save announcement. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -114,18 +120,18 @@ export const AnnouncementsAdminPage = () => {
     setDeleting(true);
     try {
       await adminService.deleteAnnouncement(deleteItem.id);
-      setAlert({ type: 'success', message: 'Announcement deleted successfully.' });
+      toast.success('Announcement deleted successfully.');
       setDeleteItem(null);
       fetchAnnouncements();
     } catch (err) {
-      setAlert({ type: 'danger', message: err.message || 'Failed to delete announcement.' });
+      toast.error(err.message || 'Unable to delete this announcement. Please try again.');
     } finally {
       setDeleting(false);
     }
   };
 
   const filteredAnnouncements = announcements.filter((item) => {
-    const term = search.toLowerCase();
+    const term = debouncedSearch.toLowerCase();
     return (
       item.title?.toLowerCase().includes(term) ||
       item.content?.toLowerCase().includes(term) ||
@@ -135,14 +141,6 @@ export const AnnouncementsAdminPage = () => {
 
   return (
     <div className="admin-page-container">
-      {alert && (
-        <Alert
-          type={alert.type}
-          message={alert.message}
-          onClose={() => setAlert(null)}
-        />
-      )}
-
       {/* Action Header */}
       <div className="admin-action-bar">
         <div className="search-filter-wrapper">
@@ -161,6 +159,7 @@ export const AnnouncementsAdminPage = () => {
             size="md"
             icon={<IconRefresh size={16} />}
             onClick={fetchAnnouncements}
+            loading={refreshing}
           >
             Refresh
           </Button>
@@ -177,13 +176,13 @@ export const AnnouncementsAdminPage = () => {
 
       {/* Table / Empty State */}
       {loading ? (
-        <LoadingSpinner text="Loading announcements..." />
+        <TableSkeleton rows={5} />
       ) : filteredAnnouncements.length === 0 ? (
         <EmptyState
           icon={<IconBell size={32} />}
           title="No Announcements Found"
           description={
-            search
+            debouncedSearch
               ? 'No announcements match your search term.'
               : 'There are currently no active school announcements.'
           }
