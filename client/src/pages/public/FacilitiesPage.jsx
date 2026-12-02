@@ -153,15 +153,7 @@ const SPECIALISED_CLUBS = [
       'Everyone should live with dignity in society. Equality, justice, love, truth, and peace should all prevail. Every human being must respect their fellow human beings. Individual freedom must grow. All people must act in harmony. Creating a new society that encompasses all of these is the aim of our movement.',
     ],
   },
-  {
-    tag: 'Financial Literacy',
-    title: 'Finance Club',
-    image: prayerImg,
-    alt: 'Finance Club student assembly',
-    paragraphs: [
-      'Empowering secondary students with foundational financial literacy, savings disciplines, family budgeting ethics, and modern economic awareness.',
-    ],
-  },
+ 
   {
     tag: 'Electoral Litracy Club',
     title: 'Electoral Litracy Club',

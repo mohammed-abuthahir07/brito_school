@@ -11,7 +11,7 @@ import basketballTourneyImg from '../../assets/Sports/basketball.png';
 import sideviewImg from '../../assets/Infrastracture/Schoolsideview.jpg';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 import { PageHero } from '../../components/public/PageHero';
-import { IconSparkles, IconCheck, IconAward, IconGraduationCap, IconDownload, IconUsers } from '../../components/common/Icons';
+import { IconSparkles, IconCheck, IconAward, IconGraduationCap, IconUsers } from '../../components/common/Icons';
 import './AboutPage.css';
 
 export const AboutPage = () => {
@@ -258,7 +258,8 @@ export const AboutPage = () => {
                 Class 12 student <strong>M. Harish</strong> (எம். ஹரிஷ்) of St. Britto Higher Secondary School won <strong>first place</strong> for Madurai district in the <strong>triple jump</strong> (மும்முறை தடடி தாவும் போட்டி). He was honoured with a gold medal and a certificate of merit, and the victory was featured on the front page of <em>Dinamalar</em> (Madurai edition) on <strong>16 September 2026</strong>.
               </p>
               <div className="congrats-box">
-                <strong>His words:</strong> “முயற்சி மட்டும் தான் முழுவைய தீர்வாகிக்கும்.” — M. Harish
+                <strong>His words:</strong> “தெய்வத்தான் ஆகா தெனினும் முயற்சிதன்
+மெய்வருத்தக் கூலி தரும்.” — M. Harish
               </div>
             </div>
             <div className="spotlight-image-single">
@@ -352,9 +353,175 @@ export const AboutPage = () => {
       </section>
 
       {/* =========================================================================
-          HSC +2 RESULT ANALYSIS & TOPPERS (ACADEMIC MERIT)
+          SSLC RESULT TOPPERS, THEN HSC +2 RESULT ANALYSIS
           ========================================================================= */}
-      <section className="about-results-section reveal-init" aria-label="HSC +2 Result Analysis and Toppers">
+      <section className="about-results-section reveal-init" aria-label="SSLC Result Toppers">
+        <div className="container">
+          <div className="section-header-center">
+            <span className="section-tag">Academic Excellence</span>
+            <h2 className="section-heading">SSLC 10th Result Analysis (2025 - 2026)</h2>
+            <p className="about-results-lead">
+              St. Britto Higher Secondary School, Madurai – SSLC school toppers for the 2026 examination.
+            </p>
+          </div>
+
+          <div className="toppers-section-header toppers-section-header-first">
+            <div className="toppers-header-badge">
+              <IconAward size={18} />
+              <span>SSLC Merit List</span>
+            </div>
+            <h3 className="toppers-main-title">School Academic Toppers</h3>
+          </div>
+
+          <div className="toppers-cards-grid">
+            <div className="topper-card topper-rank-1 reveal-init stagger-1">
+              <div className="topper-badge-ribbon ribbon-gold">
+                <span className="rank-crown">🥇</span> I RANK
+              </div>
+              <div className="topper-avatar-wrap">
+                <div className="topper-avatar avatar-gold">
+                  <IconGraduationCap size={32} />
+                </div>
+                <span className="topper-position-badge badge-gold">School 1st Mark</span>
+              </div>
+              <div className="topper-details">
+                <h4 className="topper-name">HARISHMAN P</h4>
+                <div className="topper-class-pill">SSLC 2026</div>
+                <div className="topper-score-box">
+                  <span className="score-label">Mark Obtained</span>
+                  <div className="score-val">
+                    <strong>480</strong> <span>/ 500</span>
+                  </div>
+                  <span className="score-pct">(96%)</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="topper-card topper-rank-2 reveal-init stagger-2">
+              <div className="topper-badge-ribbon ribbon-silver">
+                <span className="rank-crown">🥈</span> II RANK
+              </div>
+              <div className="topper-avatar-wrap">
+                <div className="topper-avatar avatar-silver">
+                  <IconGraduationCap size={32} />
+                </div>
+                <span className="topper-position-badge badge-silver">School 2nd Mark</span>
+              </div>
+              <div className="topper-details">
+                <h4 className="topper-name">SANTHOSH T</h4>
+                <div className="topper-class-pill">SSLC 2026</div>
+                <div className="topper-score-box">
+                  <span className="score-label">Mark Obtained</span>
+                  <div className="score-val">
+                    <strong>477</strong> <span>/ 500</span>
+                  </div>
+                  <span className="score-pct">(95.4%)</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="topper-card topper-rank-3 reveal-init stagger-3">
+              <div className="topper-badge-ribbon ribbon-bronze">
+                <span className="rank-crown">🥉</span> III RANK
+              </div>
+              <div className="topper-avatar-wrap">
+                <div className="topper-avatar avatar-bronze">
+                  <IconGraduationCap size={32} />
+                </div>
+                <span className="topper-position-badge badge-bronze">School 3rd Mark</span>
+              </div>
+              <div className="topper-details">
+                <h4 className="topper-name">SANJEEV V.L</h4>
+                <div className="topper-class-pill">SSLC 2026</div>
+                <div className="topper-score-box">
+                  <span className="score-label">Mark Obtained</span>
+                  <div className="score-val">
+                    <strong>465</strong> <span>/ 500</span>
+                  </div>
+                  <span className="score-pct">(93%)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="results-table-card reveal-init">
+            <div className="results-table-header">
+              <div className="results-table-header-left">
+                <h4 className="table-card-title">Official Merit Summary Table</h4>
+                <p className="table-card-subtitle">
+                  St. Britto Higher Secondary School, Madurai – SSLC Examination 2026
+                </p>
+              </div>
+            </div>
+
+            <div className="table-responsive">
+              <table className="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col" className="col-sl">SL. NO</th>
+                    <th scope="col" className="col-rank">RANK</th>
+                    <th scope="col" className="col-name">NAME OF THE STUDENT</th>
+                    <th scope="col" className="col-marks">MARK OBTAINED</th>
+                    <th scope="col" className="col-class">EXAM</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="row-gold">
+                    <td className="cell-center font-bold">1</td>
+                    <td>
+                      <span className="rank-badge rank-1-badge">I RANK</span>
+                    </td>
+                    <td className="student-name-cell">
+                      <strong>HARISHMAN P</strong>
+                      <span className="distinction-tag">School Topper</span>
+                    </td>
+                    <td className="cell-center mark-highlight">
+                      <span className="mark-bold">480</span> / 500
+                    </td>
+                    <td className="cell-center">
+                      <span className="class-pill">SSLC</span>
+                    </td>
+                  </tr>
+                  <tr className="row-silver">
+                    <td className="cell-center font-bold">2</td>
+                    <td>
+                      <span className="rank-badge rank-2-badge">II RANK</span>
+                    </td>
+                    <td className="student-name-cell">
+                      <strong>SANTHOSH T</strong>
+                      <span className="distinction-tag">Distinction</span>
+                    </td>
+                    <td className="cell-center mark-highlight">
+                      <span className="mark-bold">477</span> / 500
+                    </td>
+                    <td className="cell-center">
+                      <span className="class-pill">SSLC</span>
+                    </td>
+                  </tr>
+                  <tr className="row-bronze">
+                    <td className="cell-center font-bold">3</td>
+                    <td>
+                      <span className="rank-badge rank-3-badge">III RANK</span>
+                    </td>
+                    <td className="student-name-cell">
+                      <strong>SANJEEV V.L</strong>
+                      <span className="distinction-tag">Distinction</span>
+                    </td>
+                    <td className="cell-center mark-highlight">
+                      <span className="mark-bold">465</span> / 500
+                    </td>
+                    <td className="cell-center">
+                      <span className="class-pill">SSLC</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-results-section about-results-section-next reveal-init" aria-label="HSC +2 Result Analysis and Toppers">
         <div className="container">
           <div className="section-header-center">
             <span className="section-tag">Academic Excellence</span>
@@ -480,7 +647,6 @@ export const AboutPage = () => {
             </div>
           </div>
 
-          {/* Official Merit Table & PDF Download */}
           <div className="results-table-card reveal-init">
             <div className="results-table-header">
               <div className="results-table-header-left">
@@ -489,17 +655,6 @@ export const AboutPage = () => {
                   St. Britto Higher Secondary School, Madurai – HSC +2 Examination
                 </p>
               </div>
-              <a
-                href="/HSC_Result_Analysis_2025_2026.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-download-pdf"
-                download="ST_BRITTO_HSC_Result_Analysis_2025_2026.pdf"
-                title="Download Official Result Analysis PDF"
-              >
-                <IconDownload size={18} />
-                <span>Download Official PDF</span>
-              </a>
             </div>
 
             <div className="table-responsive">
