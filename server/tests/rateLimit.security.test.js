@@ -272,6 +272,31 @@ describe("Rate-limit and security regression (limiters enabled)", { concurrency:
     assert.equal(alias.headers.get("x-ratelimit-limit"), "1000");
   });
 
+  test("the same account is limited to 10 sign-in attempts, then a different account can still try", async () => {
+    const email = "same-account-limit@example.com";
+    let blocked = null;
+    for (let i = 0; i < 11; i += 1) {
+      const res = await request("/api/admin/login", {
+        method: "POST",
+        body: { email, password: "wrong-password" },
+      });
+      if (i < 10) {
+        assert.equal(res.status, 401);
+      } else {
+        blocked = res;
+      }
+    }
+    assert.equal(blocked.status, 429);
+    assert.match(blocked.data.message, /sign-in attempts/i);
+    assert.ok(Number(blocked.headers.get("retry-after")) > 0);
+
+    const other = await request("/api/admin/login", {
+      method: "POST",
+      body: { email: "other-account-limit@example.com", password: "wrong-password" },
+    });
+    assert.equal(other.status, 401);
+  });
+
   test("auth limiter allows 30 requests then returns 429", { timeout: 60000 }, async () => {
     const probe = await request("/api/admin/forgot-password", {
       method: "POST",

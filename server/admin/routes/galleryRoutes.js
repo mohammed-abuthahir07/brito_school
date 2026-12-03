@@ -96,6 +96,14 @@ const handleGalleryUpload = (req, res, next) => {
       });
     }
 
+    if (files.length > 1) {
+      await unlinkGalleryFiles(files);
+      return res.status(400).json({
+        success: false,
+        message: "Please upload one photograph at a time.",
+      });
+    }
+
     const oversized = files.filter((file) => file.size >= GALLERY_IMAGE_LIMIT_BYTES);
     if (oversized.length > 0) {
       await unlinkGalleryFiles(files);

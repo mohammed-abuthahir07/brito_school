@@ -5,7 +5,14 @@ const zlib = require("zlib");
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
-const { authLimiter, generalLimiter, publicReadLimiter } = require("./admin/middleware/rateLimiter");
+const {
+  authLimiter,
+  generalLimiter,
+  publicReadLimiter,
+  loginAccountLimiter,
+  adminWriteLimiter,
+  adminUploadLimiter,
+} = require("./admin/middleware/rateLimiter");
 
 const adminRoutes = require("./admin/routes/adminAuthRoutes");
 const adminForgetpasswordRoutes = require("./admin/routes/adminForgetpasswordRoutes");
@@ -272,6 +279,7 @@ app.get("/health/ready", async (req, res) => {
   });
 });
 
+app.use("/api/admin/login", loginAccountLimiter);
 app.use("/api/admin/login", authLimiter);
 app.use("/api/admin/forgot-password", authLimiter);
 app.use("/api/admin/reset-password", authLimiter);
@@ -291,6 +299,24 @@ app.use("/api", (req, res, next) => {
 
 // Aliased public routes without the /public prefix (still rate-limited)
 app.use("/api", publicRoutes);
+
+app.use("/api/admin", (req, res, next) => {
+  const routePath = req.path || "";
+  if (
+    routePath === "/login" ||
+    routePath === "/forgot-password" ||
+    routePath === "/reset-password" ||
+    req.method === "GET" ||
+    req.method === "HEAD" ||
+    req.method === "OPTIONS"
+  ) {
+    return next();
+  }
+  if (routePath.startsWith("/galleries") || routePath.startsWith("/calendars")) {
+    return adminUploadLimiter(req, res, next);
+  }
+  return adminWriteLimiter(req, res, next);
+});
 
 app.use("/api/admin", adminRoutes);
 app.use("/api/admin", adminForgetpasswordRoutes);

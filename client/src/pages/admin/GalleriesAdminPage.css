@@ -130,6 +130,66 @@
   object-fit: contain;
 }
 
+.gallery-single-dropzone {
+  min-height: 148px;
+}
+
+.gallery-selected-file {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  text-align: left;
+}
+
+.gallery-selected-file img {
+  width: 92px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.gallery-selected-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gallery-selected-meta strong {
+  color: var(--brown-900);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.gallery-selected-meta span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.gallery-selected-actions {
+  display: flex;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.gallery-file-action {
+  border: 1px solid var(--sandal-300);
+  background: #fff;
+  color: var(--brown-800);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.gallery-file-action.danger {
+  color: #9b2c2c;
+  border-color: #efc2c2;
+}
+
 @media (max-width: 480px) {
   .capacity-status-card,
   .gallery-admin-card-body {

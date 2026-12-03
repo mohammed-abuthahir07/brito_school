@@ -3,6 +3,7 @@ const createRateLimiter = ({
   max = 100,
   message = "Too many requests. Please try again later.",
   maxKeys = 20000,
+  keyFn = null,
 } = {}) => {
   const hits = new Map();
 
@@ -29,15 +30,22 @@ const createRateLimiter = ({
 
     const ip = req.ip || req.socket.remoteAddress || "unknown";
     const now = Date.now();
+    const key = typeof keyFn === "function" ? keyFn(req, ip) : ip;
 
     if (hits.size > maxKeys) {
-      hits.clear();
+      const overflow = hits.size - maxKeys + 1;
+      const oldest = [...hits.entries()]
+        .sort((a, b) => a[1].resetTime - b[1].resetTime)
+        .slice(0, overflow);
+      for (const [staleKey] of oldest) {
+        hits.delete(staleKey);
+      }
     }
 
-    let record = hits.get(ip);
+    let record = hits.get(key);
     if (!record || now > record.resetTime) {
       record = { count: 0, resetTime: now + windowMs };
-      hits.set(ip, record);
+      hits.set(key, record);
     }
 
     record.count += 1;
@@ -80,9 +88,34 @@ const publicReadLimiter = createRateLimiter({
   message: "Rate limit exceeded. Please slow down your requests.",
 });
 
+const loginAccountLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: "Too many sign-in attempts for this account. Please wait and try again.",
+  keyFn: (req) => {
+    const email = String(req.body?.email || "").trim().toLowerCase();
+    return `login-account:${email || "blank"}`;
+  },
+});
+
+const adminWriteLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 120,
+  message: "Too many admin changes. Please wait a moment and try again.",
+});
+
+const adminUploadLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 40,
+  message: "Too many uploads. Please wait before uploading again.",
+});
+
 module.exports = {
   createRateLimiter,
   authLimiter,
   generalLimiter,
   publicReadLimiter,
+  loginAccountLimiter,
+  adminWriteLimiter,
+  adminUploadLimiter,
 };

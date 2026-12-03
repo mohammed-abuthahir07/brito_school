@@ -22,6 +22,14 @@ import './GalleriesAdminPage.css';
 
 const MAX_CAPACITY = 30;
 const MAX_IMAGE_SIZE = 30 * 1024 * 1024; // 30 MB
+const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/gif', 'image/webp']);
+const ALLOWED_IMAGE_EXT = /\.(jpe?g|png|gif|webp)$/i;
+
+const formatFileSize = (bytes) => {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+};
 
 export const GalleriesAdminPage = () => {
   const toast = useToast();
@@ -101,21 +109,50 @@ export const GalleriesAdminPage = () => {
     setUploadModalOpen(true);
   };
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+  const clearSelectedImage = () => {
+    if (fileInputRef.current) fileInputRef.current.value = '';
+    setImageFile(null);
+    setPreviewUrl(null);
+  };
 
-    if (file.size >= MAX_IMAGE_SIZE) {
-      setFileError('Image size exceeds 30 MB. Please select a smaller photo.');
-      setImageFile(null);
-      setPreviewUrl(null);
+  const applySelectedImage = (file) => {
+    if (!file) return;
+    const typeOk = ALLOWED_IMAGE_TYPES.has(file.type) || ALLOWED_IMAGE_EXT.test(file.name);
+    if (!typeOk) {
+      setFileError('Please choose a JPEG, PNG, GIF, or WEBP image.');
+      clearSelectedImage();
       return;
     }
-
+    if (file.size >= MAX_IMAGE_SIZE) {
+      setFileError('Image size exceeds 30 MB. Please select a smaller photo.');
+      clearSelectedImage();
+      return;
+    }
     setFileError('');
     setImageFile(file);
-    const objectUrl = URL.createObjectURL(file);
-    setPreviewUrl(objectUrl);
+    setPreviewUrl(URL.createObjectURL(file));
+  };
+
+  const handleImageChange = (e) => {
+    const files = e.target.files ? Array.from(e.target.files) : [];
+    if (files.length > 1) {
+      setFileError('Please select only one photograph.');
+      clearSelectedImage();
+      return;
+    }
+    applySelectedImage(files[0]);
+  };
+
+  const handleImageDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const files = e.dataTransfer?.files ? Array.from(e.dataTransfer.files) : [];
+    if (files.length > 1) {
+      setFileError('Please drop only one photograph.');
+      clearSelectedImage();
+      return;
+    }
+    applySelectedImage(files[0]);
   };
 
   const handleUploadSubmit = async (e) => {
@@ -141,7 +178,7 @@ export const GalleriesAdminPage = () => {
     try {
       await adminService.uploadGallery(formData);
       recordGalleryActivity('upload');
-      toast.success('Gallery image uploaded successfully.');
+      toast.success('Photograph added to the gallery.');
       setUploadModalOpen(false);
       fetchGalleries();
     } catch (err) {
@@ -331,7 +368,12 @@ export const GalleriesAdminPage = () => {
             <Button variant="ghost" onClick={() => setUploadModalOpen(false)}>
               Cancel
             </Button>
-            <Button variant="primary" onClick={handleUploadSubmit} loading={uploading}>
+            <Button
+              variant="primary"
+              onClick={handleUploadSubmit}
+              loading={uploading}
+              disabled={uploading || !title.trim() || !imageFile || Boolean(fileError)}
+            >
               {uploading ? 'Uploading…' : 'Upload to Gallery'}
             </Button>
           </>
@@ -374,31 +416,65 @@ export const GalleriesAdminPage = () => {
               Select Photo File (JPEG, PNG, GIF, WEBP under 30 MB) <span style={{ color: 'var(--danger)' }}>*</span>
             </label>
             <div
-              className="calendar-upload-dropzone"
+              className="calendar-upload-dropzone gallery-single-dropzone"
               onClick={() => fileInputRef.current?.click()}
+              onDragOver={(e) => {
+                e.preventDefault();
+              }}
+              onDrop={handleImageDrop}
             >
-              <IconImage size={28} style={{ color: 'var(--brown-600)' }} />
-              <div>
-                <div style={{ fontWeight: 600, color: 'var(--brown-800)' }}>
-                  Click here to browse image
+              {previewUrl ? (
+                <div className="gallery-selected-file">
+                  <img src={previewUrl} alt="Selected photograph preview" />
+                  <div className="gallery-selected-meta">
+                    <strong>{imageFile?.name}</strong>
+                    <span>{imageFile ? formatFileSize(imageFile.size) : ''}</span>
+                    <div className="gallery-selected-actions">
+                      <button
+                        type="button"
+                        className="gallery-file-action"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          fileInputRef.current?.click();
+                        }}
+                      >
+                        Change
+                      </button>
+                      <button
+                        type="button"
+                        className="gallery-file-action danger"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          clearSelectedImage();
+                          setFileError('');
+                        }}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                  Max 30 MB. Accepted by backend.
-                </div>
-              </div>
+              ) : (
+                <>
+                  <IconImage size={28} style={{ color: 'var(--brown-600)' }} />
+                  <div>
+                    <div style={{ fontWeight: 600, color: 'var(--brown-800)' }}>
+                      Click here to browse one image
+                    </div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                      JPEG, PNG, GIF, or WEBP. One photo, under 30 MB.
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
             <input
               ref={fileInputRef}
               type="file"
               style={{ display: 'none' }}
               onChange={handleImageChange}
-              accept="image/*,.jpg,.jpeg,.png,.gif,.webp"
+              accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp"
             />
-            {previewUrl && (
-              <div className="image-preview-box">
-                <img src={previewUrl} alt="Upload preview" />
-              </div>
-            )}
           </div>
         </form>
       </Modal>
