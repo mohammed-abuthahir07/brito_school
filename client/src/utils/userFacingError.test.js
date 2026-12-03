@@ -25,6 +25,23 @@ describe('userFacingError', () => {
     );
   });
 
+  it('shows a short safe message when the alumni mailbox is unavailable', () => {
+    assert.equal(
+      toUserFacingMessage(
+        422,
+        'The alumni office email is not set up yet, so your form was not submitted. Please try again later or contact the school office.',
+      ),
+      'The alumni office email is not set up yet, so your form was not submitted. Please try again later or contact the school office.',
+    );
+    assert.equal(
+      toUserFacingMessage(
+        503,
+        'We could not send your registration just now. Your form was not submitted. Please try again in a few minutes.',
+      ),
+      'We could not send your registration just now. Your form was not submitted. Please try again in a few minutes.',
+    );
+  });
+
   it('never forwards 500 internals', () => {
     assert.equal(
       toUserFacingMessage(500, 'Error: connect ETIMEDOUT\n    at TCPConnectWrap'),

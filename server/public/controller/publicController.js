@@ -36,13 +36,38 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SCHOOL_DISPLAY_NAME = "St. Britto Higher Secondary School";
 const SCHOOL_GMAIL = "stbrittohrsecschool@gmail.com";
 
+const MISSING_RECEIVER_MESSAGE =
+  "The alumni office email is not set up yet, so your form was not submitted. Please try again later or contact the school office.";
+const SEND_FAILED_MESSAGE =
+  "We could not send your registration just now. Your form was not submitted. Please try again in a few minutes.";
+
+const resolveAlumniReceiver = () => {
+  const raw = process.env.ALUMNI_RECEIVER_EMAIL;
+  if (raw === undefined || raw === null || String(raw).trim() === "") {
+    return { ok: false, email: null, reason: "ALUMNI_RECEIVER_EMAIL is missing." };
+  }
+  const email = String(raw).trim();
+  if (!EMAIL_PATTERN.test(email)) {
+    return { ok: false, email: null, reason: "ALUMNI_RECEIVER_EMAIL is not a valid email address." };
+  }
+  return { ok: true, email, reason: null };
+};
+
 const getAlumniMailConfig = () => {
   const smtpUser = process.env.EMAIL_USER;
   const smtpPass = process.env.EMAIL_PASS;
   const fromName = process.env.EMAIL_FROM_NAME || SCHOOL_DISPLAY_NAME;
   const fromAddress = process.env.EMAIL_FROM_ADDRESS || SCHOOL_GMAIL;
-  const receiverEmail = process.env.ALUMNI_RECEIVER_EMAIL || SCHOOL_GMAIL;
-  return { smtpUser, smtpPass, fromName, fromAddress, receiverEmail };
+  const receiver = resolveAlumniReceiver();
+  return {
+    smtpUser,
+    smtpPass,
+    fromName,
+    fromAddress,
+    receiverEmail: receiver.email,
+    receiverOk: receiver.ok,
+    receiverReason: receiver.reason,
+  };
 };
 
 const formatFromHeader = (name, address) => `"${name}" <${address}>`;
@@ -265,7 +290,7 @@ const buildAlumniEmailHtml = (data) => {
                 “Let Justice and Love Prevail” — நீதியும் அன்பும் மேலோங்கட்டும்
               </p>
               <p style="margin:6px 0 0;font-size:11.5px;color:#8a7360;">
-                Official notice for ${escapeHtml(SCHOOL_GMAIL)} • Reply to contact ${escapeHtml(data.fullName)} (${escapeHtml(data.email)})
+                Sent to the configured alumni office mailbox • Reply to contact ${escapeHtml(data.fullName)} (${escapeHtml(data.email)})
               </p>
             </td>
           </tr>
@@ -311,8 +336,7 @@ const buildAlumniConfirmationHtml = (data) => `<!DOCTYPE html>
                 Registered email: <strong>${escapeHtml(data.email)}</strong>
               </p>
               <p style="margin:0;font-size:14px;line-height:1.6;color:#333333;">
-                The Alumni Association Secretary will review your details. For any correction, write to
-                <a href="mailto:${SCHOOL_GMAIL}" style="color:#4a2511;font-weight:700;">${SCHOOL_GMAIL}</a>.
+                The Alumni Association Secretary will review your details. For any correction, reply to this email.
               </p>
             </td>
           </tr>
@@ -322,7 +346,7 @@ const buildAlumniConfirmationHtml = (data) => `<!DOCTYPE html>
                 “Let Justice and Love Prevail” — நீதியும் அன்பும் மேலோங்கட்டும்
               </p>
               <p style="margin:6px 0 0;font-size:11.5px;color:#8a7360;">
-                ${escapeHtml(SCHOOL_DISPLAY_NAME)} • ${escapeHtml(SCHOOL_GMAIL)}
+                ${escapeHtml(SCHOOL_DISPLAY_NAME)}
               </p>
             </td>
           </tr>
@@ -381,10 +405,18 @@ const registerAlumni = async (req, res) => {
     }
 
     const mailConfig = getAlumniMailConfig();
-    if (!mailConfig.receiverEmail || !mailConfig.smtpUser || !mailConfig.smtpPass) {
-      return res.status(500).json({
+    if (!mailConfig.receiverOk) {
+      console.error(`Alumni registration email configuration error: ${mailConfig.receiverReason}`);
+      return res.status(422).json({
         success: false,
-        message: "Email service is not configured on the server.",
+        message: MISSING_RECEIVER_MESSAGE,
+      });
+    }
+    if (!mailConfig.smtpUser || !mailConfig.smtpPass) {
+      console.error("Alumni registration email configuration error: EMAIL_USER or EMAIL_PASS is missing.");
+      return res.status(422).json({
+        success: false,
+        message: MISSING_RECEIVER_MESSAGE,
       });
     }
 
@@ -458,7 +490,7 @@ const registerAlumni = async (req, res) => {
               "Thank you for registering with the Britto Alumni Association (SBAAN).",
               `Your submission dated ${cleanData.submissionDate}${cleanData.submissionDay ? ` (${cleanData.submissionDay})` : ""} has been received by the school alumni office.`,
               `Batch year: ${cleanData.batchYear}`,
-              `For corrections, write to ${SCHOOL_GMAIL}.`,
+              "For corrections, reply to this email.",
               "",
               SCHOOL_DISPLAY_NAME,
             ].join("\n"),
@@ -471,15 +503,19 @@ const registerAlumni = async (req, res) => {
       }
     }
 
+    if (process.env.NODE_ENV === "test") {
+      res.setHeader("X-Test-Alumni-Receiver", mailConfig.receiverEmail);
+    }
+
     return res.status(200).json({
       success: true,
       message: "Alumni registration submitted and emailed successfully.",
     });
   } catch (error) {
     console.error("Alumni Registration Email Error:", error);
-    return res.status(500).json({
+    return res.status(503).json({
       success: false,
-      message: "Failed to send alumni registration email. Please try again.",
+      message: SEND_FAILED_MESSAGE,
     });
   }
 };
@@ -491,4 +527,5 @@ module.exports = {
   getPublicKurals,
   getPublicDailyKural,
   registerAlumni,
+  resolveAlumniReceiver,
 };

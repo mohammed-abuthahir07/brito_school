@@ -35,6 +35,8 @@ export function toUserFacingMessage(status, serverMessage) {
       return 'That file type is not supported.';
     case 422:
       return brief || 'Please correct the highlighted fields and try again.';
+    case 503:
+      return brief || 'This service is temporarily unavailable. Please try again shortly.';
     case 429:
       return 'Too many requests. Please wait a moment and try again.';
     default:
