@@ -123,9 +123,15 @@
 
 .alumni-intro-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 3.5rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.75rem 3rem;
+  align-items: start;
+}
+
+.alumni-membership-block {
+  margin-top: 3.25rem;
+  padding-top: 2.5rem;
+  border-top: 1.5px solid var(--sandal-200);
 }
 
 .alumni-text-block h2 {
@@ -179,6 +185,50 @@
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--brown-900);
+}
+
+.alumni-subhead {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--brown-900);
+  margin: 1.35rem 0 0.55rem;
+}
+
+.alumni-objectives-list {
+  list-style: disc;
+  padding-left: 1.35rem;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #2b2b2b;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.alumni-quote-box {
+  background-color: var(--sandal-50);
+  border: 1px solid var(--sandal-200);
+  border-left: 4px solid var(--brown-700);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+.alumni-quote-italic {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--brown-900);
+  margin-bottom: 0.45rem;
+  line-height: 1.55;
+}
+
+.alumni-quote-bold {
+  font-weight: 900;
+  color: var(--brown-800);
+  letter-spacing: 0.03em;
+  margin: 0;
 }
 
 .alumni-resolutions-grid {
@@ -249,36 +299,49 @@
 
 .alumni-stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1.5px solid var(--sandal-200);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
 }
 
 .alumni-stat-box {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  padding: 1.2rem 0.85rem 1.1rem;
+  background: linear-gradient(180deg, #fffdf9 0%, var(--sandal-50) 100%);
+  border: 1px solid var(--sandal-200);
+  border-top: 3px solid var(--brown-700);
+  border-radius: 16px;
 }
 
 .alumni-stat-val {
   font-size: 1.85rem;
   font-weight: 900;
   color: var(--brown-700);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .alumni-stat-lbl {
-  font-size: 0.82rem;
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: #555555;
+  color: #5c5348;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .alumni-photos-grid {
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
+  gap: 1.15rem;
+  min-width: 0;
 }
 
 .alumni-photo-frame {
@@ -296,8 +359,10 @@
 }
 
 .alumni-card-img {
+  display: block;
   width: 100%;
-  height: 230px;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
@@ -451,14 +516,35 @@
 
 .alumni-qr-badge {
   margin-top: 1.25rem;
+  max-width: 100%;
   font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--brown-800);
   background: var(--sandal-200);
-  padding: 0.35rem 0.9rem;
+  padding: 0.4rem 0.9rem;
   border-radius: 9999px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.alumni-qr-note {
+  margin-top: 1rem;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--sandal-200);
+  border-left: 3px solid var(--brown-600);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+.alumni-qr-note p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #3a3a3a;
 }
 
 .form-header {
@@ -520,12 +606,15 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .form-label {
@@ -605,7 +694,6 @@
    RESPONSIVE DESIGN (320px - 1920px)
    ========================================================================== */
 @media (max-width: 1024px) {
-  .alumni-intro-grid,
   .alumni-registration-grid {
     grid-template-columns: 1fr;
   }
@@ -617,6 +705,18 @@
   }
   .pillars-cards-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .alumni-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .alumni-membership-block {
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
   }
 }
 
@@ -642,46 +742,45 @@
     margin-bottom: 0.85rem;
   }
   .alumni-stats-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.45rem;
+    gap: 0.65rem;
     margin-top: 1.15rem;
-    padding-top: 1rem;
   }
   .alumni-stat-box {
-    text-align: center;
-    padding: 0.55rem 0.2rem;
-    background: var(--sandal-50);
-    border: 1px solid var(--sandal-200);
-    border-radius: var(--radius-md);
+    padding: 0.85rem 0.4rem 0.75rem;
   }
   .alumni-stat-val {
-    font-size: 1.15rem;
+    font-size: 1.25rem;
   }
   .alumni-stat-lbl {
-    font-size: 0.62rem;
+    font-size: 0.64rem;
     letter-spacing: 0.03em;
-    line-height: 1.3;
   }
   .alumni-photos-grid {
     gap: 1rem;
   }
   .alumni-card-img {
-    height: 180px;
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
   .alumni-form-section {
-    padding: 2.5rem 0 3rem;
+    padding: 2rem 0 2.75rem;
   }
   .alumni-form-wrapper {
-    padding: 1.35rem 1rem;
+    padding: 1.25rem 1rem;
+    border-radius: var(--radius-lg);
   }
   .form-header {
     margin-bottom: 1.35rem;
   }
   .form-title {
-    font-size: 1.55rem;
+    font-size: clamp(1.35rem, 5.4vw, 1.65rem);
   }
   .form-subtitle {
     font-size: 0.92rem;
+  }
+  .alumni-qr-card {
+    padding: 1.35rem 1rem;
+    border-radius: var(--radius-lg);
   }
   .alumni-qr-title {
     font-size: 1.28rem;
@@ -692,13 +791,24 @@
     font-size: 0.9rem;
     margin-bottom: 1rem;
   }
+  .alumni-qr-frame {
+    padding: 0.75rem;
+    width: 100%;
+    max-width: 260px;
+  }
   .alumni-qr-img {
-    width: min(100%, 260px);
+    width: 100%;
+    max-width: 230px;
     height: auto;
+    object-fit: contain;
+  }
+  .alumni-form button[type='submit'] {
+    width: 100%;
+    min-height: 48px;
   }
   .form-row {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
   .pillars-cards-grid,
   .alumni-resolutions-grid {
@@ -729,23 +839,24 @@
     font-size: 1.45rem;
   }
   .alumni-stats-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.35rem;
+    gap: 0.45rem;
   }
   .alumni-stat-val {
-    font-size: 1.05rem;
+    font-size: 1.12rem;
   }
   .alumni-stat-lbl {
     font-size: 0.58rem;
+    letter-spacing: 0.02em;
   }
   .alumni-card-img {
-    height: 160px;
+    height: auto;
+    aspect-ratio: 16 / 10;
   }
   .form-title {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
   .alumni-form-wrapper {
-    padding: 1.1rem 0.85rem;
+    padding: 1.15rem 0.9rem;
   }
   .resolution-card {
     padding: 1.15rem;
@@ -756,10 +867,10 @@
     line-height: 1.7;
   }
   .alumni-qr-card {
-    padding: 1.15rem 0.85rem;
+    padding: 1.15rem 0.9rem;
   }
   .alumni-qr-img {
-    width: min(100%, 220px);
+    max-width: 210px;
     height: auto;
   }
 }
@@ -772,6 +883,13 @@
     padding: 0.45rem 0.15rem;
   }
   .alumni-form-section {
-    padding: 2.5rem 0 3.5rem;
+    padding: 1.75rem 0 2.5rem;
+  }
+  .alumni-form-wrapper,
+  .alumni-qr-card {
+    padding: 1rem 0.75rem;
+  }
+  .form-title {
+    font-size: 1.22rem;
   }
 }

@@ -42,7 +42,7 @@ import './HomePage.css';
 const LEADERS = [
   {
     role: 'Correspondent',
-    name: 'Rev. Fr. Louis A.',
+    name: 'Rev. Fr. A. Louis M.A , M.Ed.',
     subtitle: 'A Visionary Leader – An Innovative Thinker – A Spiritual Guide',
     quote: '“Leadership is not about authority; it is about vision, inspiration and transformation.”',
     image: corresImg,
@@ -53,8 +53,8 @@ const LEADERS = [
   },
   {
     role: 'Headmaster',
-    name: 'Rev. Fr. Maria Arul Selvam',
-    subtitle: 'M.A., B.Ed. • A visionary leader • A committed teacher • A beacon of light',
+    name: 'Rev. Fr. Maria Arul Selvam M.A , B.Ed.',
+    subtitle: ' • A visionary leader • A committed teacher • A beacon of light',
     quote: '“A true leader inspires others to dream more, learn more and achieve more.”',
     image: headmasterImg,
     alt: 'Rev. Fr. Maria Arul Selvam - Headmaster',
@@ -65,12 +65,12 @@ const LEADERS = [
   },
   {
     role: 'School Manager',
-    name: 'Most Rev. Dr. Antonysamy Savarimuthu',
+    name: 'Most Rev. Dr. Antonysamy Savarimuthu, DD. DCL.',
     subtitle: 'Metropolitan Archbishop of the Roman Catholic Archdiocese of Madurai',
     image: managerImg,
     alt: 'Most Rev. Dr. Antonysamy Savarimuthu - Manager',
     paragraphs: [
-      'The Metropolitan Archbishop of the Roman Catholic Archdiocese of Madurai, Most Rev. Dr. Antonysamy Savarimuthu serves as the Manager of the school.He, as the Manager, designs the policy decisions, oversees the implementation of the archdiocesan educational policies and presides over the board meetings of the Education Council.Being the Manager he safeguards the religious character, values of the church and the national integrity imparted in the minds of the youth who are catered in our school.Under his visionary guidance and pastoral leadership, the institution remains steadfast in its commitment to holistic education, blending academic rigor with moral and spiritual formation. He actively encourages innovation in teaching methodologies, infrastructural growth, and inclusive outreach so that students from all walks of life receive equal opportunities to excel. Through his unwavering support, the school continues to nurture compassionate, disciplined, and socially responsible citizens dedicated to serving both God and the nation.',
+      'The Metropolitan Archbishop of the Roman Catholic Archdiocese of Madurai, Most Rev. Dr. Antonysamy Savarimuthu serves as the Manager of the school.He, as the Manager, designs the policy decisions, oversees the implementation of the archdiocesan educational policies and presides over the board meetings of the Education Council.Being the Manager, he safeguards the religious character, values of the church and the national integrity imparted in the minds of the youth who are catered in our school.Under his visionary guidance and pastoral leadership, the institution remains steadfast in its commitment to holistic education, blending academic rigor with moral and spiritual formation. He actively encourages innovation in teaching methodologies, infrastructural growth, and inclusive outreach so that students from all walks of life receive equal opportunities to excel. Through his unwavering support, the school continues to nurture compassionate, disciplined, and socially responsible citizens dedicated to serving both God and the nation.',
     ],
   },
 ];
@@ -168,9 +168,13 @@ export const HomePage = () => {
           ========================================================================= */}
       <section
         className="hero-history-section"
-        style={{ backgroundImage: `url(${entranceImg})` }}
         aria-label="History and Introduction of St. Britto Higher Secondary School"
       >
+        <div
+          className="hero-history-bg"
+          style={{ backgroundImage: `url(${entranceImg})` }}
+          aria-hidden="true"
+        />
         <div className="hero-history-overlay" />
         <div className="hero-history-content animate-fade-in">
           <div className="hero-badge">
@@ -179,7 +183,7 @@ export const HomePage = () => {
           </div>
 
           <h1 className="hero-title">
-            St. Britto Higher<br />Secondary School
+            St. Britto Higher Secondary School
           </h1>
 
           {/* <div className="hero-motto-callout">
@@ -188,11 +192,11 @@ export const HomePage = () => {
 
           <div className="hero-history-copy">
             <p className="hero-history-text">
-              This temple of learning, which considers education and discipline as its two eyes, was established on <strong>22-06-1968</strong> through the visionary zeal of the former Archbishop of Madurai, <strong>Most Rev. Dr. Justin Diraviam</strong>.
+              This temple of learning, which considers education and discipline as its two eyes, was established on <strong>22-06-1968</strong> through the visionary zeal of the former Archbishop of Madurai, <br /> <strong>Most Rev. Dr. Justin Diraviam</strong>.
             </p>
 
             <p className="hero-history-text">
-              Over more than five decades of academic stewardship, St. Britto has flourished under the providential guidance of Most Rev. Dr. G. Casimir S.J., Most Rev. Dr. M. Arockiasamy, Most Rev. Dr. Peter Fernando, Most Rev. Dr. Antony Pappusamy, and presently under the pastoral leadership of <strong>Most Rev. Dr. Antonysamy Savarimuthu</strong>.
+              Over the six decades of academic stewardship, St. Britto has flourished under the providential guidance of Most Rev. Dr. G. Casimir S.J., Most Rev. Dr. M. Arockiasamy, Most Rev. Dr. Peter Fernando, Most Rev. Dr. Antony Pappusamy, and presently under the pastoral leadership of <br /> <strong>Most Rev. Dr. Antonysamy Savarimuthu</strong>.
             </p>
 
             <p className="hero-history-text">
@@ -284,17 +288,18 @@ export const HomePage = () => {
 
             <div className="patron-content-col">
               <span className="section-tag">Patron of the Institution</span>
-              <h2 className="section-heading">St.Britto (Saint Arulanandar)</h2>
+              <h2 className="section-heading">ST.JOHN DE BRITTO <br />
+              (Saint Arulanandar)</h2>
               <div className="patron-dates">
                 <span>01-03-1647 — 04-02-1693 • Lisbon to Oriyur</span>
               </div>
 
               <p className="patron-text">
-                Born in Lisbon, Portugal, on <strong>01-03-1647</strong>, St. Britto excelled in love, devotion, and steadfast discipline from early youth. Ordained a Jesuit priest in 1673, he sailed to India that very year with selfless apostolic dedication.
+                He was born on 01-03-1647 in Lisbon, Portugal. From his youth, he excelled in love, discipline and devotion, and because of this he was appointed as a good companion to teach virtues to the prince. He became a Jesuit priest in 1673. In the same year, he came to India for missionary work. From 1679 to 1693, he served in Tamil Nadu, especially in Ramanathapuram district, doing both spiritual and missionary service. Through his incomparable hard work, he earned an unforgettable place in the hearts of the people. This saint was beheaded at a place called Oriyur on 04-02-1693 and attained martyrdom. He became the Saint of Marava Country
               </p>
 
               <p className="patron-text">
-                From 1679 to 1693, he laboured tirelessly across Tamil Nadu, particularly in the arid Ramanathapuram region, championing the downtrodden and winning an everlasting sanctuary in the hearts of the common folk. He achieved martyrdom at Oriyur on <strong>04-02-1693</strong>, venerated forever as the <em>Saint of Marava Country</em>.
+                Though born in a Western country, he came to our country and gave his life for the Christian values of justice, love, duty, peace, human dignity and sacrifice. We who study under the protection of this saint should reflect, contemplate and try to live a refined, complete and fulfilled new life. Let us attain a fulfilled life. Let us protect human dignity.
               </p>
 
               <div className="patron-quote">

@@ -44,6 +44,7 @@ export const GalleriesAdminPage = () => {
   const [imageFile, setImageFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [fileError, setFileError] = useState('');
+  const [isDragging, setIsDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
 
   // Edit Modal State
@@ -146,6 +147,7 @@ export const GalleriesAdminPage = () => {
   const handleImageDrop = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    setIsDragging(false);
     const files = e.dataTransfer?.files ? Array.from(e.dataTransfer.files) : [];
     if (files.length > 1) {
       setFileError('Please drop only one photograph.');
@@ -416,11 +418,13 @@ export const GalleriesAdminPage = () => {
               Select Photo File (JPEG, PNG, GIF, WEBP under 30 MB) <span style={{ color: 'var(--danger)' }}>*</span>
             </label>
             <div
-              className="calendar-upload-dropzone gallery-single-dropzone"
+              className={`calendar-upload-dropzone gallery-single-dropzone${isDragging ? ' is-dragging' : ''}`}
               onClick={() => fileInputRef.current?.click()}
               onDragOver={(e) => {
                 e.preventDefault();
+                setIsDragging(true);
               }}
+              onDragLeave={() => setIsDragging(false)}
               onDrop={handleImageDrop}
             >
               {previewUrl ? (

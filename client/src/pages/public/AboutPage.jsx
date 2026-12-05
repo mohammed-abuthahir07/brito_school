@@ -25,7 +25,7 @@ export const AboutPage = () => {
         icon={<IconSparkles size={16} />}
         badge="About St. Britto Hr. Sec. School"
         title="Legacy of Discipline, Character & Victory"
-        subtitle='Established on June 22, 1968, fostering academic prominence, athletic triumph, and civic responsibility under the timeless motto "Let Justice and Love Prevail".'
+        subtitle='Established on June 22, 1968, fostering academic prominence, athletic triumph and civic responsibility under the timeless motto " FOR JUSTICE AND LOVE ".'
         backgroundImage={sideviewImg}
         backgroundPosition="center 40%"
       />
@@ -230,13 +230,12 @@ export const AboutPage = () => {
             </div>
             <div>
               <span className="section-tag">Patron Saint</span>
-              <h2 className="section-heading">St.Britto (Saint Arulanandar)</h2>
+              <h2 className="section-heading">ST.JOHN DE BRITTO <br />
+              (Saint Arulanandar)</h2>
               <p className="overview-paragraph">
-                Born in Lisbon, Portugal, on <strong>01-03-1647</strong>, ordained a Jesuit priest in 1673, and sent to India the same year. From 1679 to 1693 he worked in Tamil Nadu, especially the Ramanathapuram region. He was martyred at Oriyur on <strong>04-02-1693</strong> and is venerated as the Saint of Marava Country.
+                Born in Lisbon, Portugal, on <strong>01-03-1647</strong>, ordained a Jesuit priest in 1673, and sent to India the same year. From 1679 to 1693 he worked in Tamil Nadu, especially the Ramanathapuram region. He was martyred at Oriyur on <strong>04-02-1693</strong> and is venerated as the Saint of Marava Region. The school was named after him as St. Britto Higher Secondary  School.
               </p>
-              <p className="overview-paragraph">
-                The school, named after him, holds justice, love, duty, peace, human dignity, and sacrifice as the spirit students are asked to reflect.
-              </p>
+             
             </div>
           </div>
         </div>
@@ -252,17 +251,14 @@ export const AboutPage = () => {
               </div>
               <h2 className="spotlight-title">Madurai District Triple Jump — First Place</h2>
               <p className="spotlight-desc">
-                Class 12 student <strong>M. Harish</strong> (எம். ஹரிஷ்) of St. Britto Higher Secondary School won <strong>first place</strong> for Madurai district in the <strong>triple jump</strong> (மும்முறை தடடி தாவும் போட்டி). He was honoured with a gold medal and a certificate of merit, and the victory was featured on the front page of <em>Dinamalar</em> (Madurai edition) on <strong>16 September 2026</strong>.
+                Class 12 student <strong>M. Harish</strong> (எம். ஹரிஷ்) of St. Britto Higher Secondary School won <strong>First Place</strong> for Madurai district in the <strong>Triple Jump.</strong> He was honoured with a gold medal and a certificate of merit, and the victory was published on the front page of <em>Dinamalar</em> (Madurai edition) on <strong>16 September 2026</strong>.
               </p>
-              <div className="congrats-box">
-                <strong>His words:</strong> “தெய்வத்தான் ஆகா தெனினும் முயற்சிதன்
-மெய்வருத்தக் கூலி தரும்.” — M. Harish
-              </div>
+
             </div>
             <div className="spotlight-image-single">
               <img
                 src={achievementImg}
-                alt="Dinamalar front page honouring M. Harish for first place in Madurai district triple jump"
+                alt="Dinamalar front page honouring M. Harish for First Place in Madurai district Triple Jump"
                 className="spotlight-img"
                 loading="lazy"
               />
@@ -358,7 +354,7 @@ export const AboutPage = () => {
             <span className="section-tag">Academic Excellence</span>
             <h2 className="section-heading">SSLC 10th Result Analysis (2025 - 2026)</h2>
             <p className="about-results-lead">
-              St. Britto Higher Secondary School, Madurai – SSLC school toppers for the 2026 examination.
+            <strong> St. Britto Higher Secondary School, Madurai </strong> <br /> SSLC school toppers for  the 2026 Goverment Public Examination.
             </p>
           </div>
 
@@ -524,7 +520,7 @@ export const AboutPage = () => {
             <span className="section-tag">Academic Excellence</span>
             <h2 className="section-heading">HSC +2 Result Analysis (2025–2026)</h2>
             <p className="about-results-lead">
-              St. Britto Higher Secondary School, Madurai – celebrating outstanding scholastic achievements, dedication, and academic brilliance.
+             <strong> St. Britto Higher Secondary School, Madurai </strong> <br /> HSC school toppers for  the 2026 Goverment Public Examination.
             </p>
           </div>
 

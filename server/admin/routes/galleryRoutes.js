@@ -100,6 +100,14 @@ const handleGalleryUpload = (req, res, next) => {
       await unlinkGalleryFiles(files);
       return res.status(400).json({
         success: false,
+        message: "Only one image can be uploaded at a time.",
+      });
+    }
+
+    if (files.length > 1) {
+      await unlinkGalleryFiles(files);
+      return res.status(400).json({
+        success: false,
         message: "Please upload one photograph at a time.",
       });
     }

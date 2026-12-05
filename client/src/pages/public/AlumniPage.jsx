@@ -9,6 +9,7 @@ import { Button } from '../../components/common/Button';
 import { Alert } from '../../components/common/Alert';
 import { IconUsers } from '../../components/common/Icons';
 import { publicService } from '../../services/publicService';
+import image from '../../assets/Alumini/image.png'
 import './AlumniPage.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -138,10 +139,10 @@ export const AlumniPage = () => {
           ========================================================================= */}
       <PageHero
         icon={<IconUsers size={16} />}
-        badge="Britto Alumni Association • Estd. 1968"
-        title="Connecting Generations of Brittoites"
+        badge="Connecting Generations of Brittonians"
+        title="St. Britto Alumni Association (SBANN)"
         subtitle="Celebrating the enduring legacy of thousands of distinguished alumni making noble contributions across Tamil Nadu, India, and around the world."
-        backgroundImage={alumini1Img}
+        backgroundImage={image}
         backgroundPosition="center 22%"
       >
         <div className="alumni-hero-proverbs">
@@ -152,7 +153,7 @@ export const AlumniPage = () => {
             </p>
             <div className="proverb-divider" aria-hidden="true" />
             <p className="proverb-sub-text">
-              “Once a Brittoite, always a Brittoite — united by timeless memories and guided by <em>Let Justice and Love Prevail</em>.”
+              A Brittonion is a Brittonion Forever — united by timeless memories and guided by the motto <br /><em>"For Justice and Love"</em>.”
             </p>
           </blockquote>
 
@@ -168,46 +169,28 @@ export const AlumniPage = () => {
       <section className="alumni-intro-section reveal-init">
         <div className="container alumni-intro-grid">
           <div className="alumni-text-block">
-            <span className="section-tag">Alumni Executive Committee Meeting • 25-04-2026</span>
-            <h2>Greetings to All Alumni Friends,</h2>
+            <span className="section-tag">Old Students&apos; Association • Est. 1995</span>
+            <h2>A Bond Beyond Classrooms – A Relationship for a Lifetime</h2>
             <p className="alumni-lead">
-              Yesterday evening (25-04-2026), the Alumni Association Executive Committee Meeting was held at our school.
+              Established in 1995, the Old Students&apos; Association of St. Britto Higher Secondary School brings together former students to celebrate their memories, friendships and lasting bond with their alma mater.
             </p>
             <p className="alumni-desc">
-              The meeting commenced with an opening prayer led by our Headmaster, Rev. Fr. Maria Arul Selvam. Following this, as Secretary, I read out the minutes of the previous meeting, after which the key matters below were discussed.
+              With 3,000+ members from different generations and professions, the association proudly promotes unity, fellowship and continued connection with the school.
             </p>
 
-            <div className="alumni-signoff-box">
-              <div className="signoff-title">Yours sincerely,</div>
-              <div className="signoff-members">
-                <div><strong>R. Edwin David</strong> — Secretary</div>
-                <div><strong>S. Satheesh</strong> — Vice President</div>
-              </div>
-              <div className="signoff-org">
-                Alumni Association, St. Britto Higher Secondary School, Madurai - 16.
-              </div>
-            </div>
-
-            <div className="alumni-stats-grid">
-              <div className="alumni-stat-box">
-                <span className="alumni-stat-val">15-08-2026</span>
-                <span className="alumni-stat-lbl">Next General Body Meeting</span>
-              </div>
-              <div className="alumni-stat-box">
-                <span className="alumni-stat-val">₹100</span>
-                <span className="alumni-stat-lbl">Alumni Membership Fee</span>
-              </div>
-              <div className="alumni-stat-box">
-                <span className="alumni-stat-val">₹15,000</span>
-                <span className="alumni-stat-lbl">Class XII Student File Plan</span>
-              </div>
-            </div>
+            <h3 className="alumni-subhead">Objectives</h3>
+            <ul className="alumni-objectives-list">
+              <li>Strengthen the bond between alumni and the school.</li>
+              <li>Promote friendship and unity among former students.</li>
+              <li>Support present students through career guidance and mentoring.</li>
+              <li>Encourage alumni participation in school development.</li>
+              <li>Recognise the achievements of former students.</li>
+              <li>Organise reunions and social activities.</li>
+            </ul>
           </div>
 
           <div className="alumni-photos-grid">
-            <div className="alumni-photo-frame">
-              <img src={aluminiImg} alt="Britto Alumni Annual Reunion" className="alumni-card-img" loading="lazy" />
-            </div>
+            
             <div className="alumni-photo-frame">
               <img src={alumini1Img} alt="Alumni Reconnecting with Teachers" className="alumni-card-img" loading="lazy" />
             </div>
@@ -216,76 +199,49 @@ export const AlumniPage = () => {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* =========================================================================
-          ALUMNI EXECUTIVE COMMITTEE RESOLUTIONS
-          ========================================================================= */}
-      <section className="alumni-pillars-section reveal-init">
-        <div className="container">
-          <div className="section-header-center">
-            <span className="section-tag">Meeting Discussions &amp; Resolutions</span>
-            <h2 className="section-heading">Key Agenda &amp; Decisions</h2>
-            <p className="alumni-connect-lead">
-              Alumni Association • St. Britto Higher Secondary School, Madurai - 16
+        <div className="container alumni-membership-block">
+          <div className="alumni-text-block">
+            <h3 className="alumni-subhead">Membership and Functioning</h3>
+            <p className="alumni-desc">
+              Former students can join the association by registering their details through the form below. An executive committee coordinates membership, meetings, programmes and association activities in collaboration with the school management.
             </p>
-          </div>
+            <p className="alumni-desc">
+              Let us reconnect, cherish our memories and strengthen our lifelong bond with our beloved alma mater.
+            </p>
 
-          <div className="alumni-resolutions-grid">
-            <article className="resolution-card reveal-init stagger-1">
-              <span className="resolution-num">1</span>
-              <p>
-                Discussion regarding the school&apos;s existing website and the necessary arrangements required to maintain and continue operating it smoothly.
+            <div className="alumni-quote-box">
+              <p className="alumni-quote-italic">
+                &ldquo;Different paths, different destinations, one alma mater, one everlasting bond !&rdquo;
               </p>
-            </article>
-
-            <article className="resolution-card reveal-init stagger-2">
-              <span className="resolution-num">2</span>
-              <p>
-                Discussion on enrolling new alumni members and effectively coordinating them.
+              <p className="alumni-quote-bold">
+                &ldquo;ONCE A BRITTONIAN, ALWAYS A BRITTONIAN!&rdquo;
               </p>
-            </article>
+            </div>
 
-            <article className="resolution-card reveal-init stagger-3">
-              <span className="resolution-num">3</span>
-              <p>
-                It was decided to conduct the next Alumni Gathering (General Body Meeting) on Saturday, August 15, 2026 (15-08-2026).
-              </p>
-            </article>
+            <p className="alumni-desc">
+              To join the Brittonian family kindly fill in the form given below and pay rupees 500 as annual subscription through the QR code attached to the form.
+            </p>
 
-            <article className="resolution-card reveal-init stagger-4">
-              <span className="resolution-num">4</span>
-              <p>
-                It was resolved to fix the Alumni Membership Subscription Fee at ₹100 and ways to implement it were discussed.
-              </p>
-            </article>
+            <h3 className="alumni-subhead">Magnanimous Gesture to Poor Students</h3>
+            <p className="alumni-desc">
+              As the majority of the students hail from underprivileged families and are wards of daily-waged labourers, they find difficult to meet their educational expenses we request the generous gesture of the Brittonians to extend financial contribution by using the given QR code.
+            </p>
 
-            <article className="resolution-card reveal-init stagger-1">
-              <span className="resolution-num">5</span>
-              <p>
-                At the end of every academic year, graduating Class XII students are presented with a file. Accordingly, it was decided to provide files this year as well, with an estimated cost of ₹15,000 to be raised through sponsorships.
-              </p>
-            </article>
-
-            <article className="resolution-card reveal-init stagger-2">
-              <span className="resolution-num">6</span>
-              <p>
-                With the kind support of our School Correspondent, Rev. Fr. Louis, and Headmaster, Rev. Fr. Maria Arul Selvam, a dedicated office room in a section of the school has been allotted for the Alumni Association, and plans were discussed to hold a formal inauguration ceremony.
-              </p>
-            </article>
-
-            <article className="resolution-card resolution-card-wide reveal-init stagger-3">
-              <span className="resolution-num">7</span>
-              <div className="resolution-body">
-                <p>
-                  Our alumnus <strong>Prof. Dr. J. Vijaya Rajakumar</strong> (Principal, Pranav College of Nursing Academy, Sivagangai) contacted our Correspondent Father over the phone, and discussions were held regarding providing educational scholarships for underprivileged students studying at our school.
-                </p>
+            <div className="alumni-stats-grid">
+              <div className="alumni-stat-box">
+                <span className="alumni-stat-val">1995</span>
+                <span className="alumni-stat-lbl">Established</span>
               </div>
-            </article>
-          </div>
-
-          <div className="resolutions-closing-note">
-            The meeting concluded pleasantly with a vote of thanks.
+              <div className="alumni-stat-box">
+                <span className="alumni-stat-val">3,000+</span>
+                <span className="alumni-stat-lbl">Alumni Members</span>
+              </div>
+              <div className="alumni-stat-box">
+                <span className="alumni-stat-val">₹500</span>
+                <span className="alumni-stat-lbl">Annual Subscription</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -591,7 +547,7 @@ export const AlumniPage = () => {
               <span className="section-tag">Scan &amp; Pay • GPay / UPI</span>
               <h3 className="alumni-qr-title">Alumni Contribution QR Code</h3>
               <p className="alumni-qr-desc">
-                Scan this official South Indian Bank UPI QR code using GPay, PhonePe, Paytm, or any UPI app to pay your Alumni Membership Fee (₹100) or contribute toward alumni initiatives, then enter your Transaction ID and Amount in the form.
+                Scan this official South Indian Bank UPI QR code using GPay, PhonePe, Paytm, or any UPI app to pay your Alumni Membership Fee (₹500) or contribute toward alumni initiatives, then enter your Transaction ID and Amount in the form.
               </p>
               <div className="alumni-qr-frame">
                 <img
@@ -603,6 +559,11 @@ export const AlumniPage = () => {
               </div>
               <div className="alumni-qr-badge">
                 UPI ID: qr.sbaan@sib • St. Britto Alumni Association (SBAAN)
+              </div>
+              <div className="alumni-qr-note">
+                <p>
+                  As the majority of the students hail from underprivileged families and are wards of daily-waged labourers, they find it difficult to meet their educational expenses. We request the generous gesture of Britonians to extend financial contribution using this QR code.
+                </p>
               </div>
             </aside>
           </div>

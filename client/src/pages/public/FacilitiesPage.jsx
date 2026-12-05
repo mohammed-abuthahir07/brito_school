@@ -20,10 +20,15 @@ import physicsLabImg from '../../assets/Labs/physics.png';
 import chemistryLabImg from '../../assets/Labs/Chemistry.png';
 import bioLabImg from '../../assets/Labs/bio.png';
 import computerLabImg from '../../assets/Labs/computerLab.png';
+import libraryShelvesImg from '../../assets/library/library1.jpeg';
+import libraryCabinetsImg from '../../assets/library/library2.jpeg';
+import libraryReadingImg from '../../assets/library/library3.jpeg';
+import libraryReferenceImg from '../../assets/library/library4.jpeg';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 import { PageHero } from '../../components/public/PageHero';
 import  Electoral from '../../assets/Litracy/image.png';
-import drugimg from '../../assets/drugs/image.png'
+import drugimg from '../../assets/drugs/image.png';
+import ngcImg from '../../assets/green/green.jpg';
 import {
   IconBuilding,
   IconChevronLeft,
@@ -98,7 +103,7 @@ const SERVICE_WINGS = [
       'Self-discipline, public welfare, national integration, and international friendship',
     ],
     closing: [
-      'All of these activities are being wonderfully implemented under the guidance of the School Correspondent Rev. Fr. A. Louis and Headmaster Rev. Fr. D. Maria Arulchelvan, by our school’s Graduate Science Teacher Mr. S. Sahaya Kumar, who serves as the school’s JRC Counsellor and the Madurai Educational District Joint Coordinator.',
+      'All of these activities are being wonderfully implemented under the guidance of the School Correspondent Rev. Fr. A. Louis and Headmaster Rev. Fr. D. Maria Arul selvam and a teacher who serves as the school’s JRC Counsellor.',
     ],
   },
   {
@@ -132,8 +137,8 @@ const SERVICE_WINGS = [
 
 const SPECIALISED_CLUBS = [
   {
-    tag: 'Anti-Drug Club',
-    title: 'Creating Awareness | Building a Drug-Free Future',
+    tag: 'Creating Awareness | Building a Drug-Free Future',
+    title: 'Anti-Drug Club',
     image: drugimg,
     alt: 'Anti-Drug Club campus awareness',
     paragraphs: [
@@ -156,11 +161,29 @@ const SPECIALISED_CLUBS = [
  
   {
     tag: 'Electoral Litracy Club',
-    title: 'Electoral Litracy Club',
+    title: 'Creating Political Awarness among Students',
     image: Electoral,
     alt: 'Electoral Litracy Club',
     paragraphs: [
-      'An Electoral Literacy Club is a platform to engage school students through interesting activities and hands-on experience to sensitise them on their electoral rights and familiarise them with the electoral process of registration and voting ELCs are also present in colleges and rural communities. At ELCs, learning meets fun. Activities and Games are designed to stimulate and motivate students provoking them to think and ask questions. Through ELC, Election Commission of India, aims at strengthening the culture of electoral participation among young and future voters.In the ELCs, members will be part of interesting and thought-provoking, mostly classroom based activities and games. There are around 25 such activities and 6 games which have been carefully designed to impart specific learning which will help them become an ‘Empowered (Prospective) Voter’.',
+      'The Electoral Literacy Club (ELC) is an initiative of the Election Commission of India (ECI) to create awareness among school students about democracy, elections, voting rights and responsible citizenship. An Electoral Literacy Club is a platform to engage school students through interesting activities and hands-on experience to sensitise them on their electoral rights and familiarise them with the electoral process of registration and voting. Activities and Games are designed to stimulate and motivate students provoking them to think and ask questions. Through ELC, Election Commission of India, aims at strengthening the culture of electoral participation among young and future voters.To educate and empower students with electoral knowledge and develop responsible future voters who understand the importance of democracy, free and fair elections, and active participation in the electoral process.',
+    ],
+  },
+  {
+    tag: 'National Green Corps (NGC)',
+    title: 'Environmental Awareness & Conservation',
+    image: ngcImg,
+    alt: 'National Green Corps (NGC) eco-club',
+    paragraphs: [
+      'The National Green Corps (NGC) is an organization established to foster environmental awareness and a nature-conservation mindset among school students. It is a Government of India programme that works through school eco-clubs to sensitize children about environmental issues and conservation.',
+      'Objectives of the National Green Corps:',
+    ],
+    points: [
+      'To create awareness among students about environmental protection.',
+      'To protect and grow trees and plants.',
+      'To prevent deforestation.',
+      'To conserve water resources and use them economically.',
+      'To reduce air, water, and land pollution.',
+      
     ],
   },
  
@@ -179,21 +202,52 @@ const LABORATORIES = [
     alt: 'Chemistry Laboratory',
     title: 'Chemistry Laboratory',
     description:
-      'Modern chemistry laboratory featuring safe analytical workstations, titration setups, reagents, and fume ventilation for hands-on chemical analysis.',
+      'Modern chemistry laboratory featuring safe analytical workstations, titration setups, re-agents, and fume ventilation for hands-on chemical analysis.',
   },
   {
     image: bioLabImg,
     alt: 'Biology Laboratory',
     title: 'Biology Laboratory',
     description:
-      'Dedicated botany and zoology lab equipped with compound microscopes, preserved specimens, anatomical models, and slide preparation stations.',
+      'Botany and Zoology lab well-equipped with compound microscopes, preserved specimens, anatomical models, and slide preparation stations.',
   },
   {
     image: computerLabImg,
     alt: 'Computer Science Laboratory',
     title: 'Computer Science Laboratory',
     description:
-      'High-speed computing lab with networked workstations, programming environments, and interactive digital tools for practical IT and coding education.',
+      'High-speed computing lab with network workstations, programming environments, and interactive digital tools for practical IT and coding education.',
+  },
+];
+
+const LIBRARY = [
+  {
+    image: libraryShelvesImg,
+    alt: 'Students reading beside open library shelves',
+    title: 'Open Book Shelves',
+    description:
+      'Floor-to-ceiling shelves hold textbooks, stories, and general reading. Students can browse a title and read it in the library itself.',
+  },
+  {
+    image: libraryCabinetsImg,
+    alt: 'Students reading beside glass-fronted book cabinets',
+    title: 'Glass-Fronted Cabinets',
+    description:
+      'Closed cabinets keep reference sets and older volumes in order, while students consult magazines and books beside the shelves.',
+  },
+  {
+    image: libraryReadingImg,
+    alt: 'Students selecting and reading library books',
+    title: 'Quiet Reading Corner',
+    description:
+      'A calm corner with daylight and seating gives students a place to choose a book, sit down, and read without leaving the library.',
+  },
+  {
+    image: libraryReferenceImg,
+    alt: 'Students browsing subject books in the library',
+    title: 'Subject Collections',
+    description:
+      'History, science, and class readers are grouped on the shelves so students can find the book they need for study or leisure reading.',
   },
 ];
 
@@ -332,8 +386,8 @@ export const FacilitiesPage = () => {
       <PageHero
         icon={<IconBuilding size={16} />}
         badge="Campus & Co-Curricular Excellence"
-        title="Infrastructure & Student Wings"
-        subtitle="State-of-the-art educational infrastructure paired with 11+ dynamic student wings fostering civic duty, physical stamina, leadership, and moral character."
+        title="Infrastructure & student Clubs"
+        subtitle="State-of-the-art educational infrastructure paired with 11+ dynamic student Clubs fostering civic duty, physical stamina, leadership, and moral values."
         backgroundImage={groundImg}
         backgroundPosition="center 45%"
       />
@@ -359,7 +413,7 @@ export const FacilitiesPage = () => {
               <div className="infra-body">
                 <h3 className="infra-title">Spacious Athletic Grounds</h3>
                 <p className="infra-desc">
-                  Expansive open grounds equipped for football matches, basketball tourneys, volleyball, track and field meets, daily morning assemblies, and ceremonial cadet parades.
+                  Expansive open grounds equipped for football matches, basketball tournaments, volleyball matches, track and arena for daily morning assembly and other acadamic events.
                 </p>
               </div>
             </article>
@@ -383,7 +437,7 @@ export const FacilitiesPage = () => {
               <div className="infra-body">
                 <h3 className="infra-title">Academic Campus Architecture</h3>
                 <p className="infra-desc">
-                  Well-designed academic buildings with spacious classrooms, wide corridors, and naturally ventilated spaces that provide a comfortable, safe, and peaceful learning environment for students.
+                  Well-designed  spacious classrooms, wide corridors, and naturally ventilated spaces that provide a comfortable, safe, and conducive learning environment for students.
                 </p>
               </div>
             </article>
@@ -395,7 +449,7 @@ export const FacilitiesPage = () => {
               <div className="infra-body">
                 <h3 className="infra-title">Administrative Office</h3>
                 <p className="infra-desc">
-                  Centralized administrative office coordinating student admissions, institutional records, examination schedules, fee management, and parent communication.
+                  Centralized administrative office coordinating student admissions, institutional records, examination schedules, fee management, and communication to parents .
                 </p>
               </div>
             </article>
@@ -405,7 +459,7 @@ export const FacilitiesPage = () => {
                 <img src={prayerImg} alt="Prayer Hall & Assembly" className="infra-img" loading="lazy" />
               </div>
               <div className="infra-body">
-                <h3 className="infra-title">Prayer Hall & Spiritual Assembly</h3>
+                <h3 className="infra-title">Assembly Arena & Stage</h3>
                 <p className="infra-desc">
                   Dedicated spiritual sanctuary fostering ethical reflection, moral contemplation, inter-religious harmony, and inner peace for scholars of all faiths.
                 </p>
@@ -431,7 +485,7 @@ export const FacilitiesPage = () => {
               <div className="infra-body">
                 <h3 className="infra-title">Football Arena & Training</h3>
                 <p className="infra-desc">
-                  Full-sized dedicated football ground hosting inter-school tournaments, daily morning and evening tactical drills, team practice, and state-level coaching.
+                  Spacious and Well-Equipped football ground hosting inter-school tournaments, daily morning and evening tactical drills, team practice, and state-level coaching.
                 </p>
               </div>
             </article>
@@ -443,7 +497,7 @@ export const FacilitiesPage = () => {
               <div className="infra-body">
                 <h3 className="infra-title">Basketball Court & Coaching</h3>
                 <p className="infra-desc">
-                  Regulation basketball court fostering agility, competitive team spirit, regular inter-school league championships, and specialized skills coaching.
+                  Basketball court fostering agility, competitive team spirit, regular inter-school league championships, and specialized skills coaching.
                 </p>
               </div>
             </article>
@@ -455,7 +509,7 @@ export const FacilitiesPage = () => {
               <div className="infra-body">
                 <h3 className="infra-title">Hockey Ground & Practice Field</h3>
                 <p className="infra-desc">
-                  Spacious dedicated hockey practice field providing professional stick handling, endurance training, team coordination, and district tournament preparation.
+                  Spacious hockey practice field providing professional stick handling, endurance training, team coordination, and district tournament preparation.
                 </p>
               </div>
             </article>
@@ -470,7 +524,7 @@ export const FacilitiesPage = () => {
         <div className="container">
           <div className="section-header-center">
             <span className="section-tag">Youth Movements</span>
-            <h2 className="section-heading">Clubs & Co-Curricular Student Wings</h2>
+            <h2 className="section-heading">Clubs & Co-Curricular Student Clubs</h2>
             <p className="facilities-clubs-lead">
               Eleven specialised wings: NCC 4(TN) Engr Coy, Bharat Scouts, Britto Band, Sports, Junior Red Cross, NSS, Red Ribbon Club, YCS &amp; YSM, Anti-Drug Club, Finance Club, and Cultural activities.
             </p>
@@ -516,6 +570,32 @@ export const FacilitiesPage = () => {
                 <div className="infra-body">
                   <h3 className="infra-title">{lab.title}</h3>
                   <p className="infra-desc">{lab.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="labs-section library-section reveal-init" aria-label="School Library">
+        <div className="container">
+          <div className="section-header-center">
+            <span className="section-tag">Reading &amp; Reference</span>
+            <h2 className="section-heading">School Library</h2>
+            <p className="facilities-section-lead">
+              The school library gives students a quiet place to borrow books, revise class subjects, and develop a habit of reading.
+            </p>
+          </div>
+
+          <div className="labs-grid">
+            {LIBRARY.map((room, idx) => (
+              <article key={room.title} className={`infra-card reveal-init stagger-${idx + 1}`}>
+                <div className="infra-img-wrapper">
+                  <img src={room.image} alt={room.alt} className="infra-img" loading="lazy" decoding="async" />
+                </div>
+                <div className="infra-body">
+                  <h3 className="infra-title">{room.title}</h3>
+                  <p className="infra-desc">{room.description}</p>
                 </div>
               </article>
             ))}

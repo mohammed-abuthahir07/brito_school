@@ -1156,19 +1156,97 @@
   .topper-name {
     font-size: 1.2rem;
   }
+}
 
-  .results-table {
-    table-layout: fixed;
+@media (max-width: 640px) {
+  .results-table-header {
+    padding: 1.1rem 1rem;
   }
-  .results-table th,
-  .results-table td {
-    padding: 0.5rem 0.25rem;
-    font-size: 0.66rem;
-    letter-spacing: 0;
-    overflow-wrap: anywhere;
+
+  .table-responsive {
+    overflow-x: visible;
   }
-  .distinction-tag {
+
+  .results-table,
+  .results-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .results-table thead {
     display: none;
+  }
+
+  .results-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.55rem 0.75rem;
+    padding: 1rem;
+    border-bottom: 1.5px solid var(--sandal-200);
+    align-items: center;
+  }
+
+  .results-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .results-table td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+    text-align: left;
+    font-size: 0.92rem;
+  }
+
+  .results-table td:first-child {
+    display: none;
+  }
+
+  .results-table td:nth-child(2) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .results-table td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .results-table td:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .results-table td:nth-child(4) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 0.95rem;
+  }
+
+  .results-table td:nth-child(4)::before {
+    content: 'Marks Obtained: ';
+    font-weight: 700;
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+  }
+
+  .rank-badge {
+    white-space: nowrap;
+    font-size: 0.76rem;
+    padding: 0.28rem 0.8rem;
+  }
+
+  .student-name-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .distinction-tag {
+    display: inline-block;
   }
 }
 

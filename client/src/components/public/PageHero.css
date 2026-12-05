@@ -16,12 +16,12 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.08) 58%, rgba(0, 0, 0, 0.35) 100%),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.16) 58%, rgba(0, 0, 0, 0.22) 100%),
     linear-gradient(
       180deg,
-      rgba(8, 5, 3, 0.62) 0%,
-      rgba(12, 8, 5, 0.7) 48%,
-      rgba(8, 5, 3, 0.78) 100%
+      rgba(0, 0, 0, 0.22) 0%,
+      rgba(0, 0, 0, 0.32) 48%,
+      rgba(0, 0, 0, 0.4) 100%
     );
 }
 

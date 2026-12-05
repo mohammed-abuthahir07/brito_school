@@ -663,6 +663,10 @@
   border-top: 1px solid var(--sandal-200);
 }
 
+.library-section {
+  background: linear-gradient(180deg, #fbf9f5 0%, #ffffff 100%);
+}
+
 .labs-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
