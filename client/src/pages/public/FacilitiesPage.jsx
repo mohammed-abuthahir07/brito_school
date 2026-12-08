@@ -120,7 +120,7 @@ const SERVICE_WINGS = [
     alt: 'Junior Red Cross Cadets',
     paragraphs: [
       'The school-level student wing of the global Red Cross Society, known as the Junior Red Cross (JRC), has been functioning in our school since its very inception. This organization carries out various activities in our school, which are listed below.',
-      'From June to February, training classes were held three times a month depending on the circumstances. In these sessions, discussions and explanations were provided on:',
+      'From June to February, training classes are held three times a month depending on the circumstances. In these sessions, discussions and explanations are provided on:',
     ],
     points: [
       'History of the movement',
@@ -144,10 +144,9 @@ const SERVICE_WINGS = [
     ],
     points: [
       'Every morning, dedicated NSS volunteers assist with traffic regulation and road safety near the school entrance, ensuring that all students arrive at school safely and smoothly.',
-      'Volunteers actively organize and assist in general medical check-up camps on campus as well as during annual special camps, helping provide essential healthcare support to students and local residents.',
-      'Students carefully manage traffic and ensure safety so that students can arrive at school safely on the roads in the morning.',
+      'Volunteers actively organize and assist in general medical check-up camps on campus as well as during annual special camps,  providing essential healthcare support to students and local residents.',
       'They conduct medical camps at the school and during special camps, providing various forms of assistance.',
-      'In collaboration with police officers, along with the anti-drug and Singapenn (Womens Safety) wing police personnel, they help school students act with awareness.'
+      "In collaboration with police officers, along with the anti-drug and Singapenn (Women's Safety) wing police personnel, they help school students act with awareness."
     ],
   },
   {
@@ -157,7 +156,7 @@ const SERVICE_WINGS = [
     alt: 'Red Ribbon Club',
     paragraphs: [
       'The Red Ribbon Club (RRC) is a voluntary organization formed to create awareness about HIV and AIDS among school students. This club has been actively functioning in our school to empower students with accurate health information and social responsibility.',
-      'Throughout the academic year, regular awareness sessions and peer-education classes are conducted for students. In these sessions, discussions and guidance are provided on healthy living, adolescent health, prevention of infectious diseases, blood donation awareness, and avoiding high-risk behaviors and substance abuse.',
+      'Throughout the academic year, regular awareness sessions and peer-education classes are conducted for students. In these sessions, discussions and guidance are provided on healthy living, adolescent health, prevention of infectious diseases, blood donation awareness, and avoiding high-risk behaviours and substance abuse.',
       'To engage students creatively, various competitions such as essay writing, drawing, elocution, and quizzes are organized on health and social awareness themes. The club also observes World AIDS Day every year on December 1st by organizing awareness rallies, human chains, and pledge-taking ceremonies to spread the message to the wider community.',
     ],
   },
@@ -181,7 +180,7 @@ const SPECIALISED_CLUBS = [
     image: ysm,
     alt: 'Young Students Movement and Young Catholic Students Movement',
     paragraphs: [
-      'Explanation: Based on truth, justice, love, equality, and fraternity, students in society must develop themselves while also developing others to create a new society.',
+      'Based on truth, justice, love, equality, and fraternity, students in society must develop themselves while also developing others to create a new society.',
       'Everyone should live with dignity in society. Equality, justice, love, truth, and peace should all prevail. Every human being must respect their fellow human beings. Individual freedom must grow. All people must act in harmony. Creating a new society that encompasses all of these is the aim of our movement.',
     ],
   },
@@ -192,7 +191,7 @@ const SPECIALISED_CLUBS = [
     image: Electoral,
     alt: 'Electoral Litracy Club',
     paragraphs: [
-      'The Electoral Literacy Club (ELC) is an initiative of the Election Commission of India (ECI) to create awareness among school students about democracy, elections, voting rights and responsible citizenship. An Electoral Literacy Club is a platform to engage school students through interesting activities and hands-on experience to sensitise them on their electoral rights and familiarise them with the electoral process of registration and voting. Activities and Games are designed to stimulate and motivate students provoking them to think and ask questions. Through ELC, Election Commission of India, aims at strengthening the culture of electoral participation among young and future voters.To educate and empower students with electoral knowledge and develop responsible future voters who understand the importance of democracy, free and fair elections, and active participation in the electoral process.',
+      'The Electoral Literacy Club (ELC) is an initiative of the Election Commission of India (ECI) to create awareness among school students about democracy, elections, voting rights and responsible citizenship. An Electoral Literacy Club is a platform to engage school students through interesting activities and hands-on experience to sensitise them on their electoral rights and familiarise them with the electoral process of registration and voting. Activities and Games are designed to stimulate and motivate students provoking them to think and ask questions. Through ELC, Election Commission of India aims at strengthening the culture of electoral participation among young and future voters.To educate and empower students with electoral knowledge and develop responsible future voters who understand the importance of democracy, free and fair elections, and active participation in the electoral process.',
     ],
   },
   {
@@ -222,14 +221,14 @@ const LABORATORIES = [
     alt: 'Physics Laboratory',
     title: 'Physics Laboratory',
     description:
-      'Well-equipped physics lab with precision optics, electronics, mechanics, and measurement apparatus supporting practical higher secondary experiments.',
+      'Well-equipped Physics lab with precision optics, electronics, mechanics, and measurement apparatus supporting practical higher secondary experiments.',
   },
   {
     image: chemistryLabImg,
     alt: 'Chemistry Laboratory',
     title: 'Chemistry Laboratory',
     description:
-      'Modern chemistry laboratory featuring safe analytical workstations, titration setups, re-agents, and fume ventilation for hands-on chemical analysis.',
+      'Modern Chemistry laboratory featuring safe analytical workstations, titration setups, re-agents, and fume ventilation for hands-on chemical analysis.',
   },
   {
     image: bioLabImg,
@@ -642,6 +641,7 @@ export const FacilitiesPage = () => {
           <div className="section-header-center">
             <span className="section-tag">Reading &amp; Reference</span>
             <h2 className="section-heading">School Library</h2>
+            <h3>Equipped With  2000+ Books....</h3>
             <p className="facilities-section-lead">
               The school library gives students a quiet place to borrow books, revise class subjects, and develop a habit of reading.
             </p>

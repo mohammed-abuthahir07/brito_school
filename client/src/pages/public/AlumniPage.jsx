@@ -170,9 +170,9 @@ export const AlumniPage = () => {
         <div className="container alumni-intro-grid">
           <div className="alumni-text-block">
             <span className="section-tag">Old Students&apos; Association • Est. 1995</span>
-            <h2>A Bond Beyond Classrooms – A Relationship for a Lifetime</h2>
+            <h2>A Bond Beyond Classrooms <br /> A Relationship for a Lifetime</h2>
             <p className="alumni-lead">
-              Established in 1995, the Old Students&apos; Association of St. Britto Higher Secondary School brings together former students to celebrate their memories, friendships and lasting bond with their alma mater.
+              Established in 1968, the Old Students&apos; Association of St. Britto Higher Secondary School brings together former students to celebrate their memories, friendships and lasting bond with their alma mater.
             </p>
             <p className="alumni-desc">
               With 3,000+ members from different generations and professions, the association proudly promotes unity, fellowship and continued connection with the school.
@@ -220,7 +220,7 @@ export const AlumniPage = () => {
             </div>
 
             <p className="alumni-desc">
-              To join the Brittonian family kindly fill in the form given below and pay rupees 500 as annual subscription through the QR code attached to the form.
+              To join the Brittonian family, kindly fill in the form given below and pay rupees 500 as annual subscription through the QR code attached to the form.
             </p>
 
             <h3 className="alumni-subhead">Magnanimous Gesture to Poor Students</h3>
@@ -230,7 +230,7 @@ export const AlumniPage = () => {
 
             <div className="alumni-stats-grid">
               <div className="alumni-stat-box">
-                <span className="alumni-stat-val">1995</span>
+                <span className="alumni-stat-val">1968</span>
                 <span className="alumni-stat-lbl">Established</span>
               </div>
               <div className="alumni-stat-box">
@@ -276,7 +276,7 @@ export const AlumniPage = () => {
                       <li><strong>Day:</strong> {submittedData.submissionDay}</li>
                       <li><strong>Name:</strong> {submittedData.fullName}</li>
                       <li><strong>DOB:</strong> {submittedData.dob}</li>
-                      <li><strong>Year of Students:</strong> {submittedData.batchYear}</li>
+                      <li><strong>Year of Studied:</strong> {submittedData.batchYear}</li>
                       <li><strong>Email ID:</strong> {submittedData.email}</li>
                       <li><strong>WhatsApp Number:</strong> {submittedData.whatsappNumber}</li>
                       <li><strong>Mobile Number:</strong> {submittedData.mobileNumber}</li>
@@ -374,7 +374,7 @@ export const AlumniPage = () => {
                   <div className="form-row">
                     <div className="form-group">
                       <label htmlFor="batchYear" className="form-label">
-                        Year of Students <span style={{ color: 'var(--danger)' }}>*</span>
+                        Year of Studied <span style={{ color: 'var(--danger)' }}>*</span>
                       </label>
                       <input
                         id="batchYear"
@@ -562,7 +562,7 @@ export const AlumniPage = () => {
               </div>
               <div className="alumni-qr-note">
                 <p>
-                  As the majority of the students hail from underprivileged families and are wards of daily-waged labourers, they find it difficult to meet their educational expenses. We request the generous gesture of Britonians to extend financial contribution using this QR code.
+                  As the majority of the students hail from underprivileged families and are wards of daily-waged labourers, they find it difficult to meet their educational expenses. We request the generous gesture of Brittonians to extend financial contribution using this QR code.
                 </p>
               </div>
             </aside>
