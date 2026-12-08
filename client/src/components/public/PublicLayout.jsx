@@ -17,7 +17,7 @@ export const PublicLayout = () => {
           <Outlet />
         </main>
         <PublicFooter />
-        <div className="developer-credit-bar">
+        <div className="developer-credit-bar reveal-init reveal-fade">
           <span className="developer-credit-text">
             Developed by <strong className="dev-handle">@zayithtechnologies</strong>
           </span>

@@ -16,7 +16,7 @@ import groundImg from '../../assets/Infrastracture/Ground.jpg';
 import sideviewImg from '../../assets/Infrastracture/Schoolsideview.jpg';
 import studentsImg from '../../assets/School/students.jpg';
 import stateLevImg from '../../assets/Achievements/SportDev.png';
-import thiruImg from '../../assets/thiru.webp';
+import thiruImg from '../../assets/thiru/thiru.webp';
 import { publicService } from '../../services/publicService';
 import { API_BASE_URL } from '../../services/api';
 import { isAbortError } from '../../utils/userFacingError';
@@ -162,12 +162,12 @@ export const HomePage = () => {
   };
 
   return (
-    <div className="home-page page-enter">
+    <div className="home-page">
       {/* =========================================================================
           SECTION 1: HERO & HISTORICAL FOUNDATION
           ========================================================================= */}
       <section
-        className="hero-history-section"
+        className="hero-history-section hero-enter"
         aria-label="History and Introduction of St. Britto Higher Secondary School"
       >
         <div
@@ -176,7 +176,7 @@ export const HomePage = () => {
           aria-hidden="true"
         />
         <div className="hero-history-overlay" />
-        <div className="hero-history-content animate-fade-in">
+        <div className="hero-history-content">
           <div className="hero-badge">
             <IconSparkles size={16} />
             <span>ESTD. 22-06-1968 • TEMPLE OF LEARNING & VIRTUE</span>
@@ -226,13 +226,13 @@ export const HomePage = () => {
           ========================================================================= */}
       <section className="home-creed-section reveal-init" aria-label="School motto and values">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Motto &amp; Values</span>
             <h2 className="section-heading">What This Temple of Learning Stands For</h2>
           </div>
           <div className="home-creed-grid">
             <article className="home-creed-card reveal-init stagger-1">
-              <h3>Let Justice and Love Prevail</h3>
+              <h3>For Justice and Love</h3>
               <p>The school motto, adopted at the foundation on 22-06-1968, still measures discipline, fairness, and brotherhood on campus.</p>
             </article>
             <article className="home-creed-card reveal-init stagger-2">
@@ -250,7 +250,7 @@ export const HomePage = () => {
       <section className="patron-section reveal-init" aria-label="Patron Saint of St. Britto">
         <div className="container">
           <div className="patron-card">
-            <div className="patron-image-col">
+            <div className="patron-image-col reveal-init">
               <img
                 src={britoImg}
                 alt="St.Britto (Saint Arulanandar) Patron of the School"
@@ -267,7 +267,7 @@ export const HomePage = () => {
               </div>
             </div>
 
-            <div className="patron-content-col">
+            <div className="patron-content-col reveal-init stagger-2">
               <span className="section-tag">Patron of the Institution</span>
               <h2 className="section-heading">ST.JOHN DE BRITTO <br />
               (Saint Arulanandar)</h2>
@@ -296,7 +296,7 @@ export const HomePage = () => {
           ========================================================================= */}
       <section className="leadership-section reveal-init" aria-label="School Leadership Profiles">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Guiding Lights</span>
             <h2 className="section-heading">School Administration & Leadership</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem' }}>
@@ -306,7 +306,7 @@ export const HomePage = () => {
         </div>
 
           <div
-            className="leadership-carousel"
+            className="leadership-carousel reveal-init"
             onMouseEnter={pauseLeaders}
             onMouseLeave={resumeLeaders}
             onPointerEnter={pauseLeaders}
@@ -389,7 +389,7 @@ export const HomePage = () => {
           ========================================================================= */}
       <section className="campus-vibrancy-section reveal-init" aria-label="Campus Life Highlights">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Campus Life</span>
             <h2 className="section-heading">Vibrant Student Life at St. Britto</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem' }}>
@@ -472,7 +472,7 @@ export const HomePage = () => {
           ========================================================================= */}
       <section className="home-setting-section reveal-init" aria-label="Campus infrastructure highlights">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Campus Setting</span>
             <h2 className="section-heading">Grounds, Blocks &amp; Student Community</h2>
             <p className="home-setting-lead">
@@ -509,7 +509,7 @@ export const HomePage = () => {
               </div>
             </article>
           </div>
-          <div className="home-setting-cta">
+          <div className="home-setting-cta reveal-init">
             <Link to="/facilities" className="hero-cta-primary">
               View all facilities &amp; clubs
               <IconChevronRight size={18} />
@@ -520,7 +520,7 @@ export const HomePage = () => {
 
       <section className="home-kural-section reveal-init" aria-label="Today's Thirukkural">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">
               <IconBookOpen size={14} />
               Today’s Thirukkural • இன்றைய திருக்குறள்
@@ -531,11 +531,11 @@ export const HomePage = () => {
           </div>
 
           {kuralLoading ? (
-            <div className="home-kural-loading">
+            <div className="home-kural-loading reveal-init">
               <LoadingSpinner text="Retrieving today's sacred Thirukkural verse..." />
             </div>
           ) : kural ? (
-            <div className="home-kural-layout">
+            <div className="home-kural-layout reveal-init">
               <aside className="home-kural-portrait-col">
                 <div className="home-kural-portrait-frame">
                   <img
@@ -571,7 +571,7 @@ export const HomePage = () => {
               </div>
             </div>
           ) : kuralError ? (
-            <div className="home-kural-empty">
+            <div className="home-kural-empty reveal-init">
               <RetryPanel
                 title="Today’s Thirukkural is unavailable"
                 message={kuralError}
@@ -579,13 +579,13 @@ export const HomePage = () => {
               />
             </div>
           ) : (
-            <div className="home-kural-empty">
+            <div className="home-kural-empty reveal-init">
               <p>{dailyKuralEmptyMessage(sequence)}</p>
             </div>
           )}
 
           {kural && (
-            <div className="home-kural-footer-row">
+            <div className="home-kural-footer-row reveal-init">
               <span className="home-kural-subtext">
                 Daily moral philosophy inspiring righteous character, discipline, and compassion at St. Britto.
               </span>
@@ -604,7 +604,7 @@ export const HomePage = () => {
 
       <section className="calendar-section reveal-init" aria-label="School Academic Calendar">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Academic Schedule</span>
             <h2 className="section-heading">Official School Academic Calendar</h2>
             <p className="calendar-section-lead">
@@ -636,14 +636,16 @@ export const HomePage = () => {
               }}
             />
           ) : calendars.length === 0 ? (
+            <div className="reveal-init">
             <EmptyState
               icon={<IconCalendar size={32} />}
               title="No Calendar Uploaded Yet"
               description="The school administration will publish the updated academic calendar soon. Please check back later."
             />
+            </div>
           ) : (
             <div className={`calendar-grid ${calendars.length === 1 ? 'single-calendar-grid' : ''}`}>
-              {calendars.map((cal) => {
+              {calendars.map((cal, index) => {
                 const fileUrl = cal.file_url?.startsWith('http')
                   ? cal.file_url
                   : `${API_BASE_URL}${cal.file_url || `/uploads/calendars/${cal.file_path}`}`;
@@ -659,7 +661,7 @@ export const HomePage = () => {
                 return (
                   <article
                     key={cal.id}
-                    className={`calendar-card reveal-init ${calendars.length === 1 ? 'featured-calendar-card' : ''}`}
+                    className={`calendar-card reveal-init stagger-${(index % 6) + 1} ${calendars.length === 1 ? 'featured-calendar-card' : ''}`}
                   >
                     <div className="calendar-doc-preview" aria-hidden="true">
                       <div className="calendar-doc-sheet">
@@ -719,7 +721,7 @@ export const HomePage = () => {
       <section className="home-portals-section reveal-init">
         <div className="container">
           <div className="portals-banner">
-            <div className="portals-text">
+            <div className="portals-text reveal-init">
               <span className="section-tag" style={{ color: 'var(--sandal-300)' }}>Join Our Mission</span>
               <h2 style={{ color: '#ffffff', fontSize: '2.1rem', margin: '0.4rem 0 0.8rem', fontWeight: 800 }}>
                 A Vibrant Community of Learning & Fellowship
@@ -730,19 +732,19 @@ export const HomePage = () => {
             </div>
 
             <div className="portals-links-row">
-              <Link to="/about" className="portal-pill-btn">
+              <Link to="/about" className="portal-pill-btn reveal-init stagger-1">
                 <span>About Us & Milestones</span>
                 <IconChevronRight size={16} />
               </Link>
-              <Link to="/facilities" className="portal-pill-btn">
+              <Link to="/facilities" className="portal-pill-btn reveal-init stagger-2">
                 <span>Campus Facilities & Clubs</span>
                 <IconChevronRight size={16} />
               </Link>
-              <Link to="/alumni" className="portal-pill-btn">
+              <Link to="/alumni" className="portal-pill-btn reveal-init stagger-3">
                 <span>Alumni Registration</span>
                 <IconChevronRight size={16} />
               </Link>
-              <Link to="/gallery" className="portal-pill-btn">
+              <Link to="/gallery" className="portal-pill-btn reveal-init stagger-4">
                 <span>School Photo Archives</span>
                 <IconChevronRight size={16} />
               </Link>

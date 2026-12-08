@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useDailyKural } from '../../context/DailyKuralContext';
 import { IconBookOpen, IconX } from '../common/Icons';
-import thiruImg from '../../assets/thiru.webp';
+import thiruImg from '../../assets/thiru/thiru.webp';
 import './DailyKuralModal.css';
 
 export const DailyKuralModal = () => {

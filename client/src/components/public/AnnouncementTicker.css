@@ -6,6 +6,12 @@
   position: relative;
   z-index: 40;
   width: 100%;
+  animation: tickerIn 0.55s ease 0.12s backwards;
+}
+
+@keyframes tickerIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .ticker-inner {

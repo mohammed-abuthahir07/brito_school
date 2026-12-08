@@ -127,7 +127,7 @@ export const GalleryPage = () => {
   };
 
   return (
-    <div className="gallery-page page-enter">
+    <div className="gallery-page">
       <PageHero
         icon={<IconImage size={16} />}
         badge="Official School Gallery"
@@ -161,7 +161,7 @@ export const GalleryPage = () => {
 
       <section id="gallery-archive" className="gallery-content-section reveal-init">
         <div className="container">
-          <div className="gallery-intro">
+          <div className="gallery-intro reveal-init">
             <span className="section-tag">Photo archive</span>
             <h2 className="section-heading">Campus photographs</h2>
             <p>
@@ -181,18 +181,18 @@ export const GalleryPage = () => {
           )}
 
           {loading ? (
-            <div className="gallery-loading">
+            <div className="gallery-loading reveal-init">
               <LoadingSpinner text="Opening the school gallery..." />
             </div>
           ) : galleries.length === 0 ? (
-            <div className="gallery-awaiting">
+            <div className="gallery-awaiting reveal-init">
               <h3>Photographs will appear here</h3>
               <p>
                 The gallery is ready for official school photographs. When the administrator uploads a photo with a title, it will display in this album.
               </p>
               <div className="gallery-placeholder-grid" aria-hidden="true">
                 {Array.from({ length: 6 }).map((_, index) => (
-                  <div key={index} className="gallery-placeholder-frame">
+                  <div key={index} className={`gallery-placeholder-frame reveal-init stagger-${(index % 6) + 1}`}>
                     <IconImage size={28} />
                     <span>Awaiting photo</span>
                   </div>
@@ -209,7 +209,7 @@ export const GalleryPage = () => {
                 return (
                   <article
                     key={item.id}
-                    className="gallery-card reveal-init"
+                    className={`gallery-card reveal-init stagger-${(index % 6) + 1}`}
                     onClick={() => openLightbox(index)}
                     tabIndex={0}
                     role="button"

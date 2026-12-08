@@ -83,7 +83,7 @@ export const LoginPage = () => {
           </div>
 
           <div className="login-showcase-motto-badge">
-            “Let Justice and Love Prevail”
+            “”
           </div>
 
           <div className="login-showcase-hero-text">
@@ -167,9 +167,6 @@ export const LoginPage = () => {
                 <label htmlFor="loginPassword" className="form-label">
                   Password
                 </label>
-                <Link to="/admin/forgot-password" className="login-forgot-link">
-                  Forgot Password?
-                </Link>
               </div>
               <div className="password-input-wrapper">
                 <input

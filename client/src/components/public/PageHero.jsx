@@ -14,15 +14,19 @@ export const PageHero = ({
 }) => {
   return (
     <section
-      className="page-hero"
-      style={{
-        backgroundImage: `url(${backgroundImage})`,
-        backgroundPosition,
-      }}
+      className="page-hero hero-enter"
       aria-label={title}
     >
+      <div
+        className="page-hero-bg"
+        style={{
+          backgroundImage: `url(${backgroundImage})`,
+          backgroundPosition,
+        }}
+        aria-hidden="true"
+      />
       <div className="page-hero-overlay" />
-      <div className="page-hero-content animate-fade-in">
+      <div className="page-hero-content">
         {badge && (
           <div className="hero-badge">
             {icon}

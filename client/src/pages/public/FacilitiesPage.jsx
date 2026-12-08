@@ -299,7 +299,7 @@ const WingSlider = ({ items, ariaLabel }) => {
 
   return (
     <div
-      className="wing-carousel"
+      className="wing-carousel reveal-init"
       onMouseEnter={() => {
         pausedRef.current = true;
       }}
@@ -405,14 +405,14 @@ export const FacilitiesPage = () => {
   useScrollReveal();
 
   return (
-    <div className="facilities-page page-enter">
+    <div className="facilities-page">
       {/* =========================================================================
           HERO BANNER
           ========================================================================= */}
       <PageHero
         icon={<IconBuilding size={16} />}
         badge="Campus & Co-Curricular Excellence"
-        title="Infrastructure & student Clubs"
+        title="Infrastructure & Student Clubs"
         subtitle="State-of-the-art educational infrastructure paired with 11+ dynamic student Clubs fostering civic duty, physical stamina, leadership, and moral values."
         backgroundImage={groundImg}
         backgroundPosition="center 45%"
@@ -456,7 +456,7 @@ export const FacilitiesPage = () => {
           ========================================================================= */}
       <section id="facilities-infrastructure" className="infra-section reveal-init" aria-label="School Infrastructure">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Campus Amenities</span>
             <h2 className="section-heading">School Infrastructure Facilities</h2>
             <p className="facilities-section-lead">
@@ -581,7 +581,7 @@ export const FacilitiesPage = () => {
           ========================================================================= */}
       <section id="facilities-clubs" className="clubs-section reveal-init" aria-label="Student Wings and Clubs">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Youth Movements</span>
             <h2 className="section-heading">Clubs & Co-Curricular Student Clubs</h2>
             <p className="facilities-clubs-lead">
@@ -591,14 +591,14 @@ export const FacilitiesPage = () => {
 
           <WingSlider items={YOUTH_WINGS} ariaLabel="youth movement" />
 
-          <div className="section-header-center facilities-subhead">
+          <div className="section-header-center facilities-subhead reveal-init">
             <span className="section-tag">Service Wings</span>
             <h2 className="section-heading">JRC, NSS &amp; Red Ribbon Club</h2>
           </div>
 
           <WingSlider items={SERVICE_WINGS} ariaLabel="service wing" />
 
-          <div className="section-header-center facilities-subhead">
+          <div className="section-header-center facilities-subhead reveal-init">
             <span className="section-tag">Campus Clubs</span>
             <h2 className="section-heading">Specialised Student Clubs</h2>
           </div>
@@ -612,7 +612,7 @@ export const FacilitiesPage = () => {
           ========================================================================= */}
       <section id="facilities-labs" className="labs-section reveal-init" aria-label="Science and Computer Laboratories">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Practical Learning</span>
             <h2 className="section-heading">Science &amp; Computer Laboratories</h2>
             <p className="facilities-section-lead">
@@ -638,10 +638,10 @@ export const FacilitiesPage = () => {
 
       <section id="facilities-library" className="labs-section library-section reveal-init" aria-label="School Library">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Reading &amp; Reference</span>
             <h2 className="section-heading">School Library</h2>
-            <h3>Equipped With  2000+ Books....</h3>
+            <p className="library-book-count">Equipped with <strong>2,000+</strong> books</p>
             <p className="facilities-section-lead">
               The school library gives students a quiet place to borrow books, revise class subjects, and develop a habit of reading.
             </p>

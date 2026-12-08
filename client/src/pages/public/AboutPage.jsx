@@ -30,7 +30,7 @@ export const AboutPage = () => {
   useScrollReveal();
 
   return (
-    <div className="about-page page-enter">
+    <div className="about-page">
       {/* =========================================================================
           HERO BANNER
           ========================================================================= */}
@@ -58,7 +58,7 @@ export const AboutPage = () => {
           ========================================================================= */}
       <section id="about-our-school" className="about-overview-section reveal-init">
         <div className="container overview-grid">
-          <div className="overview-text-block">
+          <div className="overview-text-block reveal-init">
             <span className="section-tag">Our Educational Vision</span>
             <h2>Two Eyes of Learning: Education and Discipline</h2>
             <p className="overview-lead">
@@ -91,7 +91,7 @@ export const AboutPage = () => {
             </div>
           </div>
 
-          <div className="overview-image-stack">
+          <div className="overview-image-stack reveal-init stagger-2">
             <img
               src={classroomImg}
               alt="Classrooms at St. Britto"
@@ -112,7 +112,7 @@ export const AboutPage = () => {
       <section className="faculty-section reveal-init">
         <div className="container">
           <div className="faculty-grid">
-            <div className="faculty-image-col">
+            <div className="faculty-image-col reveal-init">
               <img
                 src={staffsImg}
                 alt="Dedicated Teaching Faculty of St. Britto"
@@ -124,7 +124,7 @@ export const AboutPage = () => {
               </div>
             </div>
 
-            <div className="faculty-content-col">
+            <div className="faculty-content-col reveal-init stagger-2">
               <span className="section-tag">Teaching Excellence</span>
               <h2 className="section-heading">Dedicated Educators & Mentors</h2>
               <p className="overview-paragraph">
@@ -143,7 +143,7 @@ export const AboutPage = () => {
 
       <section className="about-values-section reveal-init" aria-label="School values">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Living Principles</span>
             <h2 className="section-heading">What Every Britto Scholar Carries</h2>
             <p className="about-values-intro">
@@ -152,21 +152,21 @@ export const AboutPage = () => {
           </div>
           <div className="about-values-grid">
             <article className="about-value-card reveal-init stagger-1">
-              <h3>Let Justice and Love Prevail</h3>
+              <h3>For Justice and Love</h3>
               <p>
-                The institutional motto, adopted at the foundation on 22-06-1968, remains the measure of discipline, fairness, and brotherhood on campus.
+                Fairness and brotherhood have guided the school since 22 June 1968. Every student is expected to act with justice and genuine care for others.
               </p>
             </article>
             <article className="about-value-card reveal-init stagger-2">
               <h3>Education and Discipline</h3>
               <p>
-                The school regards education and discipline as its two eyes — academic rigor joined to character, moral conscience, and civic virtue.
+                Study and conduct are the school’s <br />two eyes. Strong learning is joined to character, conscience, and a duty to the people around us.
               </p>
             </article>
             <article className="about-value-card reveal-init stagger-3">
               <h3>Silence is the Greatest Weapon</h3>
               <p>
-                Peaceful resolution, mutual respect, and human dignity are practised daily among 2,100 students of every religion, caste, and creed.
+                Students of every religion, caste, and creed meet differences with respect. Peace and human dignity are practised, not only taught.
               </p>
             </article>
           </div>
@@ -178,7 +178,7 @@ export const AboutPage = () => {
           ========================================================================= */}
       <section className="timeline-section reveal-init" aria-label="School Milestones Timeline">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Chronicle of Growth</span>
             <h2 className="section-heading">Five Decades of Institutional Milestones</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem' }}>
@@ -247,11 +247,11 @@ export const AboutPage = () => {
       <section className="about-patron-section reveal-init" aria-label="Patron Saint history">
         <div className="container">
           <div className="about-patron-grid">
-            <div className="about-patron-photos">
+            <div className="about-patron-photos reveal-init">
               <img src={britoImg} alt="St.Britto (Saint Arulanandar)" loading="lazy" />
               <img src={britoPortraitImg} alt="Portrait of Saint John de Britto" loading="lazy" />
             </div>
-            <div>
+            <div className="reveal-init stagger-2">
               <span className="section-tag">Patron Saint</span>
               <h2 className="section-heading">ST.JOHN DE BRITTO <br />
               (Saint Arulanandar)</h2>
@@ -266,7 +266,7 @@ export const AboutPage = () => {
 
       <section className="achievement-spotlight-section reveal-init" aria-label="Student accomplishments">
         <div className="container">
-          <div className="spotlight-card">
+          <div className="spotlight-card reveal-init">
             <div>
               <div className="spotlight-badge">
                 <IconAward size={18} />
@@ -292,7 +292,7 @@ export const AboutPage = () => {
 
       <section className="about-sports-section reveal-init" aria-label="Sports development and championships">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Athletic Distinction</span>
             <h2 className="section-heading">Sports Development & Championships</h2>
             <p className="about-sports-lead">
@@ -373,7 +373,7 @@ export const AboutPage = () => {
           ========================================================================= */}
       <section className="about-results-section reveal-init" aria-label="SSLC Result Toppers">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Academic Excellence</span>
             <h2 className="section-heading">SSLC 10th Result Analysis (2025 - 2026)</h2>
             <p className="about-results-lead">
@@ -381,7 +381,7 @@ export const AboutPage = () => {
             </p>
           </div>
 
-          <div className="toppers-section-header toppers-section-header-first">
+          <div className="toppers-section-header toppers-section-header-first reveal-init">
             <div className="toppers-header-badge">
               <IconAward size={18} />
               <span>SSLC Merit List</span>
@@ -539,7 +539,7 @@ export const AboutPage = () => {
 
       <section className="about-results-section about-results-section-next reveal-init" aria-label="HSC +2 Result Analysis and Toppers">
         <div className="container">
-          <div className="section-header-center">
+          <div className="section-header-center reveal-init">
             <span className="section-tag">Academic Excellence</span>
             <h2 className="section-heading">HSC +2 Result Analysis (2025–2026)</h2>
             <p className="about-results-lead">
@@ -581,7 +581,7 @@ export const AboutPage = () => {
           </div>
 
           {/* School Toppers Cards */}
-          <div className="toppers-section-header">
+          <div className="toppers-section-header reveal-init">
             <div className="toppers-header-badge">
               <IconAward size={18} />
               <span>Higher Secondary (+2) Merit List</span>

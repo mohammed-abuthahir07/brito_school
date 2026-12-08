@@ -79,7 +79,7 @@
 
 *, *::before, *::after {
   box-sizing: border-box;
-  margin: -1px;
+  margin: 0;
   padding: 0;
   font-family: inherit;
 }
@@ -373,28 +373,83 @@ select:focus {
   animation: fadeIn 0.5s ease forwards;
 }
 
-/* Scroll Reveal Classes (Driven by IntersectionObserver) */
-.reveal-init {
+/* Scroll reveal. Content stays visible unless JS marked the document ready,
+   so a failed script cannot leave the public pages blank. */
+html.js-motion .public-layout .reveal-init {
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-motion .public-layout .reveal-init:not(.reveal-visible) {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transform: translateY(22px);
 }
 
-.reveal-visible {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-/* First block under inner-page heroes must paint on load (mobile first open). */
-.page-hero + .reveal-init,
-.page-hero + .reveal-init .reveal-init {
+/* Wrappers only group the blocks inside them. Those blocks reveal on scroll. */
+html.js-motion .public-layout .reveal-init:has(.reveal-init) {
   opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html.js-motion .public-layout .reveal-init.reveal-fade:not(.reveal-visible) {
+  opacity: 0;
   transform: none;
 }
 
 .page-hero + .reveal-init {
   padding-top: 1.75rem;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroBgIn {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-enter > .page-hero-bg,
+.hero-enter > .hero-history-bg {
+  animation: heroBgIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-enter .page-hero-content > *,
+.hero-enter .hero-history-content > * {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-enter .page-hero-content > *:nth-child(1),
+.hero-enter .hero-history-content > *:nth-child(1) { animation-delay: 0.06s; }
+.hero-enter .page-hero-content > *:nth-child(2),
+.hero-enter .hero-history-content > *:nth-child(2) { animation-delay: 0.16s; }
+.hero-enter .page-hero-content > *:nth-child(3),
+.hero-enter .hero-history-content > *:nth-child(3) { animation-delay: 0.28s; }
+.hero-enter .page-hero-content > *:nth-child(4),
+.hero-enter .hero-history-content > *:nth-child(4) { animation-delay: 0.4s; }
+.hero-enter .page-hero-content > *:nth-child(5),
+.hero-enter .hero-history-content > *:nth-child(5) { animation-delay: 0.52s; }
+
+.hero-enter > .facilities-hero-stats,
+.hero-enter > .gallery-hero-stats {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.56s backwards;
+}
+
+.hero-enter > .facilities-scroll-down {
+  animation: heroRise 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.68s backwards;
 }
 
 @media (max-width: 768px) {
@@ -411,15 +466,10 @@ select:focus {
 .stagger-5 { transition-delay: 0.40s; }
 .stagger-6 { transition-delay: 0.48s; }
 
-.reveal-image {
+html.js-motion .public-layout .reveal-image:not(.reveal-visible) {
   opacity: 0;
-  transform: scale(1.04);
+  transform: scale(1.03);
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.reveal-image.reveal-visible {
-  opacity: 1 !important;
-  transform: scale(1) !important;
 }
 
 @keyframes imageReveal {

@@ -37,7 +37,7 @@ export const AnnouncementTicker = () => {
   const repeatedItems = Array.from({ length: repeatMultiplier }).flatMap(() => announcements);
 
   return (
-    <aside className="ticker-bar" aria-label="School Announcements Ticker">
+    <aside className="ticker-bar reveal-init reveal-fade" aria-label="School Announcements Ticker">
       <div className="ticker-inner">
         <div className="ticker-label">
           <IconBell size={14} />

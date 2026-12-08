@@ -64,7 +64,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.85rem;
-  width: min(1120px, calc(100vw - 3rem));
+  width: min(1120px, 100%);
   max-width: none;
   margin-top: 4rem;
 }

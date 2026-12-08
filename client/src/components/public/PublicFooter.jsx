@@ -10,7 +10,7 @@ export const PublicFooter = () => {
   const currentYear = CURRENT_YEAR;
 
   return (
-    <footer className="public-footer">
+    <footer className="public-footer reveal-init">
       <div className="footer-top">
         <div className="container footer-grid">
           {/* Col 1: Brand & Motto */}

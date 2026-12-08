@@ -133,7 +133,7 @@ export const AlumniPage = () => {
   };
 
   return (
-    <div className="alumni-page page-enter">
+    <div className="alumni-page">
       {/* =========================================================================
           HERO BANNER
           ========================================================================= */}
@@ -168,7 +168,7 @@ export const AlumniPage = () => {
           ========================================================================= */}
       <section className="alumni-intro-section reveal-init">
         <div className="container alumni-intro-grid">
-          <div className="alumni-text-block">
+          <div className="alumni-text-block reveal-init">
             <span className="section-tag">Old Students&apos; Association • Est. 1995</span>
             <h2>A Bond Beyond Classrooms <br /> A Relationship for a Lifetime</h2>
             <p className="alumni-lead">
@@ -191,17 +191,17 @@ export const AlumniPage = () => {
 
           <div className="alumni-photos-grid">
             
-            <div className="alumni-photo-frame">
+            <div className="alumni-photo-frame reveal-init stagger-1">
               <img src={alumini1Img} alt="Alumni Reconnecting with Teachers" className="alumni-card-img" loading="lazy" />
             </div>
-            <div className="alumni-photo-frame">
+            <div className="alumni-photo-frame reveal-init stagger-2">
               <img src={alumini2Img} alt="Alumni Reconnecting with Teachers" className="alumni-card-img" loading="lazy" />
             </div>
           </div>
         </div>
 
         <div className="container alumni-membership-block">
-          <div className="alumni-text-block">
+          <div className="alumni-text-block reveal-init">
             <h3 className="alumni-subhead">Membership and Functioning</h3>
             <p className="alumni-desc">
               Former students can join the association by registering their details through the form below. An executive committee coordinates membership, meetings, programmes and association activities in collaboration with the school management.
@@ -229,15 +229,15 @@ export const AlumniPage = () => {
             </p>
 
             <div className="alumni-stats-grid">
-              <div className="alumni-stat-box">
+              <div className="alumni-stat-box reveal-init stagger-1">
                 <span className="alumni-stat-val">1968</span>
                 <span className="alumni-stat-lbl">Established</span>
               </div>
-              <div className="alumni-stat-box">
+              <div className="alumni-stat-box reveal-init stagger-2">
                 <span className="alumni-stat-val">3,000+</span>
                 <span className="alumni-stat-lbl">Alumni Members</span>
               </div>
-              <div className="alumni-stat-box">
+              <div className="alumni-stat-box reveal-init stagger-3">
                 <span className="alumni-stat-val">₹500</span>
                 <span className="alumni-stat-lbl">Annual Subscription</span>
               </div>
@@ -252,7 +252,7 @@ export const AlumniPage = () => {
       <section id="alumni-register-form" className="alumni-form-section reveal-init" aria-label="Alumni Registration Form">
         <div className="container">
           <div className="alumni-registration-grid">
-            <div className="alumni-form-wrapper">
+            <div className="alumni-form-wrapper reveal-init stagger-1">
               <div className="form-header">
                 <span className="section-tag">Directory Enrolment</span>
                 <h2 className="form-title">Alumni Registration Form</h2>
