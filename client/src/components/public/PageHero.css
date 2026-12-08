@@ -1,6 +1,7 @@
 .page-hero {
   position: relative;
-  min-height: min(72vh, 640px);
+  min-height: calc(100vh - 76px);
+  min-height: calc(100svh - 76px);
   display: flex;
   align-items: center;
   justify-content: center;

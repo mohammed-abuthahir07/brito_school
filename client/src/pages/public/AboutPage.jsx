@@ -10,8 +10,21 @@ import basketballTourneyImg from '../../assets/Sports/basketball.png';
 import sideviewImg from '../../assets/Infrastracture/Schoolsideview.jpg';
 import { useScrollReveal } from '../../utils/useScrollReveal';
 import { PageHero } from '../../components/public/PageHero';
-import { IconSparkles, IconCheck, IconAward, IconGraduationCap, IconUsers } from '../../components/common/Icons';
+import { IconSparkles, IconCheck, IconAward, IconGraduationCap, IconUsers, IconChevronDown } from '../../components/common/Icons';
 import './AboutPage.css';
+
+const scrollToAbout = (id) => {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const header = document.querySelector('.public-header');
+  const headerStyle = header ? window.getComputedStyle(header) : null;
+  const headerCovers =
+    headerStyle && (headerStyle.position === 'fixed' || headerStyle.position === 'sticky');
+  const offset = headerCovers ? header.getBoundingClientRect().height + 16 : 16;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+};
 
 export const AboutPage = () => {
   useScrollReveal();
@@ -25,15 +38,25 @@ export const AboutPage = () => {
         icon={<IconSparkles size={16} />}
         badge="About St. Britto Hr. Sec. School"
         title="Legacy of Discipline, Character & Victory"
-        subtitle='Established on June 22, 1968, fostering academic prominence, athletic triumph and civic responsibility under the timeless motto " FOR JUSTICE AND LOVE ".'
+        subtitle="Established on June 22, 1968, fostering academic prominence, athletic triumph and civic responsibility under the timeless motto."
         backgroundImage={sideviewImg}
         backgroundPosition="center 40%"
-      />
+      >
+        <p className="about-hero-motto">“ For Justice and Love ”</p>
+        <button
+          type="button"
+          className="about-hero-next"
+          onClick={() => scrollToAbout('about-our-school')}
+        >
+          About Our School
+          <IconChevronDown size={18} />
+        </button>
+      </PageHero>
 
       {/* =========================================================================
           EDUCATIONAL VISION & CORE PHILOSOPHY
           ========================================================================= */}
-      <section className="about-overview-section reveal-init">
+      <section id="about-our-school" className="about-overview-section reveal-init">
         <div className="container overview-grid">
           <div className="overview-text-block">
             <span className="section-tag">Our Educational Vision</span>

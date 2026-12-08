@@ -59,9 +59,10 @@ export const PublicFooter = () => {
                 <IconMapPin size={18} className="footer-contact-icon" />
                 <span>St. Britto Higher Secondary School, Madurai – 625 016, Tamil Nadu, India</span>
               </div>
+             
               <div className="footer-contact-item">
                 <IconPhone size={18} className="footer-contact-icon" />
-                <span>0452-2362257</span>
+                <span>9487660955</span>
               </div>
               <div className="footer-contact-item">
                 <IconMail size={18} className="footer-contact-icon" />

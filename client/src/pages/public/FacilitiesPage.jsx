@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Auditorium from '../../assets/Infrastracture/Ground.jpg';
-import groundImg from '../../assets/Infrastracture/Auditorium.jpg';
+import groundImg from '../../assets/Infrastracture/Auditorium1.jpeg';
 import sideviewImg from '../../assets/Infrastracture/image.jpeg';
 import classroomImg from '../../assets/School/classrooms.jpg';
 import officeImg from '../../assets/School/office.avif';
@@ -31,12 +31,40 @@ import drugimg from '../../assets/drugs/image.png';
 import ngcImg from '../../assets/green/green.jpg';
 import {
   IconBuilding,
+  IconChevronDown,
   IconChevronLeft,
   IconChevronRight,
 } from '../../components/common/Icons';
 import './FacilitiesPage.css';
 
 const SLIDE_MS = 5000;
+
+const FACILITY_STATS = [
+  { value: '2,100+', label: 'Active Students' },
+  { value: '50+', label: 'Years of Eminence' },
+  { value: '11+', label: 'Student Wings & Clubs' },
+  { value: '100%', label: 'Board Exam Rigor' },
+];
+
+const FACILITY_LINKS = [
+  { id: 'facilities-clubs', label: 'Clubs' },
+  { id: 'facilities-labs', label: 'Labs' },
+  { id: 'facilities-library', label: 'Library' },
+  { id: 'facilities-infrastructure', label: 'Infrastructure' },
+];
+
+const scrollToFacility = (id) => {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const header = document.querySelector('.public-header');
+  const headerStyle = header ? window.getComputedStyle(header) : null;
+  const headerCovers =
+    headerStyle && (headerStyle.position === 'fixed' || headerStyle.position === 'sticky');
+  const offset = headerCovers ? header.getBoundingClientRect().height + 16 : 16;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+};
 
 const YOUTH_WINGS = [
   {
@@ -148,20 +176,19 @@ const SPECIALISED_CLUBS = [
     ],
   },
   {
-    tag: 'YCS / YSM',
+    tag: 'To create a new society',
     title: 'Young Students Movement / Young Catholic Students Movement',
     image: ysm,
     alt: 'Young Students Movement and Young Catholic Students Movement',
     paragraphs: [
-      'Aim: To create a new society',
       'Explanation: Based on truth, justice, love, equality, and fraternity, students in society must develop themselves while also developing others to create a new society.',
       'Everyone should live with dignity in society. Equality, justice, love, truth, and peace should all prevail. Every human being must respect their fellow human beings. Individual freedom must grow. All people must act in harmony. Creating a new society that encompasses all of these is the aim of our movement.',
     ],
   },
  
   {
-    tag: 'Electoral Litracy Club',
-    title: 'Creating Political Awarness among Students',
+    tag: 'Creating Political Awarness among Students',
+    title: 'Electoral Litracy Club',
     image: Electoral,
     alt: 'Electoral Litracy Club',
     paragraphs: [
@@ -169,8 +196,8 @@ const SPECIALISED_CLUBS = [
     ],
   },
   {
-    tag: 'National Green Corps (NGC)',
-    title: 'Environmental Awareness & Conservation',
+    tag: 'Environmental Awareness & Conservation',
+    title: 'National Green Corps (NGC)',
     image: ngcImg,
     alt: 'National Green Corps (NGC) eco-club',
     paragraphs: [
@@ -390,12 +417,45 @@ export const FacilitiesPage = () => {
         subtitle="State-of-the-art educational infrastructure paired with 11+ dynamic student Clubs fostering civic duty, physical stamina, leadership, and moral values."
         backgroundImage={groundImg}
         backgroundPosition="center 45%"
-      />
+        aside={
+          <>
+            <div className="facilities-hero-stats" aria-label="School highlights">
+              {FACILITY_STATS.map((stat) => (
+                <div key={stat.label} className="facilities-hero-stat">
+                  <span className="facilities-hero-stat-number">{stat.value}</span>
+                  <span className="facilities-hero-stat-label">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="facilities-scroll-down"
+              onClick={() => scrollToFacility('facilities-infrastructure')}
+            >
+              <IconChevronDown size={18} />
+              Scroll down
+            </button>
+          </>
+        }
+      >
+        <nav className="facilities-quick-nav" aria-label="Jump to a facilities section">
+          {FACILITY_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              className="facilities-quick-link"
+              onClick={() => scrollToFacility(link.id)}
+            >
+              {link.label}
+            </button>
+          ))}
+        </nav>
+      </PageHero>
 
       {/* =========================================================================
           SECTION 1: SCHOOL INFRASTRUCTURE FACILITIES
           ========================================================================= */}
-      <section className="infra-section reveal-init" aria-label="School Infrastructure">
+      <section id="facilities-infrastructure" className="infra-section reveal-init" aria-label="School Infrastructure">
         <div className="container">
           <div className="section-header-center">
             <span className="section-tag">Campus Amenities</span>
@@ -520,7 +580,7 @@ export const FacilitiesPage = () => {
       {/* =========================================================================
           SECTION 2: PRIMARY CO-CURRICULAR WINGS (NCC, SCOUTS, BAND, SPORTS)
           ========================================================================= */}
-      <section className="clubs-section reveal-init" aria-label="Student Wings and Clubs">
+      <section id="facilities-clubs" className="clubs-section reveal-init" aria-label="Student Wings and Clubs">
         <div className="container">
           <div className="section-header-center">
             <span className="section-tag">Youth Movements</span>
@@ -551,7 +611,7 @@ export const FacilitiesPage = () => {
       {/* =========================================================================
           SECTION 3: ACADEMIC LABORATORIES
           ========================================================================= */}
-      <section className="labs-section reveal-init" aria-label="Science and Computer Laboratories">
+      <section id="facilities-labs" className="labs-section reveal-init" aria-label="Science and Computer Laboratories">
         <div className="container">
           <div className="section-header-center">
             <span className="section-tag">Practical Learning</span>
@@ -577,7 +637,7 @@ export const FacilitiesPage = () => {
         </div>
       </section>
 
-      <section className="labs-section library-section reveal-init" aria-label="School Library">
+      <section id="facilities-library" className="labs-section library-section reveal-init" aria-label="School Library">
         <div className="container">
           <div className="section-header-center">
             <span className="section-tag">Reading &amp; Reference</span>

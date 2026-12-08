@@ -10,6 +10,7 @@ export const PageHero = ({
   backgroundImage = entranceImg,
   backgroundPosition = 'center 28%',
   children = null,
+  aside = null,
 }) => {
   return (
     <section
@@ -32,6 +33,7 @@ export const PageHero = ({
         {subtitle && <p className="page-hero-subtitle">{subtitle}</p>}
         {children}
       </div>
+      {aside}
     </section>
   );
 };

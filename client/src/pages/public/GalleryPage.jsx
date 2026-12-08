@@ -16,8 +16,33 @@ import {
   IconX,
   IconChevronRight,
   IconChevronLeft,
+  IconChevronDown,
 } from '../../components/common/Icons';
 import './GalleryPage.css';
+
+const GALLERY_LINKS = [
+  { id: 'gallery-archive', label: 'Campus photographs' },
+];
+
+const GALLERY_STATS = [
+  { value: 'Campus', label: 'Life' },
+  { value: 'School', label: 'Assemblies' },
+  { value: 'Sports', label: 'Photographs' },
+  { value: 'Student', label: 'Celebrations' },
+];
+
+const scrollToGallery = (id) => {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const header = document.querySelector('.public-header');
+  const headerStyle = header ? window.getComputedStyle(header) : null;
+  const headerCovers =
+    headerStyle && (headerStyle.position === 'fixed' || headerStyle.position === 'sticky');
+  const offset = headerCovers ? header.getBoundingClientRect().height + 16 : 16;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+};
 
 const formatPhotoDate = (value) => {
   if (!value) return null;
@@ -110,9 +135,31 @@ export const GalleryPage = () => {
         subtitle="A curated archive of campus life, assemblies, sports, and student celebrations — published by the school administration."
         backgroundImage={studentsImg}
         backgroundPosition="center 40%"
-      />
+      >
+        <nav className="gallery-quick-nav" aria-label="Jump to a gallery section">
+          {GALLERY_LINKS.map((link) => (
+            <button
+              key={link.id}
+              type="button"
+              className="gallery-quick-link"
+              onClick={() => scrollToGallery(link.id)}
+            >
+              {link.label}
+              <IconChevronDown size={18} />
+            </button>
+          ))}
+        </nav>
+        <div className="gallery-hero-stats" aria-label="School highlights">
+          {GALLERY_STATS.map((stat) => (
+            <div key={stat.label} className="gallery-hero-stat">
+              <span className="gallery-hero-stat-number">{stat.value}</span>
+              <span className="gallery-hero-stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </PageHero>
 
-      <section className="gallery-content-section reveal-init">
+      <section id="gallery-archive" className="gallery-content-section reveal-init">
         <div className="container">
           <div className="gallery-intro">
             <span className="section-tag">Photo archive</span>

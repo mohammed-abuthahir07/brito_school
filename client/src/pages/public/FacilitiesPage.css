@@ -35,6 +35,241 @@
   line-height: 1.7;
 }
 
+.facilities-page .page-hero {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: clamp(3.5rem, 8vh, 5.25rem);
+  padding-bottom: 2.75rem;
+}
+
+.facilities-page .page-hero .hero-badge {
+  margin-bottom: 1rem;
+}
+
+.facilities-page .page-hero-title {
+  margin-bottom: 0.65rem;
+}
+
+.facilities-page .page-hero-subtitle {
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+.facilities-quick-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  width: min(100%, 680px);
+  margin-top: 1.15rem;
+}
+
+.facilities-quick-link {
+  flex: 1 1 132px;
+  max-width: 180px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.7rem 0.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.facilities-quick-link:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.facilities-quick-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.facilities-quick-link:active {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  transform: translateY(0);
+}
+
+#facilities-infrastructure,
+#facilities-clubs,
+#facilities-labs,
+#facilities-library {
+  scroll-margin-top: 16px;
+}
+
+.facilities-hero-stats {
+  position: relative;
+  z-index: 12;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+  width: min(920px, calc(100% - 3rem));
+  margin-top: 3.15rem;
+}
+
+.facilities-hero-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 1rem 0.7rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.facilities-hero-stat-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--sandal-200);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.facilities-hero-stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 600;
+  margin-top: 0.25rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.facilities-scroll-down {
+  position: relative;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 4.25rem;
+  min-width: 280px;
+  min-height: 48px;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid #e4cfac;
+  background: #f3e5c8;
+  color: #4a2c18;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.facilities-scroll-down:hover {
+  background: #e8d4ae;
+  border-color: #d4bc96;
+  color: #4a2c18;
+  transform: translateY(-1px);
+}
+
+.facilities-scroll-down:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.facilities-scroll-down:active {
+  background: #e0c9a0;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .facilities-hero-stats {
+    grid-template-columns: 1fr 1fr;
+    width: min(560px, calc(100% - 2.5rem));
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .facilities-page .page-hero {
+    padding-top: 2.6rem;
+    padding-bottom: 2.4rem;
+  }
+
+  .facilities-hero-stats {
+    margin-top: 1.15rem;
+  }
+
+  .facilities-scroll-down {
+    margin-top: 1.2rem;
+    min-width: 0;
+    width: min(280px, calc(100% - 2rem));
+  }
+}
+
+@media (max-width: 640px) {
+  .facilities-page .page-hero {
+    padding-top: 2.15rem;
+    padding-bottom: 2rem;
+  }
+
+  .facilities-quick-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 420px);
+    gap: 0.6rem;
+  }
+
+  .facilities-quick-link {
+    width: 100%;
+    max-width: none;
+  }
+
+  .facilities-hero-stats {
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 420px);
+    gap: 0.65rem;
+    margin-top: 1.15rem;
+  }
+
+  .facilities-hero-stat {
+    padding: 0.85rem 0.5rem 0.9rem;
+  }
+
+  .facilities-hero-stat-number {
+    font-size: 1.3rem;
+  }
+
+  .facilities-hero-stat-label {
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facilities-quick-link,
+  .facilities-scroll-down {
+    transition: none;
+  }
+
+  .facilities-quick-link:hover,
+  .facilities-scroll-down:hover {
+    transform: none;
+  }
+}
+
 /* ==========================================================================
    INFRASTRUCTURE GRID
    ========================================================================== */

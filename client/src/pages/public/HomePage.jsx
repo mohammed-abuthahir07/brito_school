@@ -15,7 +15,7 @@ import bandImg from '../../assets/Band/Band.jpeg';
 import groundImg from '../../assets/Infrastracture/Ground.jpg';
 import sideviewImg from '../../assets/Infrastracture/Schoolsideview.jpg';
 import studentsImg from '../../assets/School/students.jpg';
-import stateLevImg from '../../assets/Achievements/StateLev.png';
+import stateLevImg from '../../assets/Achievements/SportDev.png';
 import thiruImg from '../../assets/thiru.webp';
 import { publicService } from '../../services/publicService';
 import { API_BASE_URL } from '../../services/api';
@@ -215,25 +215,6 @@ export const HomePage = () => {
             <Link to="/gallery" className="hero-cta-ghost">
               Photo Gallery
             </Link>
-          </div>
-
-          <div className="hero-stats-strip">
-            <div className="hero-stat-item">
-              <span className="hero-stat-number">2,100+</span>
-              <span className="hero-stat-label">Active Students</span>
-            </div>
-            <div className="hero-stat-item">
-              <span className="hero-stat-number">50+</span>
-              <span className="hero-stat-label">Years of Eminence</span>
-            </div>
-            <div className="hero-stat-item">
-              <span className="hero-stat-number">11+</span>
-              <span className="hero-stat-label">Student Wings & Clubs</span>
-            </div>
-            <div className="hero-stat-item">
-              <span className="hero-stat-number">100%</span>
-              <span className="hero-stat-label">Board Exam Rigor</span>
-            </div>
           </div>
         </div>
       </section>

@@ -39,7 +39,7 @@ const seedAdmin = async () => {
       "stbrittohrsecschool@gmail.com",
       hashedPassword,
       "9876543210",
-      "St. Britto Hr. Sec. School",
+      "St. Britto Hr. Sec. S  chool",
       "stbrittohrsecschool@gmail.com",
       "0452-2362257",
       "0452-2362257",
