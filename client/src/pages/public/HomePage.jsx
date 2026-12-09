@@ -276,7 +276,7 @@ export const HomePage = () => {
               </div>
 
               <p className="patron-text">
-                He was born on 01-03-1647 in Lisbon, Portugal. From his youth, he excelled in love, discipline and devotion, and because of this he was appointed as a good companion to teach virtues to the prince. He became a Jesuit priest in 1673. In the same year, he came to India for missionary work. From 1679 to 1693, he served in Tamil Nadu, especially in Ramanathapuram district, doing both spiritual and missionary service. Through his incomparable hard work, he earned an unforgettable place in the hearts of the people. This saint was beheaded at a place called Oriyur on 04-02-1693 and attained martyrdom. He became the Saint of Marava Country
+                He was born on 01-03-1647 in Lisbon, Portugal. From his youth, he was known for his love, discipline, and devotion, and because of this he was appointed as a companion to teach virtues to the prince. He became a Jesuit priest in 1673. In the same year, he came to India for missionary work. From 1679 to 1693, he served in Tamil Nadu, especially in the Ramanathapuram district, giving both spiritual and missionary service. Through his remarkable hard work, he earned a lasting place in the hearts of the people. He was beheaded at Oriyur on 04-02-1693 and attained martyrdom. He became the Saint of Marava Country.
               </p>
 
               <p className="patron-text">

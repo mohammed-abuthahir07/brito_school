@@ -40,6 +40,17 @@ const addCalendar = async (req, res) => {
       });
     }
 
+    const existingCalendars = await getAllCalendars();
+    if (existingCalendars.length > 0) {
+      if (file.path) {
+        await unlinkUpload(file.path);
+      }
+      return res.status(409).json({
+        success: false,
+        message: "Please remove the already existing PDF.",
+      });
+    }
+
     const filePathUrl = `/uploads/calendars/${file.filename}`;
     const insertId = await createCalendar(title, description, filePathUrl);
     contentCache.invalidate("calendars");

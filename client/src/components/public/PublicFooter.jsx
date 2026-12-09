@@ -35,6 +35,7 @@ export const PublicFooter = () => {
                 <li><Link to="/about" className="footer-link">About Us & History</Link></li>
                 <li><Link to="/facilities" className="footer-link">Facilities & Clubs</Link></li>
                 <li><Link to="/alumni" className="footer-link">Alumni Network</Link></li>
+                <li><Link to="/faculty" className="footer-link">Faculty</Link></li>
                 <li><Link to="/gallery" className="footer-link">Photo Gallery</Link></li>
               </ul>
             </div>
@@ -62,7 +63,7 @@ export const PublicFooter = () => {
              
               <div className="footer-contact-item">
                 <IconPhone size={18} className="footer-contact-icon" />
-                <span>9487660955</span>
+                <span>9487660955 & 99424 21195</span>
               </div>
               <div className="footer-contact-item">
                 <IconMail size={18} className="footer-contact-icon" />

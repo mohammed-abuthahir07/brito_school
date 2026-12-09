@@ -6,6 +6,7 @@ import {
   IconX,
   IconHome,
   IconInfo,
+  IconUsers,
   IconBuilding,
   IconGraduationCap,
   IconImage,
@@ -20,6 +21,7 @@ export const PublicNavbar = () => {
     { to: '/about', label: 'About Us', icon: IconInfo },
     { to: '/facilities', label: 'Facilities', icon: IconBuilding },
     { to: '/alumni', label: 'Alumni', icon: IconGraduationCap },
+    { to: '/faculty', label: 'Faculty', icon: IconUsers },
     { to: '/gallery', label: 'Gallery', icon: IconImage },
   ];
 

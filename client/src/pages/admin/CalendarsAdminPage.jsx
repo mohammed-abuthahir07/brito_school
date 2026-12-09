@@ -20,6 +20,7 @@ import {
 import './CalendarsAdminPage.css';
 
 const MAX_FILE_SIZE = 30 * 1024 * 1024; // 30 MB
+const EXISTING_PDF_MESSAGE = 'Please remove the already existing PDF.';
 
 export const CalendarsAdminPage = () => {
   const toast = useToast();
@@ -70,6 +71,10 @@ export const CalendarsAdminPage = () => {
   }, []);
 
   const openUploadModal = () => {
+    if (calendars.length > 0) {
+      toast.error(EXISTING_PDF_MESSAGE);
+      return;
+    }
     setTitle('');
     setDescription('');
     setSelectedFile(null);
@@ -87,6 +92,13 @@ export const CalendarsAdminPage = () => {
       return;
     }
 
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      setFileError('Please upload a PDF file.');
+      setSelectedFile(null);
+      return;
+    }
+
     setFileError('');
     setSelectedFile(file);
   };
@@ -97,8 +109,13 @@ export const CalendarsAdminPage = () => {
       setFileError('Please enter a title for the calendar.');
       return;
     }
+    if (calendars.length > 0) {
+      toast.error(EXISTING_PDF_MESSAGE);
+      setModalOpen(false);
+      return;
+    }
     if (!selectedFile) {
-      setFileError('Please select a calendar file (PDF, JPG, PNG, etc. up to 30 MB).');
+      setFileError('Please select a PDF file up to 30 MB.');
       return;
     }
 
@@ -174,7 +191,7 @@ export const CalendarsAdminPage = () => {
         <EmptyState
           icon={<IconCalendar size={32} />}
           title="No Calendars Uploaded"
-          description="Upload an academic calendar (PDF, image, or document up to 30 MB) to allow parents and students to download it."
+          description="Upload one academic calendar PDF (up to 30 MB) so parents and students can download it. Remove the existing PDF before uploading another."
           action={
             <Button variant="primary" size="sm" onClick={openUploadModal}>
               Upload First Calendar
@@ -293,7 +310,7 @@ export const CalendarsAdminPage = () => {
 
           <div className="form-group">
             <label className="form-label">
-              Select Calendar Document / PDF / Image (Max 30 MB) <span style={{ color: 'var(--danger)' }}>*</span>
+              Select Calendar PDF (Max 30 MB) <span style={{ color: 'var(--danger)' }}>*</span>
             </label>
             <div
               className="calendar-upload-dropzone"
@@ -313,7 +330,7 @@ export const CalendarsAdminPage = () => {
                     Click here to browse file
                   </div>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-                    PDF, JPG, PNG, WEBP (under 30 MB)
+                    PDF only (under 30 MB)
                   </div>
                 </div>
               )}
@@ -323,7 +340,7 @@ export const CalendarsAdminPage = () => {
               type="file"
               style={{ display: 'none' }}
               onChange={handleFileChange}
-              accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+              accept=".pdf,application/pdf"
             />
           </div>
         </form>

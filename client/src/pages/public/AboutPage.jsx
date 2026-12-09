@@ -256,7 +256,7 @@ export const AboutPage = () => {
               <h2 className="section-heading">ST.JOHN DE BRITTO <br />
               (Saint Arulanandar)</h2>
               <p className="overview-paragraph">
-                Born in Lisbon, Portugal, on <strong>01-03-1647</strong>, ordained a Jesuit priest in 1673, and sent to India the same year. From 1679 to 1693 he worked in Tamil Nadu, especially the Ramanathapuram region. He was martyred at Oriyur on <strong>04-02-1693</strong> and is venerated as the Saint of Marava Region. The school was named after him as St. Britto Higher Secondary  School.
+                He was born on 01-03-1647 in Lisbon, Portugal. From his youth, he was known for his love, discipline, and devotion, and because of this he was appointed as a companion to teach virtues to the prince. He became a Jesuit priest in 1673. In the same year, he came to India for missionary work. From 1679 to 1693, he served in Tamil Nadu, especially in the Ramanathapuram district, giving both spiritual and missionary service. Through his remarkable hard work, he earned a lasting place in the hearts of the people. He was beheaded at Oriyur on 04-02-1693 and attained martyrdom. He became the Saint of Marava Country.
               </p>
              
             </div>

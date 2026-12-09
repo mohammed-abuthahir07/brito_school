@@ -24,6 +24,9 @@ const AlumniPage = lazy(() =>
 const GalleryPage = lazy(() =>
   import('./pages/public/GalleryPage').then((m) => ({ default: m.GalleryPage })),
 );
+const FacultyPage = lazy(() =>
+  import('./pages/public/FacultyPage').then((m) => ({ default: m.FacultyPage })),
+);
 const LoginPage = lazy(() =>
   import('./pages/admin/LoginPage').then((m) => ({ default: m.LoginPage })),
 );
@@ -63,6 +66,7 @@ const App = () => {
               <Route element={<PublicLayout />}>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/about" element={<AboutPage />} />
+                <Route path="/faculty" element={<FacultyPage />} />
                 <Route path="/facilities" element={<FacilitiesPage />} />
                 <Route path="/alumni" element={<AlumniPage />} />
                 <Route path="/gallery" element={<GalleryPage />} />
