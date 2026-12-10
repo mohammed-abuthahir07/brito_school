@@ -346,7 +346,7 @@ app.use("/api/admin", profileRoutes);
 app.use("/api/admin", dashboardRoutes);
 
 if (process.env.SERVE_CLIENT === "true" || process.env.SERVE_CLIENT === "1") {
-  const clientDist = path.join(__dirname, "..", "client", "dist");
+ const clientDist = path.join(__dirname, "client-build");
   app.use(
     "/assets",
     express.static(path.join(clientDist, "assets"), {
