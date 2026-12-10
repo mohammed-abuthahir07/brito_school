@@ -1,0 +1,253 @@
+{
+  "generatedAt": "2026-12-09T10:08:11.734Z",
+  "environment": "Local developer machine. Vite on 5173 and the existing API on 5000. Not a separate staging host.",
+  "durationMs": 6000,
+  "thinkTimeMs": 60,
+  "urls": [
+    "web/",
+    "api/api/public/announcements",
+    "api/api/public/calendars",
+    "api/api/public/galleries",
+    "api/api/public/thirukkural/daily",
+    "api/uploads/calendars/calendar-1796801519705-828632182.pdf",
+    "api/uploads/galleries/gallery-1796801465034-509946918.jpeg",
+    "web/src/assets/School/Entrence.jpg"
+  ],
+  "baseline": [
+    {
+      "url": "web/",
+      "status": 200,
+      "ms": 8,
+      "kb": 2.4
+    },
+    {
+      "url": "api/api/public/announcements",
+      "status": 200,
+      "ms": 14,
+      "kb": 0.3
+    },
+    {
+      "url": "api/api/public/calendars",
+      "status": 200,
+      "ms": 8.4,
+      "kb": 0.3
+    },
+    {
+      "url": "api/api/public/galleries",
+      "status": 200,
+      "ms": 2,
+      "kb": 0.3
+    },
+    {
+      "url": "api/api/public/thirukkural/daily",
+      "status": 200,
+      "ms": 45.7,
+      "kb": 1.6
+    },
+    {
+      "url": "api/uploads/calendars/calendar-1796801519705-828632182.pdf",
+      "status": 200,
+      "ms": 24.9,
+      "kb": 210.7
+    },
+    {
+      "url": "api/uploads/galleries/gallery-1796801465034-509946918.jpeg",
+      "status": 200,
+      "ms": 8.9,
+      "kb": 472.6
+    },
+    {
+      "url": "web/src/assets/School/Entrence.jpg",
+      "status": 200,
+      "ms": 33.4,
+      "kb": 4281.2
+    }
+  ],
+  "results": [
+    {
+      "concurrency": 50,
+      "durationSec": 6.1,
+      "total": 1432,
+      "success": 1432,
+      "failures": 0,
+      "successPct": 100,
+      "statuses": {
+        "200": 1432
+      },
+      "rps": 235,
+      "transferredMb": 796,
+      "avg": 147.4,
+      "p50": 27.4,
+      "p90": 495.9,
+      "p95": 993.7,
+      "p99": 1108.1,
+      "cpuUserMs": 2812,
+      "cpuSystemMs": 1140,
+      "rssMb": 92.1,
+      "heapDeltaMb": 1.9,
+      "hostFreeMemMb": 2818
+    },
+    {
+      "concurrency": 100,
+      "durationSec": 6.1,
+      "total": 2183,
+      "success": 2183,
+      "failures": 0,
+      "successPct": 100,
+      "statuses": {
+        "200": 2183
+      },
+      "rps": 358.9,
+      "transferredMb": 1103.3,
+      "avg": 208.8,
+      "p50": 31.6,
+      "p90": 355,
+      "p95": 1580.8,
+      "p99": 1685.8,
+      "cpuUserMs": 2859,
+      "cpuSystemMs": 969,
+      "rssMb": 192.7,
+      "heapDeltaMb": -0.7,
+      "hostFreeMemMb": 2742
+    },
+    {
+      "concurrency": 150,
+      "durationSec": 6.4,
+      "total": 1367,
+      "success": 1367,
+      "failures": 0,
+      "successPct": 100,
+      "statuses": {
+        "200": 1367
+      },
+      "rps": 214.7,
+      "transferredMb": 791.1,
+      "avg": 536,
+      "p50": 56.4,
+      "p90": 2198.1,
+      "p95": 3433.8,
+      "p99": 4293,
+      "cpuUserMs": 2454,
+      "cpuSystemMs": 1156,
+      "rssMb": 151.3,
+      "heapDeltaMb": 0.8,
+      "hostFreeMemMb": 2274
+    },
+    {
+      "concurrency": 200,
+      "durationSec": 7.5,
+      "total": 1483,
+      "success": 1483,
+      "failures": 0,
+      "successPct": 100,
+      "statuses": {
+        "200": 1483
+      },
+      "rps": 198.8,
+      "transferredMb": 472.2,
+      "avg": 612.6,
+      "p50": 88.8,
+      "p90": 1776.6,
+      "p95": 4288.2,
+      "p99": 4646.5,
+      "cpuUserMs": 2031,
+      "cpuSystemMs": 1250,
+      "rssMb": 172.7,
+      "heapDeltaMb": -0.3,
+      "hostFreeMemMb": 1747
+    },
+    {
+      "concurrency": 250,
+      "durationSec": 7.6,
+      "total": 1879,
+      "success": 1859,
+      "failures": 20,
+      "successPct": 98.94,
+      "statuses": {
+        "0": 20,
+        "200": 1859
+      },
+      "rps": 248.5,
+      "transferredMb": 597.5,
+      "avg": 656.1,
+      "p50": 538.3,
+      "p90": 1799.9,
+      "p95": 1867.4,
+      "p99": 2016.3,
+      "cpuUserMs": 4187,
+      "cpuSystemMs": 1906,
+      "rssMb": 266.9,
+      "heapDeltaMb": 0,
+      "hostFreeMemMb": 1658
+    },
+    {
+      "concurrency": 300,
+      "durationSec": 7.7,
+      "total": 2470,
+      "success": 2470,
+      "failures": 0,
+      "successPct": 100,
+      "statuses": {
+        "200": 2470
+      },
+      "rps": 321.5,
+      "transferredMb": 773,
+      "avg": 551.6,
+      "p50": 360.7,
+      "p90": 1268.8,
+      "p95": 1397.1,
+      "p99": 1576.9,
+      "cpuUserMs": 7000,
+      "cpuSystemMs": 3469,
+      "rssMb": 156.3,
+      "heapDeltaMb": 0.6,
+      "hostFreeMemMb": 1590
+    },
+    {
+      "concurrency": 400,
+      "durationSec": 11.5,
+      "total": 3760,
+      "success": 3760,
+      "failures": 0,
+      "successPct": 100,
+      "statuses": {
+        "200": 3760
+      },
+      "rps": 326.8,
+      "transferredMb": 2280.9,
+      "avg": 992.2,
+      "p50": 200.2,
+      "p90": 5093.4,
+      "p95": 5862.4,
+      "p99": 6648.9,
+      "cpuUserMs": 8625,
+      "cpuSystemMs": 3563,
+      "rssMb": 175.1,
+      "heapDeltaMb": 2.4,
+      "hostFreeMemMb": 2109
+    },
+    {
+      "concurrency": 500,
+      "durationSec": 12.8,
+      "total": 4510,
+      "success": 4510,
+      "failures": 0,
+      "successPct": 100,
+      "statuses": {
+        "200": 4510
+      },
+      "rps": 351.3,
+      "transferredMb": 2709.9,
+      "avg": 1151.3,
+      "p50": 169.3,
+      "p90": 6037.5,
+      "p95": 7290.3,
+      "p99": 8413,
+      "cpuUserMs": 8859,
+      "cpuSystemMs": 1906,
+      "rssMb": 267.4,
+      "heapDeltaMb": 1.5,
+      "hostFreeMemMb": 2206
+    }
+  ]
+}

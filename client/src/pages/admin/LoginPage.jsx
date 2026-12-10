@@ -82,10 +82,6 @@ export const LoginPage = () => {
             </div>
           </div>
 
-          <div className="login-showcase-motto-badge">
-            “”
-          </div>
-
           <div className="login-showcase-hero-text">
             <h2>Institutional Administration Portal</h2>
             <p>

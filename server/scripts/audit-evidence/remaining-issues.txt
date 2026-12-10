@@ -1,0 +1,38 @@
+Brito School — remaining issues after the 9 December 2026 verification round
+
+Open
+1. No Content-Security-Policy header. Do not add one until the inline boot script, Google Fonts, and uploaded images are tested against it.
+2. Admin JWT remains in localStorage (brito_admin_token).
+3. nodemon depends on minimatch with a moderate npm audit finding. Development only. Do not upgrade blindly. Production install should use npm ci --omit=dev.
+4. Multi-megabyte photographs are still the original files. Entrance image is 4,281.2 KB. Largest library photograph is 6,100.5 KB. No recompression was applied.
+5. Full-page tail latency on this PC at 500 concurrent users: p95 7,290 ms, p99 8,413 ms, despite a 100 percent success rate on 4,510 requests. Not a staging result.
+6. A full reload of a public route other than / still navigates to /.
+7. Unknown URLs still fall through to /.
+8. Calendar has no edit route. Replacement is delete, then upload. The live PDF was not replaced.
+9. Public JSON cache is per process and resets on restart. Rate limits are also in memory.
+
+Not tested
+10. Logged-in admin layout at the 15 widths, including sidebars, tables, modals, and toasts.
+11. Browser click-through of announcement, gallery, and calendar forms.
+12. Forgot-password email delivery.
+13. Expired-session behaviour beyond a missing-token HTTP 401.
+14. Duplicate form submission.
+15. Announcements and School Calendar as full pages in the viewport sweep. Their APIs were read.
+16. Every facilities and faculty image under concurrency. The load journey used eight URLs.
+17. Database CPU, pool queue, and slow-query log during the full-page run.
+18. Any staging or production host. None was available.
+
+Checked and left unchanged
+19. Live calendar PDF and live gallery image were downloaded and not deleted.
+20. Controlled VERIFY announcement and 10-byte gallery image were removed. Prefixed rows remaining: 0.
+21. Table counts after the round: announcements 1, calendars 1, galleries 1, thirukkural 1330, admins 1.
+
+Harness note
+22. server/scripts/audit-load-fullpage-results.json is an invalid run (Vite was not on 127.0.0.1). Use audit-load-fullpage-localhost.json.
+
+Stability round
+23. Local lab API on port 5001, distinct visitor addresses, JSON plus liveness: 1,000 concurrent users, 7,045 requests, 100 percent HTTP 200, p95 733 ms, p99 875 ms. Same Node pid and same mysqld pid throughout. This is not a staging result and not a full-page result.
+24. Full-page tail at 500 users remains p95 7,290 ms because of multi-megabyte photographs.
+25. Admin announcement create, update, and delete succeeded during 200 public readers (create 108 ms). Gallery, calendar, Thirukkural, and profile writes were not repeated under load.
+26. MySQL was not stopped. Network and disk-full tests were not run.
+27. GET /health now reports event-loop delay and open HTTP connections. No client file changed. Images were not recompressed.

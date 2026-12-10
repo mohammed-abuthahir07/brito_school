@@ -23,7 +23,7 @@ export const PublicFooter = () => {
               Started on 22-06-1968 under the patronage of Saint Arulanandar (St. Britto). Nurturing young minds through knowledge, discipline, integrity, and humanity.
             </p>
             <div className="footer-motto-badge">
-              “Let Justice and Love Prevail”
+              " For Love and Justice ! ”
             </div>
           </div>
 

@@ -99,10 +99,14 @@ const escapeHtml = (value) =>
     .replace(/'/g, "&#39;");
 
 const PUBLIC_CACHE_CONTROL = "public, max-age=15, stale-while-revalidate=60";
+// Announcements, galleries, and calendars must not be painted from a stale
+// browser response. max-age=0 still stores the body so a matching ETag can
+// return 304, but the browser revalidates before showing it.
+const REVALIDATED_PUBLIC_CACHE_CONTROL = "public, max-age=0, must-revalidate";
 
-const sendCachedJson = (req, res, entry) => {
+const sendCachedJson = (req, res, entry, cacheControl = PUBLIC_CACHE_CONTROL) => {
   res.setHeader("ETag", entry.etag);
-  res.setHeader("Cache-Control", PUBLIC_CACHE_CONTROL);
+  res.setHeader("Cache-Control", cacheControl);
   res.setHeader("Last-Modified", new Date(entry.cachedAt).toUTCString());
   res.setHeader("Vary", "Accept-Encoding");
   if (req.headers["if-none-match"] === entry.etag) {
@@ -112,10 +116,17 @@ const sendCachedJson = (req, res, entry) => {
   return res.status(200).send(entry.jsonStr);
 };
 
-const sendCachedPublicResponse = async (req, res, cacheKey, namespace, fetchFn) => {
+const sendCachedPublicResponse = async (
+  req,
+  res,
+  cacheKey,
+  namespace,
+  fetchFn,
+  cacheControl = PUBLIC_CACHE_CONTROL
+) => {
   try {
     const entry = await contentCache.load(cacheKey, namespace, fetchFn);
-    return sendCachedJson(req, res, entry);
+    return sendCachedJson(req, res, entry, cacheControl);
   } catch (error) {
     console.error(`Public API Error [${cacheKey}]:`, error);
     return res.status(500).json({
@@ -139,7 +150,7 @@ const getPublicAnnouncements = async (req, res) => {
       count: announcements.length,
       announcements,
     };
-  });
+  }, REVALIDATED_PUBLIC_CACHE_CONTROL);
 };
 
 // =====================================
@@ -156,7 +167,7 @@ const getPublicCalendars = async (req, res) => {
       count: calendars.length,
       calendars,
     };
-  });
+  }, REVALIDATED_PUBLIC_CACHE_CONTROL);
 };
 
 // =====================================
@@ -175,7 +186,7 @@ const getPublicGalleries = async (req, res) => {
       max_capacity: 30,
       galleries,
     };
-  });
+  }, REVALIDATED_PUBLIC_CACHE_CONTROL);
 };
 
 // =====================================

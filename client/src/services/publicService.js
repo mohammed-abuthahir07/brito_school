@@ -4,19 +4,19 @@ export const publicService = {
   async getAnnouncements(params = {}, options = {}) {
     const query = new URLSearchParams(params).toString();
     const endpoint = `/api/public/announcements${query ? `?${query}` : ''}`;
-    return request(endpoint, { method: 'GET', ...options });
+    return request(endpoint, { method: 'GET', cache: 'no-cache', ...options });
   },
 
   async getCalendars(params = {}, options = {}) {
     const query = new URLSearchParams(params).toString();
     const endpoint = `/api/public/calendars${query ? `?${query}` : ''}`;
-    return request(endpoint, { method: 'GET', ...options });
+    return request(endpoint, { method: 'GET', cache: 'no-cache', ...options });
   },
 
   async getGalleries(params = {}, options = {}) {
     const query = new URLSearchParams(params).toString();
     const endpoint = `/api/public/galleries${query ? `?${query}` : ''}`;
-    return request(endpoint, { method: 'GET', ...options });
+    return request(endpoint, { method: 'GET', cache: 'no-cache', ...options });
   },
 
   async getDailyKural(options = {}) {

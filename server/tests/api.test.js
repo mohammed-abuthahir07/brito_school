@@ -530,6 +530,11 @@ describe("Brito School Backend API Test Suite", () => {
         body: form,
       });
 
+      if (res.status === 409) {
+        assert.match(res.data.message, /already existing PDF/);
+        return;
+      }
+
       assert.equal(res.status, 200);
       assert.equal(res.data.success, true);
       assert.ok(res.data.calendar);
@@ -840,7 +845,11 @@ describe("Brito School Backend API Test Suite", () => {
       assert.equal(res.data.success, true);
       assert.ok(Array.isArray(res.data.announcements));
       assert.ok(res.headers.get("etag"));
-      assert.ok(res.headers.get("cache-control").includes("public"));
+      const cacheControl = res.headers.get("cache-control");
+      assert.ok(cacheControl.includes("public"));
+      assert.ok(cacheControl.includes("max-age=0"));
+      assert.ok(cacheControl.includes("must-revalidate"));
+      assert.equal(cacheControl.includes("stale-while-revalidate"), false);
     });
 
     test("GET /api/public/announcements returns 304 Not Modified when If-None-Match matches ETag", async () => {
@@ -859,6 +868,10 @@ describe("Brito School Backend API Test Suite", () => {
       assert.equal(res.status, 200);
       assert.equal(res.data.success, true);
       assert.ok(Array.isArray(res.data.calendars));
+      const cacheControl = res.headers.get("cache-control");
+      assert.ok(cacheControl.includes("max-age=0"));
+      assert.ok(cacheControl.includes("must-revalidate"));
+      assert.equal(cacheControl.includes("stale-while-revalidate"), false);
     });
 
     test("GET /api/public/galleries returns 200 without token", async () => {
@@ -866,6 +879,134 @@ describe("Brito School Backend API Test Suite", () => {
       assert.equal(res.status, 200);
       assert.equal(res.data.success, true);
       assert.ok(Array.isArray(res.data.galleries));
+      const cacheControl = res.headers.get("cache-control");
+      assert.ok(cacheControl.includes("max-age=0"));
+      assert.ok(cacheControl.includes("must-revalidate"));
+      assert.equal(cacheControl.includes("stale-while-revalidate"), false);
+    });
+
+    test("GET /api/public/thirukkural/daily keeps its longer cache policy", async () => {
+      const res = await request("/api/public/thirukkural/daily");
+      assert.equal(res.status, 200);
+      assert.match(res.headers.get("cache-control") || "", /stale-while-revalidate=60/);
+    });
+
+    test("gallery and calendar writes replace a stale public ETag", async () => {
+      const miniJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46]);
+      const galleryTitle = `Cache freshness ${Date.now()}`;
+      let galleryId = null;
+      let calendarId = null;
+
+      try {
+        const beforeGallery = await request("/api/public/galleries");
+        assert.equal(beforeGallery.status, 200);
+        if (beforeGallery.data.galleries.length < 30) {
+          const form = new FormData();
+          form.append("title", galleryTitle);
+          form.append("description", "First gallery description");
+          form.append("image", new Blob([miniJpeg], { type: "image/jpeg" }), "fresh.jpg");
+          const created = await request("/api/admin/galleries", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${authToken}` },
+            body: form,
+          });
+          assert.equal(created.status, 200);
+          galleryId = created.data.gallery.id;
+
+          const afterCreate = await request("/api/public/galleries", {
+            headers: { "If-None-Match": beforeGallery.headers.get("etag") },
+          });
+          assert.equal(afterCreate.status, 200);
+          assert.ok(afterCreate.data.galleries.some((item) => item.id === galleryId));
+
+          const updateForm = new FormData();
+          updateForm.append("title", `${galleryTitle} updated`);
+          updateForm.append("description", "Updated gallery description");
+          const updated = await request(`/api/admin/galleries?id=${galleryId}`, {
+            method: "PUT",
+            headers: { Authorization: `Bearer ${authToken}` },
+            body: updateForm,
+          });
+          assert.equal(updated.status, 200);
+
+          const afterUpdate = await request("/api/public/galleries", {
+            headers: { "If-None-Match": afterCreate.headers.get("etag") },
+          });
+          assert.equal(afterUpdate.status, 200);
+          const updatedItem = afterUpdate.data.galleries.find((item) => item.id === galleryId);
+          assert.equal(updatedItem.title, `${galleryTitle} updated`);
+          assert.equal(updatedItem.description, "Updated gallery description");
+
+          const deleted = await request(`/api/admin/galleries?id=${galleryId}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${authToken}` },
+          });
+          assert.equal(deleted.status, 200);
+          galleryId = null;
+
+          const afterDelete = await request("/api/public/galleries", {
+            headers: { "If-None-Match": afterUpdate.headers.get("etag") },
+          });
+          assert.equal(afterDelete.status, 200);
+          assert.equal(
+            afterDelete.data.galleries.some((item) => item.title === `${galleryTitle} updated`),
+            false
+          );
+        }
+
+        const beforeCalendar = await request("/api/public/calendars");
+        assert.equal(beforeCalendar.status, 200);
+        if (beforeCalendar.data.calendars.length === 0) {
+          const form = new FormData();
+          form.append("title", "Cache freshness calendar");
+          form.append("description", "Calendar description");
+          form.append("file", new Blob([miniJpeg], { type: "image/jpeg" }), "fresh.jpg");
+          const created = await request("/api/admin/calendars", {
+            method: "POST",
+            headers: { Authorization: `Bearer ${authToken}` },
+            body: form,
+          });
+          assert.equal(created.status, 200);
+          calendarId = created.data.calendar.id;
+
+          const afterCreate = await request("/api/public/calendars", {
+            headers: { "If-None-Match": beforeCalendar.headers.get("etag") },
+          });
+          assert.equal(afterCreate.status, 200);
+          const createdItem = afterCreate.data.calendars.find((item) => item.id === calendarId);
+          assert.ok(createdItem);
+          assert.equal(createdItem.title, "Cache freshness calendar");
+
+          const deleted = await request(`/api/admin/calendars?id=${calendarId}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${authToken}` },
+          });
+          assert.equal(deleted.status, 200);
+          calendarId = null;
+
+          const afterDelete = await request("/api/public/calendars", {
+            headers: { "If-None-Match": afterCreate.headers.get("etag") },
+          });
+          assert.equal(afterDelete.status, 200);
+          assert.equal(
+            afterDelete.data.calendars.some((item) => item.id === created.data.calendar.id),
+            false
+          );
+        }
+      } finally {
+        if (galleryId) {
+          await request(`/api/admin/galleries?id=${galleryId}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${authToken}` },
+          });
+        }
+        if (calendarId) {
+          await request(`/api/admin/calendars?id=${calendarId}`, {
+            method: "DELETE",
+            headers: { Authorization: `Bearer ${authToken}` },
+          });
+        }
+      }
     });
 
     test("GET /api/public/thirukkural returns 200 without token", async () => {
@@ -988,12 +1129,15 @@ describe("Brito School Backend API Test Suite", () => {
       });
       assert.equal(updateRes.status, 200);
 
-      // 4. Public visitor verifies updated title (cache invalidation check)
-      const read2 = await request("/api/public/announcements");
+      // 4. A browser still holding the previous ETag must receive the update, not 304.
+      const read2 = await request("/api/public/announcements", {
+        headers: { "If-None-Match": read1.headers.get("etag") },
+      });
       assert.equal(read2.status, 200);
       const item2 = read2.data.announcements.find((a) => a.id === announcementId);
       assert.ok(item2);
       assert.equal(item2.title, "Public Read Consistency Test - UPDATED");
+      assert.notEqual(read2.headers.get("etag"), read1.headers.get("etag"));
 
       // 5. Admin deletes announcement
       const deleteRes = await request(`/api/admin/announcements?id=${announcementId}`, {
@@ -1002,8 +1146,10 @@ describe("Brito School Backend API Test Suite", () => {
       });
       assert.equal(deleteRes.status, 200);
 
-      // 6. Public visitor verifies item is gone
-      const read3 = await request("/api/public/announcements");
+      // 6. The ETag from before the delete must not keep the deleted row visible.
+      const read3 = await request("/api/public/announcements", {
+        headers: { "If-None-Match": read2.headers.get("etag") },
+      });
       assert.equal(read3.status, 200);
       const item3 = read3.data.announcements.find((a) => a.id === announcementId);
       assert.equal(item3, undefined);

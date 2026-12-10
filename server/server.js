@@ -2,6 +2,7 @@ require("dotenv").config();
 const path = require("path");
 const fs = require("fs");
 const zlib = require("zlib");
+const { monitorEventLoopDelay } = require("perf_hooks");
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
@@ -35,6 +36,8 @@ const GZIP_MIN_BYTES = 8192;
 
 let serverInstance = null;
 let isShuttingDown = false;
+const eventLoopDelay = monitorEventLoopDelay({ resolution: 20 });
+eventLoopDelay.enable();
 let diskMetricsCache = { value: null, expiresAt: 0 };
 let dbPingCache = { status: "DISCONNECTED", latencyMs: null, expiresAt: 0 };
 let dbPingInflight = null;
@@ -230,6 +233,19 @@ app.get("/health", async (req, res) => {
 
   const memory = process.memoryUsage();
   const diskMetrics = await readDiskMetrics();
+  const activeConnections = await new Promise((resolve) => {
+    if (!serverInstance) {
+      resolve(null);
+      return;
+    }
+    serverInstance.getConnections((err, count) => resolve(err ? null : count));
+  });
+  const eventLoop = {
+    meanMs: Number((eventLoopDelay.mean / 1e6).toFixed(2)),
+    p99Ms: Number((eventLoopDelay.percentile(99) / 1e6).toFixed(2)),
+    maxMs: Number((eventLoopDelay.max / 1e6).toFixed(2)),
+  };
+  eventLoopDelay.reset();
 
   const poolMetrics = pool.pool
     ? {
@@ -248,6 +264,8 @@ app.get("/health", async (req, res) => {
       latencyMs: dbLatencyMs,
     },
     connectionPool: poolMetrics,
+    activeConnections,
+    eventLoop,
     storage: diskMetrics,
     memory: {
       rssMb: parseFloat((memory.rss / (1024 * 1024)).toFixed(2)),

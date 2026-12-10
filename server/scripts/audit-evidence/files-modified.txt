@@ -1,0 +1,34 @@
+Source files modified during the 9 December 2026 final verification round
+
+Application source in the stability pass
+- server/server.js — GET /health now includes event-loop delay and the open HTTP connection count. Public handlers, caching, and rate limits were not changed.
+
+Client source in the stability pass: none. Photographs were not recompressed.
+
+Scripts added or edited for this round
+- server/scripts/verify_functional.js
+- server/scripts/audit_load_fullpage.js (default web origin set to http://localhost:5173; output file audit-load-fullpage-localhost.json)
+- server/scripts/generate_final_verification_report.py
+- server/scripts/audit_stability.js
+- server/scripts/audit-stability-results.json
+- server/scripts/audit-evidence/remaining-issues.txt
+- server/scripts/audit-evidence/files-modified.txt
+
+Result files
+- server/scripts/audit-load-fullpage-localhost.json (valid local full-page run)
+- server/scripts/audit-load-fullpage-results.json (invalid first harness run; do not quote)
+- server/scripts/audit-evidence/responsive.json
+- server/scripts/audit-evidence/home-320.png
+- server/scripts/audit-evidence/faculty-375.png
+- server/scripts/audit-evidence/gallery-1440.png
+- server/scripts/audit-evidence/facilities-1920.png
+- server/scripts/audit-evidence/admin-login-390.png
+- server/scripts/audit-evidence/admin-login-1440.png
+- Brito_School_Final_Technical_Verification_and_Performance_Report.pdf
+
+Still present from the first audit, not reverted
+- client/src/pages/public/FacultyPage.jsx (lazy loading after the first five portraits)
+- server/scripts/audit_load_public.js
+- server/scripts/audit-load-results.json
+- server/scripts/audit_db_snapshot.js
+- Brito_School_Complete_Technical_Audit_and_Performance_Report.pdf

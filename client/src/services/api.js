@@ -97,6 +97,11 @@ export async function request(endpoint, options = {}) {
     });
 
     if (response.status === 304) {
+      // A visible 304 has no JSON body. Ask once more so the caller receives
+      // the current list instead of treating "not modified" as empty content.
+      if (fetchOptions.cache !== 'reload') {
+        return request(endpoint, { ...options, cache: 'reload' });
+      }
       return { success: true, notModified: true };
     }
 

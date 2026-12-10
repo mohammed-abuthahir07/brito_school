@@ -297,9 +297,6 @@ export const GalleryPage = () => {
               </div>
 
               <div className="lightbox-caption">
-                <div className="lightbox-counter">
-                  {activeIndex + 1} / {galleries.length}
-                </div>
                 <h3 className="lightbox-title">{currentItem.title || 'School photograph'}</h3>
                 {currentItem.description && (
                   <p className="lightbox-desc">{currentItem.description}</p>
